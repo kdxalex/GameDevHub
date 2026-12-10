@@ -145,6 +145,18 @@ button.link small{display:block;color:var(--mut)}
 .task input[type=text]{border-color:transparent;background:none;transition:color .3s}
 .task input[type=text]:focus{background:rgba(10,8,15,.6)}
 .task.done input[type=text]{text-decoration:line-through;color:var(--mut)}
+.prio{width:14px;height:14px;padding:0;flex:none;border-radius:50%;border:2px solid var(--line2);background:transparent}
+.prio:hover{transform:scale(1.25);box-shadow:none}
+.prio.niedrig{background:#4f7fd1;border-color:#4f7fd1}
+.prio.mittel{background:var(--warn);border-color:var(--warn)}
+.prio.hoch{background:var(--ac2);border-color:var(--ac2);box-shadow:0 0 8px var(--ac2)}
+.due{width:134px;font-size:12px;padding:3px 6px;color:var(--mut)}
+.task.overdue .due{border-color:var(--ac2);color:var(--ac2)}
+.nchap{max-width:140px;font-size:12px;padding:3px 6px}
+.pill{font-size:11px;padding:1px 7px;border-radius:10px;background:var(--panel2);color:var(--mut);margin-left:6px;vertical-align:1px}
+.pill.hoch,.pill.over{background:#4a1f1b;color:#ff9a8f}
+.pill.mittel{background:#4a3a14;color:#f0c870}
+.pill.niedrig{background:#1c2c4a;color:#8fb3f0}
 
 /* ---------- Texte / Assets ---------- */
 .trow{background:linear-gradient(180deg,rgba(38,34,52,.45),rgba(28,25,39,.8));border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;transition:border-color .2s}
@@ -181,7 +193,11 @@ dialog .inl{display:flex;align-items:center;gap:8px;color:var(--tx);margin-top:1
 .toast.out{opacity:0;transform:translateY(10px);transition:.25s}
 .toast button{padding:3px 10px;color:var(--ac2)}
 
-@media(max-width:700px){.ttext,.grid2{grid-template-columns:1fr}.pname{font-size:24px}}
+dialog select,dialog textarea{width:100%}
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:50%;font-size:30px;line-height:1;padding:0;
+  background:linear-gradient(135deg,var(--ac),#9c2a20);border:none;box-shadow:0 8px 24px rgba(192,57,43,.55);z-index:30}
+.fab:hover{transform:rotate(90deg) scale(1.08);box-shadow:0 10px 30px rgba(238,90,75,.6)}
+@media(max-width:700px){.ttext,.grid2{grid-template-columns:1fr}.pname{font-size:24px}.task{flex-wrap:wrap}.task>input.grow{flex-basis:55%}.task>.due,.task>.nchap{margin-left:34px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -206,7 +222,24 @@ dialog .inl{display:flex;align-items:center;gap:8px;color:var(--tx);margin-top:1
   <span class="ind"></span>
 </nav>
 <main id="view"></main>
+<button class="fab" data-act="openQuick" aria-label="Schnell-Notiz" title="Schnell-Notiz">+</button>
 <div id="toasts"></div>
+
+<dialog id="quickDlg">
+  <h2 style="margin-top:0">Schnell-Notiz</h2>
+  <label>Art</label>
+  <select id="qType"><option value="idee">Idee</option><option value="bug">Bug</option><option value="task">Aufgabe</option></select>
+  <label>Spiel</label><select id="qProj"></select>
+  <div id="qChapWrap" hidden><label>Kapitel</label><select id="qChap"></select></div>
+  <label>Text</label><textarea id="qText" style="min-height:90px" placeholder="Was ist dir eingefallen? (Strg+Enter speichert)"></textarea>
+  <label>Priorität</label>
+  <select id="qPrio"><option value="">keine</option><option value="niedrig">niedrig</option><option value="mittel">mittel</option><option value="hoch">hoch</option></select>
+  <div class="row" style="margin-top:14px">
+    <button class="pri" data-act="saveQuick">Speichern</button>
+    <span class="grow"></span>
+    <button class="ghost" data-act="closeQuick">Abbrechen</button>
+  </div>
+</dialog>
 
 <dialog id="syncDlg">
   <h2 style="margin-top:0">GitHub-Sync</h2>
@@ -223,6 +256,7 @@ dialog .inl{display:flex;align-items:center;gap:8px;color:var(--tx);margin-top:1
     <button data-act="closeSync" class="ghost">Schließen</button>
   </div>
   <div id="syncMsg"></div>
+  <div id="syncConf" class="hint"></div>
   <p class="hint" id="syncLast"></p>
 </dialog>
 
@@ -234,23 +268,25 @@ const LS_KEY = 'gamedevhub.v1';
 const LS_SET = 'gamedevhub.settings.v1';
 const TEXT_CATS = ['Dialog', 'Notiz', 'Gegenstand', 'Journal', 'UI', 'Untertitel', 'Sonstiges'];
 const ASSET_TYPES = ['3D-Modell', 'Textur', 'Sound/SFX', 'Musik', 'Font', 'Tool/Plugin', 'Sonstiges'];
+const PRIOS = ['', 'niedrig', 'mittel', 'hoch'];
 const STEAM = [
-  {id:'s1', g:'Steamworks', t:'Steamworks-Partnerkonto anlegen'},
-  {id:'s2', g:'Steamworks', t:'Steuer- und Bankdaten hinterlegen (Gewerbe/Steuernummer vorher klären)'},
-  {id:'s3', g:'Steamworks', t:'Steam-Direct-Gebühr für das Spiel bezahlen'},
-  {id:'s4', g:'Steamworks', t:'App anlegen (App-ID)'},
-  {id:'p1', g:'Store-Seite', t:'Kurzbeschreibung und lange Beschreibung schreiben'},
-  {id:'p2', g:'Store-Seite', t:'Capsule-Bilder in allen geforderten Größen'},
-  {id:'p3', g:'Store-Seite', t:'Screenshots (die besten zuerst)'},
+  {id:'s1', g:'Steamworks', t:'Steamworks-Partnerkonto anlegen und die Steam-Direct-Unterlagen ausfüllen'},
+  {id:'s2', g:'Steamworks', t:'Steuer- und Bankdaten sowie Identitätsprüfung abschließen (Gewerbe/Steuernummer vorher klären)'},
+  {id:'s3', g:'Steamworks', t:'Steam-Direct-Gebühr bezahlen: 100 USD pro Spiel, wird ab 1.000 USD bereinigtem Bruttoumsatz erstattet'},
+  {id:'s4', g:'Steamworks', t:'App anlegen (App-ID). Zwischen Bezahlung der Gebühr und frühestem Release liegen mindestens 21 Tage'},
+  {id:'p1', g:'Store-Seite', t:'Kurz- und Langbeschreibung schreiben (keine Links zu anderen Seiten, keine Nachbildung von Steam-Oberflächen)'},
+  {id:'p2', g:'Store-Seite', t:'Capsule-Bilder: Header 920×430, Small 462×174, Main 1232×706, Vertical 748×896 (Größen vorher in der Steamworks-Doku prüfen)'},
+  {id:'p3', g:'Store-Seite', t:'Screenshots in mindestens 1920×1080 (16:9), die besten zuerst'},
   {id:'p4', g:'Store-Seite', t:'Trailer (Hook in den ersten Sekunden)'},
-  {id:'p5', g:'Store-Seite', t:'Tags, Genre und Inhaltsfragebogen ausfüllen'},
-  {id:'p6', g:'Store-Seite', t:'Seite zur Prüfung einreichen und als „Coming soon“ veröffentlichen'},
+  {id:'p5', g:'Store-Seite', t:'Tags, Inhaltsfragebogen und Bibliotheks-Grafiken (Library Capsule 600×900, Hero 3840×1240, Logo) fertigstellen'},
+  {id:'p6', g:'Store-Seite', t:'Store-Seite zur Prüfung einreichen (vor dem Build) und nach Freigabe „Als Coming soon“ veröffentlichen'},
+  {id:'p7', g:'Store-Seite', t:'Coming-soon-Seite muss mindestens 2 Wochen vor dem Release online sein (Pflicht bei neuen Spielen)'},
   {id:'m1', g:'Vermarktung', t:'Wishlist-Link in TikTok-Bio, itch.io-Seite und Devlogs'},
   {id:'m2', g:'Vermarktung', t:'Regelmäßige Devlogs (TikTok / itch.io / Steam-News)'},
   {id:'m3', g:'Vermarktung', t:'Demo veröffentlichen'},
   {id:'m4', g:'Vermarktung', t:'Presskit / Kontaktseite'},
-  {id:'r1', g:'Release', t:'Build hochladen und auf Steam testen'},
-  {id:'r2', g:'Release', t:'Release-Datum festlegen und Release-Prüfung bestehen'},
+  {id:'r1', g:'Release', t:'Build hochladen und zur Prüfung einreichen (dauert meist 3–5 Werktage, besser 7 einplanen)'},
+  {id:'r2', g:'Release', t:'Release-Datum möglichst genau setzen: in den letzten 14 Tagen davor ist es nicht mehr frei änderbar'},
   {id:'r3', g:'Release', t:'Credits der Assets prüfen (Tab „Assets“)'}
 ];
 
@@ -285,9 +321,15 @@ function fixProject(p) {
   q.checks = p.checks && typeof p.checks === 'object' ? p.checks : {};
   q.chapters = (p.chapters || []).map(c => ({
     id: c.id || uid(), title: S(c.title),
-    tasks: (c.tasks || []).map(t => ({id: t.id || uid(), text: S(t.text), done: !!t.done}))
+    tasks: (c.tasks || []).map(t => ({
+      id: t.id || uid(), text: S(t.text), done: !!t.done,
+      prio: PRIOS.includes(t.prio) ? t.prio : '', due: /^\d{4}-\d{2}-\d{2}$/.test(S(t.due)) ? t.due : ''
+    }))
   }));
-  q.notes = (p.notes || []).map(n => ({id: n.id || uid(), type: n.type === 'bug' ? 'bug' : 'idee', text: S(n.text), done: !!n.done}));
+  q.notes = (p.notes || []).map(n => ({
+    id: n.id || uid(), type: n.type === 'bug' ? 'bug' : 'idee', text: S(n.text), done: !!n.done,
+    prio: PRIOS.includes(n.prio) ? n.prio : '', chapter: q.chapters.some(c => c.id === n.chapter) ? n.chapter : ''
+  }));
   q.texts = (p.texts || []).map(t => ({
     id: t.id || uid(), key: S(t.key), speaker: S(t.speaker),
     cat: TEXT_CATS.includes(t.cat) ? t.cat : 'Sonstiges', chapter: S(t.chapter), en: S(t.en), de: S(t.de)
@@ -299,9 +341,10 @@ function fixProject(p) {
   q.devlogs = (p.devlogs || []).map(d => ({id: d.id || uid(), date: S(d.date), platform: S(d.platform), title: S(d.title), text: S(d.text)}));
   return q;
 }
-function fixState(s) {
+function fixState(s, keepEmpty) {
   const out = {version: 1, active: s.active, meta: s.meta || {}, projects: {}};
   for (const id in (s.projects || {})) out.projects[id] = fixProject(Object.assign({}, s.projects[id], {id}));
+  if (keepEmpty) return out;     // für den Basis-Stand beim Merge: kein Standardprojekt ergänzen
   if (!Object.keys(out.projects).length) { const p = newProject('Mein Spiel'); out.projects[p.id] = p; out.active = p.id; }
   if (!out.projects[out.active]) out.active = Object.keys(out.projects)[0];
   return out;
@@ -399,6 +442,12 @@ function burst(el, n = 12) {
     setTimeout(() => s.remove(), 750);
   }
 }
+// Auswahl im Schnell-Notiz-Dialog an das gewählte Spiel anpassen
+function fillQuick() {
+  const proj = state.projects[$('#qProj').value];
+  $('#qChap').innerHTML = proj.chapters.map(c => `<option value="${c.id}">${esc(c.title)}</option>`).join('');
+  $('#qChapWrap').hidden = $('#qType').value !== 'task';
+}
 function move(arr, id, dir) {
   const i = arr.findIndex(x => x.id === id), j = i + dir;
   if (i < 0 || j < 0 || j >= arr.length) return false;
@@ -409,6 +458,8 @@ function daysUntil(d) {
   const t = new Date(); t.setHours(0, 0, 0, 0);
   return Math.round((new Date(d + 'T00:00:00') - t) / 86400000);
 }
+const isOverdue = t => !t.done && !!t.due && daysUntil(t.due) < 0;
+const fmtDate = d => d.split('-').reverse().join('.');
 function bar(label, a, b) {
   const p = pct(a, b);
   return `<div class="stat"><div class="row"><span>${label}</span><span>${a}/${b} · ${p}%</span></div><div class="bar"><i data-w="${p}"></i></div></div>`;
@@ -482,7 +533,13 @@ function vDash() {
   const stDone = STEAM.filter(i => p.checks[i.id]).length;
   const bugs = p.notes.filter(n => n.type === 'bug' && !n.done).length;
   const ideas = p.notes.filter(n => n.type === 'idee' && !n.done).length;
-  const next = p.chapters.flatMap(c => c.tasks.filter(t => !t.done).map(t => ({t, c}))).slice(0, 6);
+  const overdue = tasks.filter(isOverdue).length;
+  // Reihenfolge: überfällig zuerst, dann Priorität, dann Fälligkeit, sonst Reihenfolge im Kapitel
+  const PR = {hoch: 0, mittel: 1, '': 2, niedrig: 3};
+  const next = p.chapters.flatMap(c => c.tasks.filter(t => !t.done).map(t => ({t, c})))
+    .sort((a, b) => (isOverdue(b.t) - isOverdue(a.t)) || (PR[a.t.prio] - PR[b.t.prio]) ||
+      ((a.t.due || '9999') < (b.t.due || '9999') ? -1 : (a.t.due || '9999') > (b.t.due || '9999') ? 1 : 0))
+    .slice(0, 6);
   let cd = '';
   if (p.releaseDate) {
     const d = daysUntil(p.releaseDate);
@@ -496,10 +553,10 @@ function vDash() {
     <div class="countdown">${cd}<label>Ziel-Datum <input type="date" data-rel value="${esc(p.releaseDate)}"></label></div>
   </div>
   <div class="rings card">${ring('Aufgaben', tDone, tasks.length)}${ring('Untertitel DE', deDone, withEn.length)}${ring('Steam', stDone, STEAM.length)}</div>
-  <div class="tiles">${tile('Offene Bugs', bugs, 'bug')}${tile('Offene Ideen', ideas, 'idee')}${tile('Assets', p.assets.length)}${tile('Texte', p.texts.length)}</div>
+  <div class="tiles">${tile('Überfällig', overdue, 'bug')}${tile('Offene Bugs', bugs, 'bug')}${tile('Offene Ideen', ideas, 'idee')}${tile('Assets', p.assets.length)}${tile('Texte', p.texts.length)}</div>
   <div class="grid2">
     <section class="card"><h2>Als Nächstes</h2>
-      ${next.map(({t, c}) => `<button class="link" data-tab="planung">${esc(t.text || '(leer)')}<small>${esc(c.title)}</small></button>`).join('')
+      ${next.map(({t, c}) => `<button class="link" data-tab="planung">${esc(t.text || '(leer)')}${t.prio ? `<span class="pill ${t.prio}">${t.prio}</span>` : ''}${t.due ? `<span class="pill ${isOverdue(t) ? 'over' : ''}">${fmtDate(t.due)}</span>` : ''}<small>${esc(c.title)}</small></button>`).join('')
         || '<p class="hint">Keine offenen Aufgaben. Lege welche im Tab „Planung“ an.</p>'}
     </section>
     <section class="card"><h2>Kapitel</h2>
@@ -515,9 +572,11 @@ function vPlan() {
   const chapters = p.chapters.map((c, ci) => {
     const done = c.tasks.filter(t => t.done).length;
     const rows = c.tasks.map((t, ti) => ({t, ti})).filter(({t}) => !(filters.hideDone && t.done)).map(({t, ti}) => `
-      <div class="row task ${t.done ? 'done' : ''} ${t.id === justAdded ? 'enter' : ''}">
+      <div class="row task ${t.done ? 'done' : ''} ${isOverdue(t) ? 'overdue' : ''} ${t.id === justAdded ? 'enter' : ''}">
         <input type="checkbox" data-coll="tasks" data-cid="${c.id}" data-id="${t.id}" data-field="done" ${t.done ? 'checked' : ''}>
+        <button class="prio ${t.prio}" data-act="cyclePrio" data-cid="${c.id}" data-id="${t.id}" title="Priorität: ${t.prio || 'keine'} (Klick wechselt)"></button>
         <input type="text" class="grow" data-coll="tasks" data-cid="${c.id}" data-id="${t.id}" data-field="text" value="${esc(t.text)}">
+        <input type="date" class="due" data-coll="tasks" data-cid="${c.id}" data-id="${t.id}" data-field="due" value="${esc(t.due)}" title="Fällig am">
         <button class="ghost sm" data-act="moveTask" data-cid="${c.id}" data-id="${t.id}" data-dir="-1" ${ti === 0 ? 'disabled' : ''}>▲</button>
         <button class="ghost sm" data-act="moveTask" data-cid="${c.id}" data-id="${t.id}" data-dir="1" ${ti === c.tasks.length - 1 ? 'disabled' : ''}>▼</button>
         <button class="ghost sm" data-act="delTask" data-cid="${c.id}" data-id="${t.id}">✕</button>
@@ -545,7 +604,9 @@ function vPlan() {
     <div class="row task ${n.done ? 'done' : ''} ${n.id === justAdded ? 'enter' : ''}">
       <input type="checkbox" data-coll="notes" data-id="${n.id}" data-field="done" ${n.done ? 'checked' : ''}>
       <span class="badge ${n.type}" data-act="toggleNoteType" data-id="${n.id}" title="Klicken zum Wechseln">${n.type}</span>
+      <button class="prio ${n.prio}" data-act="cyclePrio" data-id="${n.id}" title="Priorität: ${n.prio || 'keine'} (Klick wechselt)"></button>
       <input type="text" class="grow" data-coll="notes" data-id="${n.id}" data-field="text" value="${esc(n.text)}">
+      <select class="nchap" data-coll="notes" data-id="${n.id}" data-field="chapter" title="Zu welchem Kapitel gehört das?"><option value="">Kein Kapitel</option>${p.chapters.map(c => `<option value="${c.id}" ${c.id === n.chapter ? 'selected' : ''}>${esc(c.title)}</option>`).join('')}</select>
       <button class="ghost sm" data-act="delNote" data-id="${n.id}">✕</button>
     </div>`).join('');
   const chip = (f, label) => `<button class="${nf === f ? 'on' : ''}" data-act="noteFilter" data-f="${f}">${label}</button>`;
@@ -684,7 +745,12 @@ function vMarketing() {
       <button class="ghost sm" data-act="delHist" data-id="${h.id}">✕</button></div></div>`).join('');
   return `
   <section class="card"><h2>Steam- &amp; Release-Checkliste</h2>
-    ${bar('Fortschritt', done, STEAM.length)}${checklist}</section>
+    ${bar('Fortschritt', done, STEAM.length)}
+    <p class="hint">Nach der offiziellen Steamworks-Dokumentation, Stand Dezember 2026. Vor dem Release dort gegenprüfen:
+      <a href="https://partner.steamgames.com/doc/store/review_process" target="_blank" rel="noopener" style="color:var(--ac2)">Review-Prozess</a> ·
+      <a href="https://partner.steamgames.com/doc/store/coming_soon" target="_blank" rel="noopener" style="color:var(--ac2)">Coming Soon</a> ·
+      <a href="https://partner.steamgames.com/doc/gettingstarted/appfee" target="_blank" rel="noopener" style="color:var(--ac2)">Steam-Direct-Gebühr</a></p>
+    ${checklist}</section>
 
   <section class="card"><h2>Devlog-Generator</h2>
     <p class="hint">Baut aus Stichpunkten einen fertigen Post. Pro Zeile ein Stichpunkt.</p>
@@ -773,6 +839,111 @@ function textJson(lang) {
    SHA ab. Dann laden wir (wenn wir nichts Ungespeichertes haben) oder
    warnen vor einem Konflikt, statt blind zu überschreiben.
    ===================================================================== */
+/* =====================================================================
+   Zusammenführen (Drei-Wege-Merge)
+   Basis = Stand, den wir zuletzt von/zu GitHub hatten. Lokal und Remote werden
+   gegen diese Basis verglichen: wer etwas geändert hat, gewinnt. Neue Einträge
+   beider Seiten bleiben erhalten. Nur wenn BEIDE dasselbe Feld unterschiedlich
+   geändert haben, bleibt der lokale Wert und der Konflikt wird gemeldet.
+   ===================================================================== */
+const LS_BASE = 'gamedevhub.base.v1';
+const loadBase = () => { try { return JSON.parse(localStorage.getItem(LS_BASE)); } catch (e) { return null; } };
+const saveBase = data => { try { localStorage.setItem(LS_BASE, JSON.stringify(data)); } catch (e) {} };
+const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const trunc = v => { const t = typeof v === 'string' ? v : JSON.stringify(v); return String(t).length > 40 ? String(t).slice(0, 40) + '…' : String(t); };
+let lastConflicts = [];
+
+// Ein einzelner Wert
+function m3(b, l, r, conf, path) {
+  if (eq(l, r)) return l;
+  if (eq(l, b)) return r;      // nur remote geändert
+  if (eq(r, b)) return l;      // nur lokal geändert
+  conf.push(`${path}: lokal „${trunc(l)}“, GitHub „${trunc(r)}“ → lokal behalten`);
+  return l;
+}
+function mergeFields(b, l, r, fields, conf, path) {
+  const out = {};
+  for (const f of fields) out[f] = m3(b ? b[f] : undefined, l[f], r[f], conf, `${path}.${f}`);
+  return out;
+}
+// Liste von Einträgen mit id (Kapitel, Aufgaben, Notizen, Texte, Assets, Devlogs)
+function mergeList(bs, ls, rs, fields, conf, label, nameOf, nested) {
+  const idx = a => new Map((a || []).map(x => [x.id, x]));
+  const B = idx(bs), L = idx(ls), R = idx(rs);
+  const out = new Map();
+  for (const id of new Set([...B.keys(), ...L.keys(), ...R.keys()])) {
+    const b = B.get(id), l = L.get(id), r = R.get(id);
+    const name = `${label} „${trunc(nameOf(l || r || b))}“`;
+    let item = null;
+    if (l && r) {
+      item = Object.assign({id}, mergeFields(b, l, r, fields, conf, name));
+      if (nested) item[nested.key] = mergeList(b ? b[nested.key] : [], l[nested.key], r[nested.key], nested.fields, conf, nested.label, nested.nameOf);
+    } else if (l) {                                   // auf GitHub nicht (mehr) vorhanden
+      if (!b) item = l;                               // lokal neu angelegt
+      else if (eq(l, b)) item = null;                 // remote gelöscht, lokal unverändert
+      else { conf.push(`${name}: auf GitHub gelöscht, lokal geändert → behalten`); item = l; }
+    } else if (r) {                                   // lokal nicht (mehr) vorhanden
+      if (!b) item = r;                               // remote neu angelegt (z. B. von Claude Code)
+      else if (eq(r, b)) item = null;                 // lokal gelöscht, remote unverändert
+      else { conf.push(`${name}: lokal gelöscht, auf GitHub geändert → behalten`); item = r; }
+    }
+    if (item) out.set(id, item);
+  }
+  // Reihenfolge: hat lokal jemand umsortiert, gilt die lokale, sonst die von GitHub
+  const baseOrder = (bs || []).map(x => x.id);
+  const lSeq = (ls || []).map(x => x.id), rSeq = (rs || []).map(x => x.id);
+  const localMoved = !eq(lSeq.filter(i => baseOrder.includes(i)), baseOrder.filter(i => L.has(i)));
+  const order = [];
+  for (const id of (localMoved ? [...lSeq, ...rSeq] : [...rSeq, ...lSeq])) if (out.has(id) && !order.includes(id)) order.push(id);
+  return order.map(id => out.get(id));
+}
+function mergeProject(b, l, r, conf) {
+  const nm = `Spiel „${l.name}“`;
+  const out = Object.assign({}, l, mergeFields(b, l, r, ['name', 'hashtags', 'releaseDate'], conf, nm));
+  out.steam = mergeFields(b && b.steam, l.steam, r.steam, ['genre', 'hook', 'features'], conf, nm + '/Steam');
+  out.devlog = mergeFields(b && b.devlog, l.devlog, r.devlog, ['platform', 'lang', 'nr', 'title', 'points'], conf, nm + '/Devlog');
+  out.checks = {};
+  for (const k of new Set([...Object.keys(l.checks), ...Object.keys(r.checks)])) {
+    const v = m3(b && b.checks ? b.checks[k] : undefined, l.checks[k], r.checks[k], conf, `${nm}/Checkliste ${k}`);
+    if (v !== undefined) out.checks[k] = v;
+  }
+  out.chapters = mergeList(b && b.chapters, l.chapters, r.chapters, ['title'], conf, 'Kapitel', c => c.title,
+    {key: 'tasks', fields: ['text', 'done', 'prio', 'due'], label: 'Aufgabe', nameOf: t => t.text});
+  out.notes = mergeList(b && b.notes, l.notes, r.notes, ['type', 'text', 'done', 'prio', 'chapter'], conf, 'Notiz', n => n.text);
+  out.texts = mergeList(b && b.texts, l.texts, r.texts, ['key', 'speaker', 'cat', 'chapter', 'en', 'de'], conf, 'Text', t => t.key || t.en);
+  out.assets = mergeList(b && b.assets, l.assets, r.assets, ['name', 'pack', 'type', 'price', 'license', 'url', 'tags', 'usedIn', 'credit'], conf, 'Asset', a => a.name);
+  out.devlogs = mergeList(b && b.devlogs, l.devlogs, r.devlogs, ['date', 'platform', 'title', 'text'], conf, 'Devlog', d => d.title);
+  return out;
+}
+function mergeStates(base, local, remote) {
+  const conf = [];
+  const B = base ? fixState(base, true) : {projects: {}}, L = fixState(local), R = fixState(remote);
+  const out = {version: 1, active: L.active, meta: L.meta, projects: {}};
+  for (const id of new Set([...Object.keys(B.projects), ...Object.keys(L.projects), ...Object.keys(R.projects)])) {
+    const b = B.projects[id], l = L.projects[id], r = R.projects[id];
+    let p = null;
+    if (l && r) p = mergeProject(b, l, r, conf);
+    else if (l) {
+      if (!b) p = l;
+      else if (eq(l, b)) p = null;
+      else { conf.push(`Spiel „${l.name}“: auf GitHub gelöscht, lokal geändert → behalten`); p = l; }
+    } else if (r) {
+      if (!b) p = r;
+      else if (eq(r, b)) p = null;
+      else { conf.push(`Spiel „${r.name}“: lokal gelöscht, auf GitHub geändert → behalten`); p = r; }
+    }
+    if (p) out.projects[id] = p;
+  }
+  return {state: fixState(out), conflicts: conf};
+}
+function showConflicts() {
+  const el = $('#syncConf');
+  el.innerHTML = lastConflicts.length
+    ? '<b>Beim Zusammenführen gab es Konflikte (lokale Werte wurden behalten, die GitHub-Werte stehen in der Git-Historie):</b><br>'
+      + lastConflicts.slice(0, 12).map(esc).join('<br>') + (lastConflicts.length > 12 ? `<br>… und ${lastConflicts.length - 12} weitere` : '')
+    : '';
+}
+
 const b64enc = s => { const b = new TextEncoder().encode(s); let bin = ''; for (let i = 0; i < b.length; i += 0x8000) bin += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(bin); };
 const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0)));
 const configured = () => !!(settings.repo && settings.path && settings.token);
@@ -808,13 +979,26 @@ async function ghFetchRemote() {
   }
   return {sha: j.sha, data: JSON.parse(text)};
 }
+// Remote-Stand ersetzt den lokalen komplett (nur wenn lokal nichts Ungespeichertes ist)
 function applyRemote(rem) {
   if (!rem.data || !rem.data.projects) throw new Error('Datei hat kein gültiges Format.');
-  state = fixState(rem.data); persist();
+  state = fixState(rem.data); persist(); saveBase(rem.data);
   settings.lastSha = rem.sha; settings.dirty = false; settings.lastSync = new Date().toISOString(); saveSettings();
-  syncFlag = ''; render();
+  lastConflicts = []; showConflicts(); syncFlag = ''; render();
+}
+// Remote-Stand und lokale Änderungen zusammenführen, gibt die Zahl der Konflikte zurück
+function mergeRemote(rem) {
+  if (!rem.data || !rem.data.projects) throw new Error('Datei hat kein gültiges Format.');
+  const {state: merged, conflicts} = mergeStates(loadBase(), state, rem.data);
+  state = merged; persist(); saveBase(rem.data);
+  // Ist das Ergebnis identisch mit GitHub, gibt es nichts hochzuladen
+  settings.dirty = !eq(merged.projects, fixState(rem.data).projects);
+  settings.lastSha = rem.sha; settings.lastSync = new Date().toISOString(); saveSettings();
+  lastConflicts = conflicts; showConflicts(); syncFlag = ''; render();
+  return conflicts.length;
 }
 const localIsEmpty = () => Object.values(state.projects).every(p => !p.chapters.length && !p.texts.length && !p.assets.length && !p.notes.length);
+const mergeToast = n => toast(n ? `Zusammengeführt, ${n} Konflikt(e): lokale Werte behalten. Details im Sync-Dialog.` : 'Änderungen von GitHub eingemischt.', {ms: 5500});
 
 async function ghPull() {
   if (!configured()) return syncMsg('Bitte Repo, Pfad und Token ausfüllen.', false);
@@ -823,8 +1007,10 @@ async function ghPull() {
   try {
     const rem = await ghFetchRemote();
     if (!rem) { syncFlag = ''; syncMsg('Datei existiert noch nicht. Erst „Zu GitHub speichern“.', false); return; }
-    if (settings.dirty && !confirm('Du hast lokale Änderungen, die noch nicht auf GitHub sind. Trotzdem durch die GitHub-Version ersetzen?')) { syncFlag = ''; syncMsg('Abgebrochen.'); return; }
-    applyRemote(rem); syncMsg('Geladen.', true);
+    if (settings.dirty) {
+      const n = mergeRemote(rem);
+      syncMsg(n ? `Zusammengeführt, ${n} Konflikt(e), siehe unten.` : 'Mit deinen lokalen Änderungen zusammengeführt.', n ? false : true);
+    } else { applyRemote(rem); syncMsg('Geladen.', true); }
   } catch (e) { syncFlag = 'error'; syncMsg('Fehler: ' + e.message, false); }
   finally { busy = false; updateChip(); }
 }
@@ -834,19 +1020,15 @@ async function ghPush(silent) {
   busy = true; syncFlag = 'busy'; updateChip(); if (!silent) syncMsg('Speichere …');
   try {
     const rem = await ghFetchRemote();
-    if (rem && rem.sha !== settings.lastSha) {          // jemand anderes hat die Datei geändert
-      if (silent || !confirm('Auf GitHub gibt es Änderungen, die du noch nicht geladen hast (z. B. von Claude Code oder einem anderen Gerät). Mit OK werden sie überschrieben. Abbrechen und zuerst laden?')) {
-        syncFlag = 'conflict';
-        if (silent) toast('GitHub hat neuere Daten. Auto-Speichern pausiert.', {label: 'Von GitHub laden', fn: ghPull, ms: 9000});
-        else syncMsg('Abgebrochen. Bitte zuerst von GitHub laden.', false);
-        return;
-      }
-    }
+    // Jemand anderes (Claude Code, anderes Gerät) hat die Datei geändert: erst zusammenführen, dann hochladen
+    if (rem && rem.sha !== settings.lastSha) mergeToast(mergeRemote(rem));
+    if (rem && !settings.dirty) { syncFlag = ''; if (!silent) syncMsg('Bereits synchron.', true); return; }
     const body = {message: 'Game Dev Hub: Daten aktualisiert', content: b64enc(JSON.stringify(state, null, 2) + '\n'), branch: settings.branch};
     if (rem) body.sha = rem.sha;
     const w = await fetch(ghUrl(), {method: 'PUT', headers: ghHead(), body: JSON.stringify(body)});
     if (!w.ok) throw new Error(w.status + ' ' + (await w.text()).slice(0, 120));
     settings.lastSha = (await w.json()).content.sha; settings.dirty = false; settings.lastSync = new Date().toISOString(); saveSettings();
+    saveBase(state);
     syncFlag = ''; if (!silent) syncMsg('Gespeichert.', true);
   } catch (e) { syncFlag = 'error'; if (!silent) syncMsg('Fehler: ' + e.message, false); }
   finally { busy = false; updateChip(); }
@@ -857,12 +1039,8 @@ async function autoPull() {
   try {
     const rem = await ghFetchRemote();
     if (!rem || rem.sha === settings.lastSha) return;
-    if (!settings.dirty || (!settings.lastSha && localIsEmpty())) {
-      applyRemote(rem); toast('Neue Daten von GitHub geladen.');
-    } else {
-      syncFlag = 'conflict'; updateChip();
-      toast('GitHub hat neuere Daten, du hast aber ungespeicherte Änderungen.', {label: 'Von GitHub laden', fn: ghPull, ms: 9000});
-    }
+    if (!settings.dirty || (!settings.lastSha && localIsEmpty())) { applyRemote(rem); toast('Neue Daten von GitHub geladen.'); }
+    else { mergeToast(mergeRemote(rem)); if (settings.dirty) scheduleAutoPush(); }
   } catch (e) { /* offline o. Ä.: still ignorieren */ }
 }
 function scheduleAutoPush() {
@@ -919,9 +1097,16 @@ const actions = {
   },
   delTask(b) { undoable('Aufgabe gelöscht.', () => { const c = P().chapters.find(c => c.id === b.dataset.cid); c.tasks = c.tasks.filter(t => t.id !== b.dataset.id); }); },
   moveTask(b) { const c = P().chapters.find(c => c.id === b.dataset.cid); if (move(c.tasks, b.dataset.id, +b.dataset.dir)) { save(); render(); } },
+  // Priorität reihum wechseln: keine → niedrig → mittel → hoch → keine
+  cyclePrio(b) {
+    const p = P();
+    const item = b.dataset.cid ? p.chapters.find(c => c.id === b.dataset.cid).tasks.find(t => t.id === b.dataset.id) : p.notes.find(n => n.id === b.dataset.id);
+    item.prio = PRIOS[(PRIOS.indexOf(item.prio) + 1) % PRIOS.length];
+    save(); render();
+  },
   addNote() {
     const t = $('#noteText').value.trim(); if (!t) return;
-    const n = {id: uid(), type: $('#noteType').value, text: t, done: false};
+    const n = {id: uid(), type: $('#noteType').value, text: t, done: false, prio: '', chapter: ''};
     P().notes.unshift(n); justAdded = n.id; save(); render();
     $('#noteText').focus();
   },
@@ -975,6 +1160,27 @@ const actions = {
     download(`${slug(P().name)}_credits.txt`, lines.join('\n'));
   },
 
+  openQuick() {
+    $('#qProj').innerHTML = Object.values(state.projects).map(p => `<option value="${p.id}" ${p.id === activeId() ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
+    $('#qText').value = ''; $('#qPrio').value = '';
+    fillQuick();
+    const d = $('#quickDlg'); if (!d.open) d.showModal();
+    $('#qText').focus();
+  },
+  closeQuick() { $('#quickDlg').close(); },
+  saveQuick() {
+    const text = $('#qText').value.trim(); if (!text) return $('#qText').focus();
+    const p = state.projects[$('#qProj').value], type = $('#qType').value, prio = $('#qPrio').value;
+    if (type === 'task') {
+      const c = p.chapters.find(c => c.id === $('#qChap').value);
+      if (!c) return toast('Lege in diesem Spiel erst ein Kapitel an.');
+      c.tasks.push({id: uid(), text, done: false, prio, due: ''});
+    } else {
+      p.notes.unshift({id: uid(), type, text, done: false, prio, chapter: ''});
+    }
+    save(); render(); $('#quickDlg').close(); toast(`Gespeichert in „${p.name}“.`);
+  },
+
   copy(b) { copyText(document.getElementById(b.dataset.target).value); toast('Kopiert.'); },
   saveDevlog() {
     const p = P(), d = p.devlog;
@@ -1001,6 +1207,7 @@ document.addEventListener('click', e => {
 document.addEventListener('change', e => {
   const el = e.target;
   if (el.id === 'projSel') { settings.active = el.value; saveSettings(); render(true); return; }
+  if (el.id === 'qType' || el.id === 'qProj') { fillQuick(); return; }
   if (el.id === 'tcat') { filters.texts.cat = el.value; $('#textList').innerHTML = textList(); return; }
   if (el.id === 'tchap') { filters.texts.chap = el.value; $('#textList').innerHTML = textList(); return; }
   if (el.id === 'tmiss') { filters.texts.miss = el.checked; $('#textList').innerHTML = textList(); return; }
@@ -1023,6 +1230,7 @@ document.addEventListener('change', e => {
   const field = el.dataset.field;
   item[field] = el.type === 'checkbox' ? el.checked : el.value;
   save();
+  if (field === 'due') { render(); return; }       // Überfällig-Markierung neu berechnen
   if (el.type === 'checkbox') {
     const row = el.closest('.task'); if (row) row.classList.toggle('done', el.checked);
     if (coll === 'tasks') { if (el.checked) burst(el, 10); updatePlanProgress(el.dataset.cid, el.checked); }
@@ -1051,9 +1259,10 @@ document.addEventListener('input', e => {
 document.addEventListener('keydown', e => {
   if (e.key !== 'Enter') return;
   const el = e.target;
+  if (el.id === 'qText' && (e.ctrlKey || e.metaKey)) { actions.saveQuick(); return; }
   if (el.dataset.newtask && el.value.trim()) {
     const c = P().chapters.find(c => c.id === el.dataset.newtask);
-    const t = {id: uid(), text: el.value.trim(), done: false};
+    const t = {id: uid(), text: el.value.trim(), done: false, prio: '', due: ''};
     c.tasks.push(t); justAdded = t.id; save(); render();
     const again = document.querySelector(`[data-newtask="${c.id}"]`); if (again) again.focus();
   } else if (el.id === 'noteText') actions.addNote();
@@ -1073,6 +1282,9 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
 render(true);
 syncHeaderHeight();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { syncHeaderHeight(); moveInd(); });
+// Ältere Versionen kannten keinen Basis-Stand: ohne Ungespeichertes ist der lokale Stand die Basis
+if (settings.lastSha && !settings.dirty && !loadBase()) saveBase(state);
+if (new URLSearchParams(location.search).has('quick')) actions.openQuick();   // Start über Manifest-Shortcut
 autoPull();
 </script>
 </body>

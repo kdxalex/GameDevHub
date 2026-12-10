@@ -1,6 +1,6 @@
 // Service Worker: macht die App offline nutzbar.
 // Netzwerk zuerst, damit Updates sofort ankommen; der Cache ist nur die Notlösung.
-const CACHE = 'gamedevhub-v2';
+const CACHE = 'gamedevhub-v3';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
