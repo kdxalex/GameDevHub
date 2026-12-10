@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100e16">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dev Hub">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Game Dev Hub</title>
+<style>
+:root{
+  --bg:#100e16;--panel:#1c1927;--panel2:#262234;--line:#332e44;--line2:#4a4360;
+  --tx:#ece8f5;--mut:#9a93ad;--ac:#c0392b;--ac2:#ee5a4b;--ok:#4caf7a;--warn:#e0a93f;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;color:var(--tx);
+  font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:
+    radial-gradient(900px 500px at 85% -10%,#3a1620 0%,transparent 60%),
+    radial-gradient(700px 500px at -10% 110%,#1d1840 0%,transparent 55%),
+    var(--bg);
+  background-attachment:fixed;
+}
+/* feines Rauschen über dem Hintergrund */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;z-index:0;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.6'/></svg>");
+}
+header,nav,main{position:relative;z-index:1}
+
+/* ---------- Header & Navigation ---------- */
+header{
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
+  background:rgba(28,25,39,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;
+}
+.logo{font-size:16px;margin:0 10px 0 0;letter-spacing:2px;font-weight:800}
+.logo b{color:var(--ac2);text-shadow:0 0 12px rgba(238,90,75,.7);animation:flicker 8s infinite}
+@keyframes flicker{0%,90%,100%{opacity:1}91%{opacity:.35}92%{opacity:1}94%{opacity:.5}95%{opacity:1}}
+nav{display:flex;gap:2px;padding:6px 14px 0;overflow-x:auto;border-bottom:1px solid var(--line);position:sticky;top:var(--hh,57px);z-index:15;background:rgba(16,14,22,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{background:none;border:none;color:var(--mut);padding:10px 14px;cursor:pointer;font-size:14px;white-space:nowrap;border-radius:8px 8px 0 0;transition:color .2s,background .2s}
+nav button:hover{color:var(--tx);background:rgba(255,255,255,.04);transform:none;box-shadow:none}
+nav button.on{color:var(--tx)}
+nav .ind{position:absolute;bottom:0;left:0;height:2px;background:var(--ac2);box-shadow:0 0 10px var(--ac);border-radius:2px;transition:transform .32s cubic-bezier(.3,.9,.3,1),width .32s cubic-bezier(.3,.9,.3,1)}
+main{padding:16px 14px 90px;max-width:1100px;margin:0 auto}
+
+/* ---------- Grundelemente ---------- */
+button,select,input,textarea{font:inherit;color:var(--tx)}
+button{
+  background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;
+  transition:transform .15s,border-color .15s,background .15s,box-shadow .15s,opacity .15s;
+}
+button:hover{border-color:var(--ac2);transform:translateY(-1px);box-shadow:0 4px 14px rgba(238,90,75,.15)}
+button:active{transform:translateY(0) scale(.97)}
+button:disabled{opacity:.25;cursor:default;transform:none;box-shadow:none}
+button.pri{background:linear-gradient(135deg,var(--ac),#9c2a20);border-color:transparent;box-shadow:0 2px 12px rgba(192,57,43,.35)}
+button.ghost{background:none;border-color:transparent;color:var(--mut);box-shadow:none}
+button.ghost:hover{color:var(--ac2);transform:none;box-shadow:none}
+button.sm{padding:2px 7px;font-size:12px}
+input,select,textarea{background:rgba(10,8,15,.6);border:1px solid var(--line);border-radius:8px;padding:7px 9px;min-width:0;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ac2);box-shadow:0 0 0 3px rgba(238,90,75,.18)}
+textarea{width:100%;min-height:64px;resize:vertical}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:20px;height:20px;padding:0;flex:none;display:grid;place-content:center;border:2px solid var(--line2);border-radius:6px;cursor:pointer;background:transparent}
+input[type=checkbox]::after{content:"";width:10px;height:5px;margin-top:-2px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) scale(0);transition:transform .2s cubic-bezier(.3,1.7,.5,1)}
+input[type=checkbox]:checked{background:var(--ac);border-color:var(--ac);box-shadow:0 0 10px rgba(238,90,75,.45)}
+input[type=checkbox]:checked::after{transform:rotate(-45deg) scale(1)}
+.card{background:linear-gradient(180deg,rgba(38,34,52,.55),rgba(28,25,39,.85));border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.card h2{margin:0 0 10px;font-size:15px;letter-spacing:.4px}
+.card h3{margin:14px 0 4px;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.8px}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.grow{flex:1}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.toolbar label{color:var(--mut);display:flex;gap:6px;align-items:center;cursor:pointer}
+.title{font-weight:600}
+.hint{color:var(--mut);font-size:13px;margin:4px 0 10px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid2>.card{margin:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chips button{border-radius:20px;padding:3px 12px;font-size:13px;color:var(--mut)}
+.chips button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.badge{font-size:11px;padding:2px 8px;border-radius:10px;background:var(--panel2);color:var(--mut);cursor:pointer;user-select:none}
+.badge.bug{background:#4a1f1b;color:#ff9a8f}
+.badge.idee{background:#1f3a2b;color:#8be0b0}
+
+/* ---------- Animationen ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.94)}100%{opacity:1;transform:none}}
+#view.anim>*{animation:rise .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 55ms)}
+.enter{animation:pop .4s cubic-bezier(.2,1.4,.4,1)}
+.bar{height:8px;background:rgba(10,8,15,.7);border-radius:6px;overflow:hidden}
+.bar.mini{height:4px;margin:2px 0 8px}
+.bar i{display:block;width:0;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--ac),var(--ac2),var(--ac));background-size:200% 100%;animation:shimmer 3s linear infinite;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+@keyframes shimmer{to{background-position:-200% 0}}
+.spark{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:100;animation:spark .7s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+
+/* ---------- Dashboard ---------- */
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.eyebrow{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:1.5px}
+.pname{margin:0;font-size:30px;line-height:1.1;background:linear-gradient(90deg,#fff,var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.countdown{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:13px}
+.cdnum{display:flex;align-items:baseline;gap:6px}
+.cdnum b{font-size:30px;color:var(--tx)}
+.rings{display:flex;justify-content:space-around;flex-wrap:wrap;gap:16px}
+.ringbox{display:flex;flex-direction:column;align-items:center;gap:2px}
+.rwrap{position:relative;width:112px;height:112px}
+.ring{width:112px;height:112px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.rbg{stroke:rgba(10,8,15,.7)}
+.rfg{stroke:var(--ac2);stroke-linecap:round;stroke-dasharray:100 100;stroke-dashoffset:100;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 6px rgba(238,90,75,.55))}
+.rnum{position:absolute;inset:0;display:grid;place-content:center;font-size:22px;font-weight:700}
+.rnum small{font-size:12px;color:var(--mut)}
+.rlabel{font-weight:600;margin-top:4px}
+.rsub{font-size:12px;color:var(--mut)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:14px}
+.tile{background:linear-gradient(180deg,rgba(38,34,52,.55),rgba(28,25,39,.85));border:1px solid var(--line);border-radius:14px;padding:14px;transition:transform .2s,border-color .2s}
+.tile:hover{transform:translateY(-3px);border-color:var(--ac2)}
+.tnum{font-size:30px;font-weight:800}
+.tile.bug .tnum{color:#ff9a8f}.tile.idee .tnum{color:#8be0b0}
+.tlabel{color:var(--mut);font-size:13px}
+.stat{margin-bottom:12px}
+.stat .row{justify-content:space-between;color:var(--mut);margin-bottom:4px}
+button.link{display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:8px 2px}
+button.link:hover{transform:translateX(3px);box-shadow:none;color:var(--ac2)}
+button.link small{display:block;color:var(--mut)}
+
+/* ---------- Planung ---------- */
+.chap{transition:border-color .3s}
+.chap .chead{margin-bottom:2px}
+.cprog{color:var(--mut);font-size:13px;min-width:36px;text-align:right}
+.caret{transition:transform .25s}
+.chap.collapsed .caret{transform:rotate(-90deg)}
+.cbody{display:grid;grid-template-rows:1fr;transition:grid-template-rows .3s ease}
+.cinner{overflow:hidden;min-height:0;padding:2px}
+.chap.collapsed .cbody{grid-template-rows:0fr}
+.task input[type=text]{border-color:transparent;background:none;transition:color .3s}
+.task input[type=text]:focus{background:rgba(10,8,15,.6)}
+.task.done input[type=text]{text-decoration:line-through;color:var(--mut)}
+
+/* ---------- Texte / Assets ---------- */
+.trow{background:linear-gradient(180deg,rgba(38,34,52,.45),rgba(28,25,39,.8));border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;transition:border-color .2s}
+.trow.dupe{border-color:var(--ac2);box-shadow:0 0 0 1px var(--ac2)}
+.tmeta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.tmeta input,.tmeta select{flex:1 1 130px}
+.ttext{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ttext textarea.miss{border-color:var(--warn)}
+.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px}
+.agrid .wide{grid-column:1/-1}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:5px 0;cursor:pointer}
+details.hist{margin-top:10px}
+details.hist summary{cursor:pointer;color:var(--mut)}
+.hentry{border-top:1px solid var(--line);padding:8px 0}
+.hentry .row{margin:0}
+
+/* ---------- Sync-Chip, Dialog, Toasts ---------- */
+.chip{display:flex;align-items:center;gap:7px;border-radius:20px;padding:4px 12px;font-size:13px}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--mut)}
+.chip.ok i{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.chip.dirty i{background:var(--warn);animation:pulse 1.6s infinite}
+.chip.busy i{background:var(--ac2);animation:pulse .7s infinite}
+.chip.conflict i,.chip.error i{background:var(--ac2);box-shadow:0 0 8px var(--ac2);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.25;transform:scale(.7)}}
+dialog{background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:14px;max-width:480px;width:92vw}
+dialog[open]{animation:pop .25s cubic-bezier(.2,1.2,.4,1)}
+dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
+dialog label{display:block;margin:8px 0 2px;color:var(--mut);font-size:13px}
+dialog input:not([type=checkbox]){width:100%}
+dialog .inl{display:flex;align-items:center;gap:8px;color:var(--tx);margin-top:12px}
+#syncMsg{margin-top:10px;font-size:13px;min-height:18px}
+#toasts{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:8px;z-index:60;pointer-events:none}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:12px;background:var(--panel2);border:1px solid var(--line2);border-radius:12px;padding:9px 14px;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:rise .3s cubic-bezier(.2,.8,.2,1);max-width:92vw}
+.toast.out{opacity:0;transform:translateY(10px);transition:.25s}
+.toast button{padding:3px 10px;color:var(--ac2)}
+
+@media(max-width:700px){.ttext,.grid2{grid-template-columns:1fr}.pname{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header id="top">
+  <h1 class="logo">GAME DEV <b>HUB</b></h1>
+  <select id="projSel"></select>
+  <button data-act="addProject" title="Neues Spiel">+ Spiel</button>
+  <button data-act="renameProject" class="ghost" title="Spiel umbenennen">Umbenennen</button>
+  <button data-act="delProject" class="ghost" title="Spiel löschen">Löschen</button>
+  <span class="grow"></span>
+  <button id="syncChip" class="chip off" data-act="openSync" title="GitHub-Sync"><i></i><span>Sync aus</span></button>
+  <button data-act="exportAll" class="ghost">Backup</button>
+  <button data-act="importAll" class="ghost">Laden</button>
+</header>
+<nav id="nav">
+  <button data-tab="dashboard">Übersicht</button>
+  <button data-tab="planung">Planung</button>
+  <button data-tab="texte">Texte</button>
+  <button data-tab="assets">Assets</button>
+  <button data-tab="marketing">Marketing &amp; Steam</button>
+  <span class="ind"></span>
+</nav>
+<main id="view"></main>
+<div id="toasts"></div>
+
+<dialog id="syncDlg">
+  <h2 style="margin-top:0">GitHub-Sync</h2>
+  <p class="hint">Speichert alle Daten als JSON-Datei in einem Repo. Nimm ein privates Repo und ein Fine-grained Token nur für dieses Repo (Berechtigung „Contents: Read and write“). Das Token bleibt nur in diesem Browser.</p>
+  <label>Repository (owner/name)</label><input id="gRepo" placeholder="kdxalex/GameDevHubData">
+  <label>Dateipfad</label><input id="gPath" placeholder="gamedevhub-data.json">
+  <label>Branch</label><input id="gBranch" placeholder="main">
+  <label>Token</label><input id="gToken" type="password" placeholder="github_pat_...">
+  <label class="inl"><input type="checkbox" id="gAuto"> Änderungen automatisch zu GitHub speichern</label>
+  <div class="row" style="margin-top:14px">
+    <button data-act="ghPull">Von GitHub laden</button>
+    <button data-act="ghPush" class="pri">Zu GitHub speichern</button>
+    <span class="grow"></span>
+    <button data-act="closeSync" class="ghost">Schließen</button>
+  </div>
+  <div id="syncMsg"></div>
+  <p class="hint" id="syncLast"></p>
+</dialog>
+
+<script>
+/* =====================================================================
+   Grunddaten
+   ===================================================================== */
+const LS_KEY = 'gamedevhub.v1';
+const LS_SET = 'gamedevhub.settings.v1';
+const TEXT_CATS = ['Dialog', 'Notiz', 'Gegenstand', 'Journal', 'UI', 'Untertitel', 'Sonstiges'];
+const ASSET_TYPES = ['3D-Modell', 'Textur', 'Sound/SFX', 'Musik', 'Font', 'Tool/Plugin', 'Sonstiges'];
+const STEAM = [
+  {id:'s1', g:'Steamworks', t:'Steamworks-Partnerkonto anlegen'},
+  {id:'s2', g:'Steamworks', t:'Steuer- und Bankdaten hinterlegen (Gewerbe/Steuernummer vorher klären)'},
+  {id:'s3', g:'Steamworks', t:'Steam-Direct-Gebühr für das Spiel bezahlen'},
+  {id:'s4', g:'Steamworks', t:'App anlegen (App-ID)'},
+  {id:'p1', g:'Store-Seite', t:'Kurzbeschreibung und lange Beschreibung schreiben'},
+  {id:'p2', g:'Store-Seite', t:'Capsule-Bilder in allen geforderten Größen'},
+  {id:'p3', g:'Store-Seite', t:'Screenshots (die besten zuerst)'},
+  {id:'p4', g:'Store-Seite', t:'Trailer (Hook in den ersten Sekunden)'},
+  {id:'p5', g:'Store-Seite', t:'Tags, Genre und Inhaltsfragebogen ausfüllen'},
+  {id:'p6', g:'Store-Seite', t:'Seite zur Prüfung einreichen und als „Coming soon“ veröffentlichen'},
+  {id:'m1', g:'Vermarktung', t:'Wishlist-Link in TikTok-Bio, itch.io-Seite und Devlogs'},
+  {id:'m2', g:'Vermarktung', t:'Regelmäßige Devlogs (TikTok / itch.io / Steam-News)'},
+  {id:'m3', g:'Vermarktung', t:'Demo veröffentlichen'},
+  {id:'m4', g:'Vermarktung', t:'Presskit / Kontaktseite'},
+  {id:'r1', g:'Release', t:'Build hochladen und auf Steam testen'},
+  {id:'r2', g:'Release', t:'Release-Datum festlegen und Release-Prüfung bestehen'},
+  {id:'r3', g:'Release', t:'Credits der Assets prüfen (Tab „Assets“)'}
+];
+
+const $ = s => document.querySelector(s);
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S = v => (v == null ? '' : String(v));
+const slug = s => (s || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'game';
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+
+function newProject(name) {
+  return {
+    id: uid(), name,
+    hashtags: '#indiedev #gamedev #godot #horrorgame #devlog',
+    releaseDate: '',
+    chapters: [], notes: [], texts: [], assets: [], checks: {}, devlogs: [],
+    steam: {genre: '', hook: '', features: ''},
+    devlog: {platform: 'tiktok', lang: 'en', nr: '1', title: '', points: ''}
+  };
+}
+
+// Macht aus beliebigen (z. B. von Claude Code bearbeiteten) Daten ein sauberes Projekt:
+// fehlende Felder werden ergänzt, fehlende IDs erzeugt.
+function fixProject(p) {
+  const base = newProject(S(p.name) || 'Projekt');
+  const q = Object.assign(base, p);
+  q.hashtags = S(q.hashtags);
+  q.releaseDate = S(q.releaseDate);
+  q.steam = Object.assign(base.steam, p.steam || {});
+  q.devlog = Object.assign(base.devlog, p.devlog || {});
+  q.checks = p.checks && typeof p.checks === 'object' ? p.checks : {};
+  q.chapters = (p.chapters || []).map(c => ({
+    id: c.id || uid(), title: S(c.title),
+    tasks: (c.tasks || []).map(t => ({id: t.id || uid(), text: S(t.text), done: !!t.done}))
+  }));
+  q.notes = (p.notes || []).map(n => ({id: n.id || uid(), type: n.type === 'bug' ? 'bug' : 'idee', text: S(n.text), done: !!n.done}));
+  q.texts = (p.texts || []).map(t => ({
+    id: t.id || uid(), key: S(t.key), speaker: S(t.speaker),
+    cat: TEXT_CATS.includes(t.cat) ? t.cat : 'Sonstiges', chapter: S(t.chapter), en: S(t.en), de: S(t.de)
+  }));
+  q.assets = (p.assets || []).map(a => ({
+    id: a.id || uid(), name: S(a.name), pack: S(a.pack), type: ASSET_TYPES.includes(a.type) ? a.type : 'Sonstiges',
+    price: S(a.price), license: S(a.license), url: S(a.url), tags: S(a.tags), usedIn: S(a.usedIn), credit: !!a.credit
+  }));
+  q.devlogs = (p.devlogs || []).map(d => ({id: d.id || uid(), date: S(d.date), platform: S(d.platform), title: S(d.title), text: S(d.text)}));
+  return q;
+}
+function fixState(s) {
+  const out = {version: 1, active: s.active, meta: s.meta || {}, projects: {}};
+  for (const id in (s.projects || {})) out.projects[id] = fixProject(Object.assign({}, s.projects[id], {id}));
+  if (!Object.keys(out.projects).length) { const p = newProject('Mein Spiel'); out.projects[p.id] = p; out.active = p.id; }
+  if (!out.projects[out.active]) out.active = Object.keys(out.projects)[0];
+  return out;
+}
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(LS_KEY));
+    if (s && s.projects && Object.keys(s.projects).length) return fixState(s);
+  } catch (e) {}
+  const p = newProject('Mein Spiel');
+  return {version: 1, active: p.id, meta: {}, projects: {[p.id]: p}};
+}
+function loadSettings() {
+  const def = {repo:'', path:'gamedevhub-data.json', branch:'main', token:'', autoSync:false, lastSha:'', lastSync:'', dirty:false, active:''};
+  try { return Object.assign(def, JSON.parse(localStorage.getItem(LS_SET)) || {}); } catch (e) { return def; }
+}
+
+let state = load();
+let settings = loadSettings();
+let tab = 'dashboard';
+let justAdded = null;          // ID des zuletzt angelegten Eintrags (für die Pop-Animation)
+const collapsed = {};          // eingeklappte Kapitel (nur lokal)
+const filters = {
+  texts: {q:'', cat:'', chap:'', miss:false},
+  assets: {q:'', type:''},
+  notes: 'open', hideDone: false
+};
+// Das aktive Spiel gehört nur zu diesem Gerät und wird nicht synchronisiert
+const activeId = () => state.projects[settings.active] ? settings.active : state.active;
+const P = () => state.projects[activeId()];
+
+/* =====================================================================
+   Speichern
+   ===================================================================== */
+const persist = () => localStorage.setItem(LS_KEY, JSON.stringify(state));
+const saveSettings = () => localStorage.setItem(LS_SET, JSON.stringify(settings));
+function save() {
+  state.meta = {updatedAt: new Date().toISOString()};
+  persist();
+  settings.dirty = true; saveSettings();
+  updateChip(); scheduleAutoPush();
+}
+
+/* =====================================================================
+   Hilfsfunktionen
+   ===================================================================== */
+function download(name, text, type = 'text/plain') {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], {type: type + ';charset=utf-8'}));
+  a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function pickFile(accept, cb) {
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = accept;
+  inp.onchange = () => { const f = inp.files[0]; if (f) f.text().then(cb); };
+  inp.click();
+}
+function copyText(text) {
+  if (navigator.clipboard) return navigator.clipboard.writeText(text);
+  const ta = document.createElement('textarea'); ta.value = text;
+  document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+}
+function toast(msg, opt = {}) {
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.innerHTML = `<span>${esc(msg)}</span>`;
+  const close = () => { t.classList.add('out'); setTimeout(() => t.remove(), 260); };
+  if (opt.label) {
+    const b = document.createElement('button');
+    b.textContent = opt.label;
+    b.onclick = () => { if (opt.fn) opt.fn(); close(); };
+    t.appendChild(b);
+  }
+  $('#toasts').appendChild(t);
+  setTimeout(close, opt.ms || (opt.label ? 7000 : 3500));
+}
+// Löschen mit "Rückgängig"-Hinweis: vorher einen Schnappschuss merken
+function undoable(msg, fn) {
+  const snap = JSON.stringify(state);
+  fn(); save(); render();
+  toast(msg, {label: 'Rückgängig', fn: () => { state = fixState(JSON.parse(snap)); save(); render(); }});
+}
+// kleines Funkenfeuerwerk an einem Element
+function burst(el, n = 12) {
+  if (reduce) return;
+  const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('i');
+    const a = Math.random() * Math.PI * 2, d = 26 + Math.random() * 38;
+    s.className = 'spark';
+    s.style.cssText = `left:${cx}px;top:${cy}px;--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d}px;background:hsl(${[0, 12, 35, 48][i % 4]} 85% 60%)`;
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 750);
+  }
+}
+function move(arr, id, dir) {
+  const i = arr.findIndex(x => x.id === id), j = i + dir;
+  if (i < 0 || j < 0 || j >= arr.length) return false;
+  [arr[i], arr[j]] = [arr[j], arr[i]];
+  return true;
+}
+function daysUntil(d) {
+  const t = new Date(); t.setHours(0, 0, 0, 0);
+  return Math.round((new Date(d + 'T00:00:00') - t) / 86400000);
+}
+function bar(label, a, b) {
+  const p = pct(a, b);
+  return `<div class="stat"><div class="row"><span>${label}</span><span>${a}/${b} · ${p}%</span></div><div class="bar"><i data-w="${p}"></i></div></div>`;
+}
+function ring(label, a, b) {
+  const p = pct(a, b);
+  return `<div class="ringbox"><div class="rwrap">
+    <svg viewBox="0 0 120 120" class="ring"><circle class="rbg" cx="60" cy="60" r="52"/><circle class="rfg" cx="60" cy="60" r="52" pathLength="100" data-p="${p}"/></svg>
+    <div class="rnum"><span><span class="count" data-to="${p}">0</span><small>%</small></span></div></div>
+    <div class="rlabel">${label}</div><div class="rsub">${a} von ${b}</div></div>`;
+}
+const tile = (label, n, cls = '') => `<div class="tile ${cls}"><div class="tnum"><span class="count" data-to="${n}">0</span></div><div class="tlabel">${label}</div></div>`;
+
+/* =====================================================================
+   Rendern
+   ===================================================================== */
+function render(anim = false) {
+  const y = window.scrollY;
+  const cur = activeId();
+  $('#projSel').innerHTML = Object.values(state.projects)
+    .map(p => `<option value="${p.id}" ${p.id === cur ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  const view = $('#view');
+  view.classList.toggle('anim', anim && !reduce);
+  const views = {dashboard: vDash, planung: vPlan, texte: vTexts, assets: vAssets, marketing: vMarketing};
+  view.innerHTML = views[tab]();
+  [...view.children].forEach((el, i) => el.style.setProperty('--i', Math.min(i, 10)));
+  justAdded = null;
+  afterRender(anim);
+  moveInd(); updateChip();
+  window.scrollTo(0, anim ? 0 : y);
+}
+// Balken, Ringe und Zahlen animieren (nur bei Tab-Wechsel, sonst sofort)
+function afterRender(anim) {
+  const instant = !anim || reduce;
+  const later = fn => requestAnimationFrame(() => requestAnimationFrame(fn));
+  document.querySelectorAll('.bar i[data-w]').forEach(el => {
+    const w = el.dataset.w + '%';
+    if (instant) { el.style.transition = 'none'; el.style.width = w; } else later(() => el.style.width = w);
+  });
+  document.querySelectorAll('.rfg[data-p]').forEach(el => {
+    const off = 100 - (+el.dataset.p);
+    if (instant) { el.style.transition = 'none'; el.style.strokeDashoffset = off; } else later(() => el.style.strokeDashoffset = off);
+  });
+  document.querySelectorAll('.count').forEach(el => {
+    const to = +el.dataset.to;
+    if (instant) { el.textContent = to; return; }
+    const t0 = performance.now();
+    const step = t => {
+      const k = Math.min(1, (t - t0) / 800);
+      el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+function moveInd() {
+  const b = document.querySelector('nav button.on'), ind = document.querySelector('nav .ind');
+  if (!b || !ind) return;
+  ind.style.width = b.offsetWidth + 'px';
+  ind.style.transform = `translateX(${b.offsetLeft}px)`;
+}
+
+/* ---------- Übersicht ---------- */
+function vDash() {
+  const p = P();
+  const tasks = p.chapters.flatMap(c => c.tasks);
+  const tDone = tasks.filter(t => t.done).length;
+  const withEn = p.texts.filter(t => t.en.trim());
+  const deDone = withEn.filter(t => t.de.trim()).length;
+  const stDone = STEAM.filter(i => p.checks[i.id]).length;
+  const bugs = p.notes.filter(n => n.type === 'bug' && !n.done).length;
+  const ideas = p.notes.filter(n => n.type === 'idee' && !n.done).length;
+  const next = p.chapters.flatMap(c => c.tasks.filter(t => !t.done).map(t => ({t, c}))).slice(0, 6);
+  let cd = '';
+  if (p.releaseDate) {
+    const d = daysUntil(p.releaseDate);
+    cd = d > 0 ? `<div class="cdnum"><b><span class="count" data-to="${d}">0</span></b> Tage bis zum Ziel</div>`
+       : d === 0 ? `<div class="cdnum"><b>Heute</b> ist der große Tag</div>`
+       : `<div class="cdnum">Ziel war vor ${-d} Tagen</div>`;
+  }
+  return `
+  <div class="hero">
+    <div><div class="eyebrow">Projekt</div><h2 class="pname">${esc(p.name)}</h2></div>
+    <div class="countdown">${cd}<label>Ziel-Datum <input type="date" data-rel value="${esc(p.releaseDate)}"></label></div>
+  </div>
+  <div class="rings card">${ring('Aufgaben', tDone, tasks.length)}${ring('Untertitel DE', deDone, withEn.length)}${ring('Steam', stDone, STEAM.length)}</div>
+  <div class="tiles">${tile('Offene Bugs', bugs, 'bug')}${tile('Offene Ideen', ideas, 'idee')}${tile('Assets', p.assets.length)}${tile('Texte', p.texts.length)}</div>
+  <div class="grid2">
+    <section class="card"><h2>Als Nächstes</h2>
+      ${next.map(({t, c}) => `<button class="link" data-tab="planung">${esc(t.text || '(leer)')}<small>${esc(c.title)}</small></button>`).join('')
+        || '<p class="hint">Keine offenen Aufgaben. Lege welche im Tab „Planung“ an.</p>'}
+    </section>
+    <section class="card"><h2>Kapitel</h2>
+      ${p.chapters.map(c => bar(esc(c.title || 'Kapitel'), c.tasks.filter(t => t.done).length, c.tasks.length)).join('')
+        || '<p class="hint">Noch keine Kapitel.</p>'}
+    </section>
+  </div>`;
+}
+
+/* ---------- Planung ---------- */
+function vPlan() {
+  const p = P(), nf = filters.notes;
+  const chapters = p.chapters.map((c, ci) => {
+    const done = c.tasks.filter(t => t.done).length;
+    const rows = c.tasks.map((t, ti) => ({t, ti})).filter(({t}) => !(filters.hideDone && t.done)).map(({t, ti}) => `
+      <div class="row task ${t.done ? 'done' : ''} ${t.id === justAdded ? 'enter' : ''}">
+        <input type="checkbox" data-coll="tasks" data-cid="${c.id}" data-id="${t.id}" data-field="done" ${t.done ? 'checked' : ''}>
+        <input type="text" class="grow" data-coll="tasks" data-cid="${c.id}" data-id="${t.id}" data-field="text" value="${esc(t.text)}">
+        <button class="ghost sm" data-act="moveTask" data-cid="${c.id}" data-id="${t.id}" data-dir="-1" ${ti === 0 ? 'disabled' : ''}>▲</button>
+        <button class="ghost sm" data-act="moveTask" data-cid="${c.id}" data-id="${t.id}" data-dir="1" ${ti === c.tasks.length - 1 ? 'disabled' : ''}>▼</button>
+        <button class="ghost sm" data-act="delTask" data-cid="${c.id}" data-id="${t.id}">✕</button>
+      </div>`).join('');
+    return `
+    <section class="card chap ${collapsed[c.id] ? 'collapsed' : ''} ${c.id === justAdded ? 'enter' : ''}" data-chapter="${c.id}">
+      <div class="row chead">
+        <button class="ghost caret" data-act="toggleChapter" data-id="${c.id}" aria-label="Ein-/Ausklappen">▾</button>
+        <input class="grow title" data-coll="chapters" data-id="${c.id}" data-field="title" value="${esc(c.title)}" placeholder="Kapitelname">
+        <span class="cprog">${done}/${c.tasks.length}</span>
+        <button class="ghost sm" data-act="moveChapter" data-id="${c.id}" data-dir="-1" ${ci === 0 ? 'disabled' : ''}>▲</button>
+        <button class="ghost sm" data-act="moveChapter" data-id="${c.id}" data-dir="1" ${ci === p.chapters.length - 1 ? 'disabled' : ''}>▼</button>
+        <button class="ghost sm" data-act="delChapter" data-id="${c.id}" title="Kapitel löschen">✕</button>
+      </div>
+      <div class="bar mini"><i data-w="${pct(done, c.tasks.length)}"></i></div>
+      <div class="cbody"><div class="cinner">
+        ${rows}
+        <div class="row"><input class="grow" placeholder="Neue Aufgabe … (Enter)" data-newtask="${c.id}"></div>
+      </div></div>
+    </section>`;
+  }).join('');
+
+  const shown = p.notes.filter(n => nf === 'all' || (nf === 'done' && n.done) || (!n.done && (nf === 'open' || nf === n.type)));
+  const notes = shown.map(n => `
+    <div class="row task ${n.done ? 'done' : ''} ${n.id === justAdded ? 'enter' : ''}">
+      <input type="checkbox" data-coll="notes" data-id="${n.id}" data-field="done" ${n.done ? 'checked' : ''}>
+      <span class="badge ${n.type}" data-act="toggleNoteType" data-id="${n.id}" title="Klicken zum Wechseln">${n.type}</span>
+      <input type="text" class="grow" data-coll="notes" data-id="${n.id}" data-field="text" value="${esc(n.text)}">
+      <button class="ghost sm" data-act="delNote" data-id="${n.id}">✕</button>
+    </div>`).join('');
+  const chip = (f, label) => `<button class="${nf === f ? 'on' : ''}" data-act="noteFilter" data-f="${f}">${label}</button>`;
+  return `
+    <div class="toolbar">
+      <button class="pri" data-act="addChapter">+ Kapitel</button>
+      <label><input type="checkbox" id="hideDone" ${filters.hideDone ? 'checked' : ''}> Erledigte ausblenden</label>
+    </div>
+    <div>${chapters || '<p class="hint">Noch keine Kapitel. Lege das erste mit „+ Kapitel“ an.</p>'}</div>
+    <section class="card"><h2>Ideen &amp; Bugs</h2>
+      <div class="chips">${chip('open', 'Offen')}${chip('bug', 'Bugs')}${chip('idee', 'Ideen')}${chip('done', 'Erledigt')}${chip('all', 'Alle')}</div>
+      <div class="row">
+        <select id="noteType"><option value="idee">Idee</option><option value="bug">Bug</option></select>
+        <input id="noteText" class="grow" placeholder="Beschreibung … (Enter)">
+        <button data-act="addNote">Hinzufügen</button>
+      </div>
+      ${notes || '<p class="hint">Nichts in dieser Ansicht.</p>'}
+    </section>`;
+}
+function updatePlanProgress(cid, justChecked) {
+  const c = P().chapters.find(c => c.id === cid), card = document.querySelector(`[data-chapter="${cid}"]`);
+  if (!c || !card) return;
+  const done = c.tasks.filter(t => t.done).length;
+  card.querySelector('.cprog').textContent = `${done}/${c.tasks.length}`;
+  const i = card.querySelector('.bar i');
+  i.style.transition = 'width .6s cubic-bezier(.2,.8,.2,1)';
+  i.style.width = pct(done, c.tasks.length) + '%';
+  if (justChecked && c.tasks.length && done === c.tasks.length) {
+    burst(card.querySelector('.cprog'), 28);
+    toast(`„${c.title || 'Kapitel'}“ ist komplett erledigt!`);
+  }
+}
+
+/* ---------- Texte ---------- */
+function vTexts() {
+  const f = filters.texts, p = P();
+  return `
+  <div class="toolbar">
+    <input id="tq" placeholder="Suchen (Key, Sprecher, Text)…" value="${esc(f.q)}">
+    <select id="tcat"><option value="">Alle Kategorien</option>${TEXT_CATS.map(c => `<option ${f.cat === c ? 'selected' : ''}>${c}</option>`).join('')}</select>
+    <select id="tchap"><option value="">Alle Kapitel</option>${p.chapters.map(c => `<option value="${c.id}" ${f.chap === c.id ? 'selected' : ''}>${esc(c.title)}</option>`).join('')}<option value="-" ${f.chap === '-' ? 'selected' : ''}>(ohne Kapitel)</option></select>
+    <label><input type="checkbox" id="tmiss" ${f.miss ? 'checked' : ''}> nur ohne DE</label>
+    <button class="pri" data-act="addText">+ Text</button>
+  </div>
+  <div class="toolbar">
+    <button data-act="expCsv">Godot-CSV (keys,en,de)</button>
+    <button data-act="expJsonEn">JSON EN</button>
+    <button data-act="expJsonDe">JSON DE</button>
+    <button data-act="impCsv">CSV importieren</button>
+  </div>
+  <div id="textList">${textList()}</div>`;
+}
+function textList() {
+  const p = P(), f = filters.texts, q = f.q.toLowerCase();
+  const counts = {};
+  p.texts.forEach(t => { const k = t.key.trim(); if (k) counts[k] = (counts[k] || 0) + 1; });
+  const list = p.texts.filter(t =>
+    (!f.cat || t.cat === f.cat) &&
+    (!f.chap || (f.chap === '-' ? !t.chapter : t.chapter === f.chap)) &&
+    (!f.miss || (t.en.trim() && !t.de.trim())) &&
+    (!q || [t.key, t.speaker, t.en, t.de].join(' ').toLowerCase().includes(q)));
+  const chapOpts = sel => `<option value="">Kapitel …</option>` +
+    p.chapters.map(c => `<option value="${c.id}" ${c.id === sel ? 'selected' : ''}>${esc(c.title)}</option>`).join('');
+  const rows = list.map(t => `
+    <div class="trow ${counts[t.key.trim()] > 1 ? 'dupe' : ''} ${t.id === justAdded ? 'enter' : ''}">
+      <div class="tmeta">
+        <input class="mono" data-coll="texts" data-id="${t.id}" data-field="key" value="${esc(t.key)}" placeholder="KEY_ID" title="Eindeutiger Key">
+        <input data-coll="texts" data-id="${t.id}" data-field="speaker" value="${esc(t.speaker)}" placeholder="Sprecher">
+        <select data-coll="texts" data-id="${t.id}" data-field="cat">${TEXT_CATS.map(c => `<option ${t.cat === c ? 'selected' : ''}>${c}</option>`).join('')}</select>
+        <select data-coll="texts" data-id="${t.id}" data-field="chapter">${chapOpts(t.chapter)}</select>
+        <button class="ghost sm" data-act="delText" data-id="${t.id}">✕</button>
+      </div>
+      <div class="ttext">
+        <textarea data-coll="texts" data-id="${t.id}" data-field="en" placeholder="English text">${esc(t.en)}</textarea>
+        <textarea class="${t.en.trim() && !t.de.trim() ? 'miss' : ''}" data-coll="texts" data-id="${t.id}" data-field="de" placeholder="Deutscher Untertitel">${esc(t.de)}</textarea>
+      </div>
+    </div>`).join('');
+  return `<p class="hint">${list.length} von ${p.texts.length} Texten · roter Rahmen = doppelter Key · gelb = deutsche Übersetzung fehlt</p>` + rows;
+}
+function markDupes() {
+  const counts = {};
+  P().texts.forEach(t => { const k = t.key.trim(); if (k) counts[k] = (counts[k] || 0) + 1; });
+  document.querySelectorAll('.trow').forEach(r => {
+    const k = r.querySelector('[data-field=key]').value.trim();
+    r.classList.toggle('dupe', !!k && counts[k] > 1);
+  });
+}
+
+/* ---------- Assets ---------- */
+function vAssets() {
+  return `
+  <div class="toolbar">
+    <input id="aq" placeholder="Suchen…" value="${esc(filters.assets.q)}">
+    <select id="atype"><option value="">Alle Typen</option>${ASSET_TYPES.map(t => `<option ${filters.assets.type === t ? 'selected' : ''}>${t}</option>`).join('')}</select>
+    <button class="pri" data-act="addAsset">+ Asset</button>
+    <button data-act="expCredits">Credits-Liste exportieren</button>
+  </div>
+  <div id="assetList">${assetList()}</div>`;
+}
+function assetList() {
+  const p = P(), f = filters.assets, q = f.q.toLowerCase();
+  const list = p.assets.filter(a => (!f.type || a.type === f.type) && (!q || Object.values(a).join(' ').toLowerCase().includes(q)));
+  const sum = p.assets.reduce((s, a) => s + (parseFloat(a.price) || 0), 0);
+  const cards = list.map(a => `
+    <section class="card ${a.id === justAdded ? 'enter' : ''}">
+      <div class="agrid">
+        <input class="title wide" data-coll="assets" data-id="${a.id}" data-field="name" value="${esc(a.name)}" placeholder="Name">
+        <input data-coll="assets" data-id="${a.id}" data-field="pack" value="${esc(a.pack)}" placeholder="Pack / Bundle">
+        <select data-coll="assets" data-id="${a.id}" data-field="type">${ASSET_TYPES.map(t => `<option ${a.type === t ? 'selected' : ''}>${t}</option>`).join('')}</select>
+        <input type="number" step="0.01" min="0" data-coll="assets" data-id="${a.id}" data-field="price" value="${esc(a.price)}" placeholder="Preis">
+        <input data-coll="assets" data-id="${a.id}" data-field="license" value="${esc(a.license)}" placeholder="Lizenz">
+        <input class="wide" data-coll="assets" data-id="${a.id}" data-field="url" value="${esc(a.url)}" placeholder="Link (itch.io, Asset Store …)">
+        <input class="wide" data-coll="assets" data-id="${a.id}" data-field="tags" value="${esc(a.tags)}" placeholder="Tags (Komma getrennt)">
+        <input class="wide" data-coll="assets" data-id="${a.id}" data-field="usedIn" value="${esc(a.usedIn)}" placeholder="Wo benutzt? (Szene, Kapitel …)">
+      </div>
+      <div class="row" style="margin:10px 0 0">
+        <label class="row" style="margin:0;cursor:pointer"><input type="checkbox" data-coll="assets" data-id="${a.id}" data-field="credit" ${a.credit ? 'checked' : ''}> Credit nötig</label>
+        <span class="grow"></span>
+        <button class="ghost" data-act="delAsset" data-id="${a.id}">Löschen</button>
+      </div>
+    </section>`).join('');
+  return `<p class="hint">${list.length} von ${p.assets.length} Assets · Gesamtpreis: ${sum.toFixed(2)}</p>` + cards;
+}
+
+/* ---------- Marketing ---------- */
+function vMarketing() {
+  const p = P(), d = p.devlog, s = p.steam;
+  const groups = [...new Set(STEAM.map(i => i.g))];
+  const done = STEAM.filter(i => p.checks[i.id]).length;
+  const checklist = groups.map(g => `<h3>${g}</h3>` + STEAM.filter(i => i.g === g).map(i =>
+    `<label class="chk"><input type="checkbox" data-chk="${i.id}" ${p.checks[i.id] ? 'checked' : ''}><span>${esc(i.t)}</span></label>`).join('')).join('');
+  const opt = (v, cur, label) => `<option value="${v}" ${v === cur ? 'selected' : ''}>${label}</option>`;
+  const hist = p.devlogs.map(h => `
+    <div class="hentry"><div class="row"><b class="grow">${esc(h.title)}</b><span class="hint" style="margin:0">${esc(h.date)} · ${esc(h.platform)}</span>
+      <button class="ghost sm" data-act="copyHist" data-id="${h.id}">Kopieren</button>
+      <button class="ghost sm" data-act="delHist" data-id="${h.id}">✕</button></div></div>`).join('');
+  return `
+  <section class="card"><h2>Steam- &amp; Release-Checkliste</h2>
+    ${bar('Fortschritt', done, STEAM.length)}${checklist}</section>
+
+  <section class="card"><h2>Devlog-Generator</h2>
+    <p class="hint">Baut aus Stichpunkten einen fertigen Post. Pro Zeile ein Stichpunkt.</p>
+    <div class="row">
+      <select data-dl="platform">${opt('tiktok', d.platform, 'TikTok')}${opt('itch', d.platform, 'itch.io Devlog')}${opt('steam', d.platform, 'Steam-News')}</select>
+      <select data-dl="lang">${opt('en', d.lang, 'Englisch')}${opt('de', d.lang, 'Deutsch')}</select>
+      <input data-dl="nr" value="${esc(d.nr)}" placeholder="Nr." style="width:70px">
+      <input class="grow" data-dl="title" value="${esc(d.title)}" placeholder="Titel / Hook">
+    </div>
+    <textarea data-dl="points" placeholder="Neues Monster-Verhalten&#10;Wohnung neu gebaut&#10;Inventar fertig" style="min-height:90px">${esc(d.points)}</textarea>
+    <div class="row" style="margin-top:6px"><input class="grow" data-pf="hashtags" value="${esc(p.hashtags)}" placeholder="Hashtags"></div>
+    <textarea id="dlOut" readonly style="min-height:150px">${esc(genDevlog())}</textarea>
+    <div class="row" style="margin-top:6px">
+      <button data-act="copy" data-target="dlOut">Kopieren</button>
+      <button class="pri" data-act="saveDevlog">Als gepostet speichern</button>
+    </div>
+    <details class="hist"><summary>Bisherige Devlogs (${p.devlogs.length})</summary>${hist || '<p class="hint">Noch keine gespeichert.</p>'}</details>
+  </section>
+
+  <section class="card"><h2>Steam-Beschreibung</h2>
+    <p class="hint">Erzeugt eine Kurzbeschreibung und einen Langtext mit Steam-Formatierung ([h2], [list]).</p>
+    <div class="row"><input class="grow" data-st="genre" value="${esc(s.genre)}" placeholder="Genre, z. B. first-person horror game"></div>
+    <textarea data-st="hook" placeholder="Worum geht es? (ein bis zwei Sätze)" style="min-height:60px">${esc(s.hook)}</textarea>
+    <textarea data-st="features" placeholder="Features, eine pro Zeile" style="min-height:90px;margin-top:6px">${esc(s.features)}</textarea>
+    <textarea id="stOut" readonly style="min-height:200px;margin-top:6px">${esc(genSteam())}</textarea>
+    <button data-act="copy" data-target="stOut">Kopieren</button>
+  </section>`;
+}
+
+/* =====================================================================
+   Generatoren
+   ===================================================================== */
+function genDevlog() {
+  const p = P(), d = p.devlog, en = d.lang === 'en';
+  const pts = d.points.split('\n').map(s => s.trim()).filter(Boolean);
+  const head = `${p.name} – Devlog #${d.nr || '?'}${d.title ? ': ' + d.title : ''}`;
+  if (d.platform === 'tiktok') {
+    return [head, '', en ? 'What changed this time:' : 'Das hat sich getan:',
+      ...pts.map(x => '• ' + x), '', en ? 'Follow for more devlogs!' : 'Folge mir für mehr Devlogs!', '', p.hashtags].join('\n');
+  }
+  if (d.platform === 'itch') {
+    return ['# ' + head, '', en ? 'Hey everyone! Here is what I worked on:' : 'Hallo zusammen! Daran habe ich gearbeitet:', '',
+      ...pts.map(x => '- ' + x), '', en ? 'Thanks for playing and reading!' : 'Danke fürs Spielen und Lesen!'].join('\n');
+  }
+  return ['[h2]' + head + '[/h2]', en ? 'Hey everyone! Here is what I worked on:' : 'Hallo zusammen! Daran habe ich gearbeitet:',
+    '[list]', ...pts.map(x => '[*] ' + x), '[/list]',
+    en ? 'Add the game to your wishlist to stay updated!' : 'Setz das Spiel auf deine Wunschliste, um nichts zu verpassen!'].join('\n');
+}
+function genSteam() {
+  const p = P(), s = p.steam;
+  const feats = s.features.split('\n').map(x => x.trim()).filter(Boolean);
+  const short = `${p.name} is a ${s.genre || '[genre]'}${s.hook ? ' where ' + s.hook.replace(/^where\s+/i, '').replace(/\.$/, '') : ''}.`;
+  return ['KURZBESCHREIBUNG:', short, '', 'LANGBESCHREIBUNG:', `[h2]About ${p.name}[/h2]`, s.hook || '[Worum geht es?]', '',
+    '[h2]Features[/h2]', '[list]', ...(feats.length ? feats.map(x => '[*] ' + x) : ['[*] [Feature]']), '[/list]'].join('\n');
+}
+
+/* =====================================================================
+   Export / Import (Texte)
+   ===================================================================== */
+const csvCell = s => { s = String(s ?? ''); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+function parseCsv(txt) {
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < txt.length; i++) {
+    const c = txt[i];
+    if (q) {
+      if (c === '"') { if (txt[i + 1] === '"') { cur += '"'; i++; } else q = false; }
+      else cur += c;
+    } else if (c === '"') q = true;
+    else if (c === ',') { row.push(cur); cur = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && txt[i + 1] === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; }
+    else cur += c;
+  }
+  if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+  return rows;
+}
+function textJson(lang) {
+  const o = {};
+  P().texts.forEach(t => { const k = t.key.trim(); if (k && t[lang].trim()) o[k] = t[lang]; });
+  return JSON.stringify(o, null, 2);
+}
+
+/* =====================================================================
+   GitHub-Sync
+   Ablauf: Wir merken uns den SHA der Datei, den wir zuletzt gesehen haben.
+   Ändert jemand anderes die Datei (Claude Code, anderes Gerät), weicht der
+   SHA ab. Dann laden wir (wenn wir nichts Ungespeichertes haben) oder
+   warnen vor einem Konflikt, statt blind zu überschreiben.
+   ===================================================================== */
+const b64enc = s => { const b = new TextEncoder().encode(s); let bin = ''; for (let i = 0; i < b.length; i += 0x8000) bin += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(bin); };
+const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0)));
+const configured = () => !!(settings.repo && settings.path && settings.token);
+const ghUrl = () => `https://api.github.com/repos/${settings.repo}/contents/${settings.path}`;
+const ghHead = () => ({Authorization: 'Bearer ' + settings.token, Accept: 'application/vnd.github+json'});
+let syncFlag = '';             // '', 'busy', 'conflict', 'error'
+let pushTimer = null, busy = false;
+
+function syncMsg(t, ok) { const m = $('#syncMsg'); m.textContent = t; m.style.color = ok === false ? 'var(--ac2)' : ok ? 'var(--ok)' : 'var(--mut)'; }
+function updateChip() {
+  const c = $('#syncChip'); let k, txt;
+  if (!configured()) { k = 'off'; txt = 'Sync aus'; }
+  else if (syncFlag === 'busy') { k = 'busy'; txt = 'Sync …'; }
+  else if (syncFlag === 'conflict') { k = 'conflict'; txt = 'Konflikt'; }
+  else if (syncFlag === 'error') { k = 'error'; txt = 'Sync-Fehler'; }
+  else if (settings.dirty) { k = 'dirty'; txt = 'Ungespeichert'; }
+  else { k = 'ok'; txt = 'Synchron'; }
+  c.className = 'chip ' + k; c.querySelector('span').textContent = txt;
+  const last = $('#syncLast');
+  if (last) last.textContent = settings.lastSync ? 'Letzter Abgleich: ' + new Date(settings.lastSync).toLocaleString('de-DE') : '';
+}
+async function ghFetchRemote() {
+  const r = await fetch(ghUrl() + '?ref=' + encodeURIComponent(settings.branch), {headers: ghHead(), cache: 'no-store'});
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(r.status + ' ' + (await r.text()).slice(0, 120));
+  const j = await r.json();
+  let text;
+  if (j.content && j.encoding === 'base64') text = b64dec(j.content);
+  else {                                  // Datei größer als 1 MB: über die Blob-API holen
+    const br = await fetch(j.git_url, {headers: ghHead(), cache: 'no-store'});
+    if (!br.ok) throw new Error('Blob ' + br.status);
+    text = b64dec((await br.json()).content);
+  }
+  return {sha: j.sha, data: JSON.parse(text)};
+}
+function applyRemote(rem) {
+  if (!rem.data || !rem.data.projects) throw new Error('Datei hat kein gültiges Format.');
+  state = fixState(rem.data); persist();
+  settings.lastSha = rem.sha; settings.dirty = false; settings.lastSync = new Date().toISOString(); saveSettings();
+  syncFlag = ''; render();
+}
+const localIsEmpty = () => Object.values(state.projects).every(p => !p.chapters.length && !p.texts.length && !p.assets.length && !p.notes.length);
+
+async function ghPull() {
+  if (!configured()) return syncMsg('Bitte Repo, Pfad und Token ausfüllen.', false);
+  if (busy) return;
+  busy = true; syncFlag = 'busy'; updateChip(); syncMsg('Lade …');
+  try {
+    const rem = await ghFetchRemote();
+    if (!rem) { syncFlag = ''; syncMsg('Datei existiert noch nicht. Erst „Zu GitHub speichern“.', false); return; }
+    if (settings.dirty && !confirm('Du hast lokale Änderungen, die noch nicht auf GitHub sind. Trotzdem durch die GitHub-Version ersetzen?')) { syncFlag = ''; syncMsg('Abgebrochen.'); return; }
+    applyRemote(rem); syncMsg('Geladen.', true);
+  } catch (e) { syncFlag = 'error'; syncMsg('Fehler: ' + e.message, false); }
+  finally { busy = false; updateChip(); }
+}
+async function ghPush(silent) {
+  if (!configured()) return silent ? null : syncMsg('Bitte Repo, Pfad und Token ausfüllen.', false);
+  if (busy) return;
+  busy = true; syncFlag = 'busy'; updateChip(); if (!silent) syncMsg('Speichere …');
+  try {
+    const rem = await ghFetchRemote();
+    if (rem && rem.sha !== settings.lastSha) {          // jemand anderes hat die Datei geändert
+      if (silent || !confirm('Auf GitHub gibt es Änderungen, die du noch nicht geladen hast (z. B. von Claude Code oder einem anderen Gerät). Mit OK werden sie überschrieben. Abbrechen und zuerst laden?')) {
+        syncFlag = 'conflict';
+        if (silent) toast('GitHub hat neuere Daten. Auto-Speichern pausiert.', {label: 'Von GitHub laden', fn: ghPull, ms: 9000});
+        else syncMsg('Abgebrochen. Bitte zuerst von GitHub laden.', false);
+        return;
+      }
+    }
+    const body = {message: 'Game Dev Hub: Daten aktualisiert', content: b64enc(JSON.stringify(state, null, 2) + '\n'), branch: settings.branch};
+    if (rem) body.sha = rem.sha;
+    const w = await fetch(ghUrl(), {method: 'PUT', headers: ghHead(), body: JSON.stringify(body)});
+    if (!w.ok) throw new Error(w.status + ' ' + (await w.text()).slice(0, 120));
+    settings.lastSha = (await w.json()).content.sha; settings.dirty = false; settings.lastSync = new Date().toISOString(); saveSettings();
+    syncFlag = ''; if (!silent) syncMsg('Gespeichert.', true);
+  } catch (e) { syncFlag = 'error'; if (!silent) syncMsg('Fehler: ' + e.message, false); }
+  finally { busy = false; updateChip(); }
+}
+// Prüft im Hintergrund, ob sich die Datei auf GitHub geändert hat
+async function autoPull() {
+  if (!configured() || busy) return;
+  try {
+    const rem = await ghFetchRemote();
+    if (!rem || rem.sha === settings.lastSha) return;
+    if (!settings.dirty || (!settings.lastSha && localIsEmpty())) {
+      applyRemote(rem); toast('Neue Daten von GitHub geladen.');
+    } else {
+      syncFlag = 'conflict'; updateChip();
+      toast('GitHub hat neuere Daten, du hast aber ungespeicherte Änderungen.', {label: 'Von GitHub laden', fn: ghPull, ms: 9000});
+    }
+  } catch (e) { /* offline o. Ä.: still ignorieren */ }
+}
+function scheduleAutoPush() {
+  if (!settings.autoSync || !configured()) return;
+  clearTimeout(pushTimer);
+  pushTimer = setTimeout(() => ghPush(true), 3000);
+}
+
+/* =====================================================================
+   Aktionen (Buttons mit data-act)
+   ===================================================================== */
+const actions = {
+  addProject() {
+    const n = prompt('Name des neuen Spiels:'); if (!n) return;
+    const p = newProject(n.trim()); state.projects[p.id] = p; settings.active = p.id; saveSettings(); save(); render(true);
+  },
+  renameProject() {
+    const n = prompt('Neuer Name:', P().name); if (!n) return;
+    P().name = n.trim(); save(); render();
+  },
+  delProject() {
+    if (Object.keys(state.projects).length < 2) return alert('Das letzte Spiel kann nicht gelöscht werden.');
+    if (!confirm(`„${P().name}“ mit allen Daten löschen?`)) return;
+    undoable('Spiel gelöscht.', () => { delete state.projects[activeId()]; settings.active = Object.keys(state.projects)[0]; saveSettings(); });
+  },
+  exportAll() { download(`gamedevhub_backup_${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(state, null, 2), 'application/json'); },
+  importAll() {
+    pickFile('.json', txt => {
+      try {
+        const d = JSON.parse(txt); if (!d.projects) throw 0;
+        if (!confirm('Alle lokalen Daten durch das Backup ersetzen?')) return;
+        state = fixState(d); save(); render(true);
+      } catch (e) { alert('Keine gültige Backup-Datei.'); }
+    });
+  },
+  openSync() {
+    $('#gRepo').value = settings.repo; $('#gPath').value = settings.path;
+    $('#gBranch').value = settings.branch; $('#gToken').value = settings.token; $('#gAuto').checked = settings.autoSync;
+    syncMsg(''); updateChip(); $('#syncDlg').showModal();
+  },
+  closeSync() { $('#syncDlg').close(); },
+  ghPull, ghPush: () => ghPush(false),
+
+  addChapter() {
+    const c = {id: uid(), title: 'Kapitel ' + (P().chapters.length + 1), tasks: []};
+    P().chapters.push(c); justAdded = c.id; save(); render();
+    const el = document.querySelector(`[data-coll=chapters][data-id="${c.id}"]`); if (el) { el.focus(); el.select(); }
+  },
+  delChapter(b) { undoable('Kapitel gelöscht.', () => { P().chapters = P().chapters.filter(c => c.id !== b.dataset.id); }); },
+  moveChapter(b) { if (move(P().chapters, b.dataset.id, +b.dataset.dir)) { save(); render(); } },
+  toggleChapter(b) {
+    collapsed[b.dataset.id] = !collapsed[b.dataset.id];
+    b.closest('.chap').classList.toggle('collapsed', collapsed[b.dataset.id]);
+  },
+  delTask(b) { undoable('Aufgabe gelöscht.', () => { const c = P().chapters.find(c => c.id === b.dataset.cid); c.tasks = c.tasks.filter(t => t.id !== b.dataset.id); }); },
+  moveTask(b) { const c = P().chapters.find(c => c.id === b.dataset.cid); if (move(c.tasks, b.dataset.id, +b.dataset.dir)) { save(); render(); } },
+  addNote() {
+    const t = $('#noteText').value.trim(); if (!t) return;
+    const n = {id: uid(), type: $('#noteType').value, text: t, done: false};
+    P().notes.unshift(n); justAdded = n.id; save(); render();
+    $('#noteText').focus();
+  },
+  delNote(b) { undoable('Eintrag gelöscht.', () => { P().notes = P().notes.filter(n => n.id !== b.dataset.id); }); },
+  noteFilter(b) { filters.notes = b.dataset.f; render(); },
+  toggleNoteType(b) { const n = P().notes.find(n => n.id === b.dataset.id); n.type = n.type === 'bug' ? 'idee' : 'bug'; save(); render(); },
+
+  addText() {
+    const p = P(); let n = p.texts.length + 1, key;
+    do { key = 'TXT_' + String(n++).padStart(3, '0'); } while (p.texts.some(t => t.key === key));
+    const t = {id: uid(), key, speaker: '', cat: 'Dialog', chapter: '', en: '', de: ''};
+    p.texts.push(t); justAdded = t.id;
+    Object.assign(filters.texts, {q: '', cat: '', chap: '', miss: false}); save(); render();
+    const el = document.querySelector(`[data-id="${t.id}"][data-field="en"]`); if (el) { el.focus(); el.scrollIntoView({block: 'center'}); }
+  },
+  delText(b) { undoable('Text gelöscht.', () => { P().texts = P().texts.filter(t => t.id !== b.dataset.id); }); },
+  expCsv() {
+    const rows = [['keys', 'en', 'de'], ...P().texts.filter(t => t.key.trim()).map(t => [t.key.trim(), t.en, t.de])];
+    download(`${slug(P().name)}_translations.csv`, rows.map(r => r.map(csvCell).join(',')).join('\n'), 'text/csv');
+  },
+  expJsonEn() { download(`${slug(P().name)}_en.json`, textJson('en'), 'application/json'); },
+  expJsonDe() { download(`${slug(P().name)}_de.json`, textJson('de'), 'application/json'); },
+  impCsv() {
+    pickFile('.csv', txt => {
+      const rows = parseCsv(txt); if (rows.length < 2) return alert('Keine Daten gefunden.');
+      const h = rows[0].map(x => x.trim().toLowerCase());
+      const ik = h.indexOf('keys') >= 0 ? h.indexOf('keys') : h.indexOf('key'), ie = h.indexOf('en'), id = h.indexOf('de');
+      if (ik < 0) return alert('Kopfzeile braucht eine Spalte „keys“ (und „en“ / „de“).');
+      let added = 0, updated = 0; const p = P();
+      rows.slice(1).forEach(r => {
+        const key = (r[ik] || '').trim(); if (!key) return;
+        const en = ie >= 0 ? r[ie] || '' : '', de = id >= 0 ? r[id] || '' : '';
+        const ex = p.texts.find(t => t.key === key);
+        if (ex) { if (ie >= 0) ex.en = en; if (id >= 0) ex.de = de; updated++; }
+        else { p.texts.push({id: uid(), key, speaker: '', cat: 'Dialog', chapter: '', en, de}); added++; }
+      });
+      save(); render(); toast(`${added} neu, ${updated} aktualisiert.`);
+    });
+  },
+
+  addAsset() {
+    const a = {id: uid(), name: '', pack: '', type: '3D-Modell', price: '', license: '', url: '', tags: '', usedIn: '', credit: false};
+    P().assets.unshift(a); justAdded = a.id; Object.assign(filters.assets, {q: '', type: ''}); save(); render();
+    const el = document.querySelector(`[data-id="${a.id}"][data-field="name"]`); if (el) el.focus();
+  },
+  delAsset(b) { undoable('Asset gelöscht.', () => { P().assets = P().assets.filter(a => a.id !== b.dataset.id); }); },
+  expCredits() {
+    const lines = P().assets.filter(a => a.credit).map(a =>
+      `${a.name || '(ohne Name)'}${a.pack ? ' – ' + a.pack : ''}${a.license ? ' (' + a.license + ')' : ''}${a.url ? ' – ' + a.url : ''}`);
+    if (!lines.length) return toast('Kein Asset ist mit „Credit nötig“ markiert.');
+    download(`${slug(P().name)}_credits.txt`, lines.join('\n'));
+  },
+
+  copy(b) { copyText(document.getElementById(b.dataset.target).value); toast('Kopiert.'); },
+  saveDevlog() {
+    const p = P(), d = p.devlog;
+    if (!d.points.trim()) return toast('Erst Stichpunkte eingeben.');
+    p.devlogs.unshift({id: uid(), date: new Date().toISOString().slice(0, 10), platform: d.platform, title: d.title || '(ohne Titel)', text: genDevlog()});
+    const n = parseInt(d.nr, 10); if (!isNaN(n)) d.nr = String(n + 1);
+    d.title = ''; d.points = ''; save(); render(); toast('Devlog gespeichert, Nummer erhöht.');
+  },
+  copyHist(b) { const h = P().devlogs.find(h => h.id === b.dataset.id); if (h) { copyText(h.text); toast('Kopiert.'); } },
+  delHist(b) { undoable('Devlog gelöscht.', () => { P().devlogs = P().devlogs.filter(h => h.id !== b.dataset.id); }); }
+};
+
+/* =====================================================================
+   Events
+   ===================================================================== */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-tab]');
+  if (t) { tab = t.dataset.tab; render(true); return; }
+  const b = e.target.closest('[data-act]');
+  if (b && actions[b.dataset.act]) actions[b.dataset.act](b);
+});
+
+// Änderungen werden gespeichert, sobald ein Feld verlassen wird
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (el.id === 'projSel') { settings.active = el.value; saveSettings(); render(true); return; }
+  if (el.id === 'tcat') { filters.texts.cat = el.value; $('#textList').innerHTML = textList(); return; }
+  if (el.id === 'tchap') { filters.texts.chap = el.value; $('#textList').innerHTML = textList(); return; }
+  if (el.id === 'tmiss') { filters.texts.miss = el.checked; $('#textList').innerHTML = textList(); return; }
+  if (el.id === 'atype') { filters.assets.type = el.value; $('#assetList').innerHTML = assetList(); return; }
+  if (el.id === 'hideDone') { filters.hideDone = el.checked; render(); return; }
+  if (['gRepo', 'gPath', 'gBranch', 'gToken', 'gAuto'].includes(el.id)) {
+    settings.repo = $('#gRepo').value.trim(); settings.path = $('#gPath').value.trim() || 'gamedevhub-data.json';
+    settings.branch = $('#gBranch').value.trim() || 'main'; settings.token = $('#gToken').value.trim();
+    settings.autoSync = $('#gAuto').checked; saveSettings(); updateChip();
+    if (settings.autoSync && settings.dirty) scheduleAutoPush();
+    return;
+  }
+  if (el.dataset.rel !== undefined) { P().releaseDate = el.value; save(); render(); return; }
+  if (el.dataset.chk) { P().checks[el.dataset.chk] = el.checked; save(); if (el.checked) burst(el, 8); return; }
+  const coll = el.dataset.coll; if (!coll) return;
+  const p = P(); let item;
+  if (coll === 'tasks') { const c = p.chapters.find(c => c.id === el.dataset.cid); item = c && c.tasks.find(t => t.id === el.dataset.id); }
+  else item = p[coll].find(x => x.id === el.dataset.id);
+  if (!item) return;
+  const field = el.dataset.field;
+  item[field] = el.type === 'checkbox' ? el.checked : el.value;
+  save();
+  if (el.type === 'checkbox') {
+    const row = el.closest('.task'); if (row) row.classList.toggle('done', el.checked);
+    if (coll === 'tasks') { if (el.checked) burst(el, 10); updatePlanProgress(el.dataset.cid, el.checked); }
+    return;
+  }
+  // Textfelder: nur markieren, nicht neu aufbauen (sonst geht der Fokus beim Tabben verloren)
+  if (coll === 'texts') {
+    if (field === 'key') markDupes();
+    if (field === 'en' || field === 'de') {
+      const row = el.closest('.trow'), en = row.querySelector('[data-field=en]'), de = row.querySelector('[data-field=de]');
+      de.classList.toggle('miss', !!en.value.trim() && !de.value.trim());
+    }
+  }
+});
+
+// Live-Aktualisierung bei Suche und Generatoren
+document.addEventListener('input', e => {
+  const el = e.target, p = P();
+  if (el.id === 'tq') { filters.texts.q = el.value; $('#textList').innerHTML = textList(); }
+  else if (el.id === 'aq') { filters.assets.q = el.value; $('#assetList').innerHTML = assetList(); }
+  else if (el.dataset.dl) { p.devlog[el.dataset.dl] = el.value; save(); $('#dlOut').value = genDevlog(); }
+  else if (el.dataset.st) { p.steam[el.dataset.st] = el.value; save(); $('#stOut').value = genSteam(); }
+  else if (el.dataset.pf) { p[el.dataset.pf] = el.value; save(); $('#dlOut').value = genDevlog(); }
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  const el = e.target;
+  if (el.dataset.newtask && el.value.trim()) {
+    const c = P().chapters.find(c => c.id === el.dataset.newtask);
+    const t = {id: uid(), text: el.value.trim(), done: false};
+    c.tasks.push(t); justAdded = t.id; save(); render();
+    const again = document.querySelector(`[data-newtask="${c.id}"]`); if (again) again.focus();
+  } else if (el.id === 'noteText') actions.addNote();
+});
+
+window.addEventListener('resize', moveInd);
+// Beim Zurückkehren in die App und alle 60 Sekunden nach Änderungen auf GitHub schauen
+document.addEventListener('visibilitychange', () => { if (!document.hidden) autoPull(); });
+setInterval(() => { if (!document.hidden) autoPull(); }, 60000);
+
+// Höhe des Headers merken, damit die Tabs darunter kleben bleiben
+const syncHeaderHeight = () => document.documentElement.style.setProperty('--hh', $('#top').offsetHeight + 'px');
+window.addEventListener('resize', syncHeaderHeight);
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+render(true);
+syncHeaderHeight();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { syncHeaderHeight(); moveInd(); });
+autoPull();
+</script>
+</body>
+</html>
