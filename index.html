@@ -337,6 +337,97 @@ kbd{font:11px ui-monospace,Menlo,monospace;border:1px solid var(--line2);border-
 #imgDlg{max-width:96vw;width:auto;padding:10px}
 #imgDlg img{max-width:90vw;max-height:78vh;display:block;border-radius:10px}
 @media(max-width:700px){.searchbtn{min-width:0}.searchbtn kbd,.searchbtn .lbl{display:none}}
+
+/* ---------- Ideen ---------- */
+.chips small{opacity:.7;margin-left:3px}
+.inbox h2{display:flex;align-items:center;gap:8px}
+.ibrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line)}
+.ibtext{cursor:pointer;min-width:180px}
+.ibtext:hover{color:var(--ac2)}
+.ibtopics{display:flex;flex-wrap:wrap;gap:4px}
+.ibtopics button{font-size:12px;padding:2px 9px;border-radius:20px}
+.igroup{margin-bottom:18px}
+.ghead{font-family:var(--fd);font-size:18px;font-weight:700;text-transform:uppercase;letter-spacing:1.4px;margin:0 2px 10px;display:flex;align-items:center;gap:8px}
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.icard{position:relative;background:linear-gradient(180deg,rgba(44,38,60,.7),rgba(26,23,36,.95));border:1px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s;overflow:hidden}
+.icard:hover{transform:translateY(-3px) rotate(-.3deg);border-color:var(--ac2);box-shadow:0 14px 30px -12px rgba(0,0,0,.7)}
+.icard img{display:block;width:calc(100% + 28px);margin:-12px -14px 10px;height:120px;object-fit:cover}
+.icard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--line2)}
+.icard.st-neu::before{background:#8fb3f0}.icard.st-ueberlegt::before{background:var(--warn)}.icard.st-angenommen::before{background:var(--ok)}
+.icard.st-umgesetzt{opacity:.75}.icard.st-umgesetzt::before{background:#8be0b0}
+.icard.st-verworfen{opacity:.5}.icard.st-verworfen .itext{text-decoration:line-through}
+.itext{font-weight:600;line-height:1.35}
+.idesc{font-size:13px;color:var(--mut);margin-top:4px;line-height:1.4}
+.imeta{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.imeta .pill{margin:0}
+.ist{font-size:11px;font-weight:700;padding:1px 8px;border-radius:10px;background:var(--panel2);color:var(--mut)}
+.ist.inbox{background:#3a3550;color:#cfc8e6}.ist.neu{background:#1c2c4a;color:#8fb3f0}.ist.ueberlegt{background:#4a3a14;color:#f0c870}
+.ist.angenommen{background:#1f3a2b;color:#8be0b0}.ist.umgesetzt{background:#173d33;color:#9ff0d0}.ist.verworfen{background:#3a2226;color:#b88}
+.qb{font-size:11px;font-weight:700;padding:1px 8px;border-radius:10px}
+.qb.big{font-size:13px;padding:4px 12px}
+.q-sofort{background:rgba(76,175,122,.18);color:#8be0b0}.q-planen{background:rgba(143,179,240,.16);color:#8fb3f0}
+.q-vielleicht{background:rgba(224,169,63,.16);color:#f0c870}.q-lassen{background:rgba(238,90,75,.14);color:#ff9a8f}
+.rndcard{border-color:var(--ac2);background:radial-gradient(120% 140% at 0 0,rgba(238,90,75,.18),transparent 60%),linear-gradient(180deg,rgba(44,38,60,.6),rgba(26,23,36,.95))}
+.rndtext{font-family:var(--fd);font-size:30px;font-weight:700;line-height:1.1;margin:6px 0 4px}
+/* Matrix */
+.matrix{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4px;aspect-ratio:1.5;min-height:320px;margin:6px 0 30px 22px}
+.mq{border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.mq b{font-family:var(--fd);font-size:17px;text-transform:uppercase;letter-spacing:1px}
+.mq small{font-size:12px;opacity:.7}
+.mq.q-sofort,.mq.q-vielleicht{align-items:flex-end;text-align:right}
+.mq.q-lassen,.mq.q-vielleicht{justify-content:flex-end}
+.mdots{position:absolute;inset:0}
+.mdot{position:absolute;transform:translate(-50%,50%);display:flex;align-items:center;gap:6px;background:none;border:none;padding:2px;box-shadow:none;max-width:150px}
+.mdot:hover{transform:translate(-50%,50%) scale(1.08);box-shadow:none;z-index:2}
+.mdot i{width:14px;height:14px;border-radius:50%;background:var(--tx);border:2px solid var(--bg);flex:none;box-shadow:0 0 10px rgba(0,0,0,.5)}
+.mdot.st-angenommen i{background:var(--ok)}.mdot.st-umgesetzt i{background:#9ff0d0}.mdot.st-ueberlegt i{background:var(--warn)}.mdot.st-neu i{background:#8fb3f0}.mdot.st-verworfen i{background:#866}
+.mdot span{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(16,14,22,.85);padding:1px 7px;border-radius:8px}
+/* Achse: links viel Aufwand, rechts wenig (daher „sofort“ oben rechts) */
+.ax{position:absolute;font-size:12px;color:var(--mut);font-weight:600}
+.ax-x{left:0;right:0;bottom:-24px;text-align:center}
+.ax-y{left:-24px;top:50%;transform:translate(-50%,-50%) rotate(-90deg);transform-origin:center;white-space:nowrap}
+.urow{border-top:1px solid var(--line);padding-top:6px}
+.urow select{width:auto}
+/* Mindmap */
+.mmap{width:100%;height:auto;display:block}
+.mmap text{fill:var(--tx);font:600 13px var(--fb);text-anchor:middle;paint-order:stroke;stroke:#100e16;stroke-width:4px}
+.mtl{stroke:var(--line2);stroke-width:2}
+.mil{stroke:var(--line);stroke-width:1.5}
+.mlink{fill:none;stroke:var(--ac2);stroke-width:2;stroke-dasharray:6 5;opacity:.8}
+.mrel{font-size:11px!important;fill:var(--ac2)!important}
+.mcenter circle{fill:var(--ac);filter:drop-shadow(0 0 14px rgba(238,90,75,.6))}
+.mcenter text{font:800 15px var(--fd)!important;text-transform:uppercase;letter-spacing:1px}
+.mtopic circle{fill:var(--panel2);stroke:var(--line2);stroke-width:2}
+.mtopic text{font:700 14px var(--fd)!important;text-transform:uppercase;letter-spacing:1px}
+.midea{cursor:pointer}
+.midea circle{fill:var(--mut);stroke:#100e16;stroke-width:3;transition:r .2s}
+.midea:hover circle{r:12;fill:var(--ac2)}
+.midea.st-neu circle{fill:#8fb3f0}.midea.st-ueberlegt circle{fill:var(--warn)}.midea.st-angenommen circle{fill:var(--ok)}.midea.st-umgesetzt circle{fill:#9ff0d0}.midea.st-verworfen circle{fill:#866}
+/* Dialog */
+#ideaDlg{max-width:680px;width:94vw;max-height:90vh;overflow:auto}
+.ititle{font-family:var(--fd);font-size:26px;font-weight:700;line-height:1.15;min-height:0;border-color:transparent;background:transparent;padding:4px 2px;margin:2px 0 8px}
+.ititle:focus{background:rgba(10,8,15,.6)}
+#ideaDlg .fl select{width:100%}
+.rngs{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;align-items:center;margin:12px 0 4px}
+.rngs>div{grid-column:1/-1}
+.rng{display:flex;flex-direction:column;gap:2px;margin:0!important;color:var(--mut);font-size:13px}
+.rng b{color:var(--tx);font-family:var(--fd);font-size:18px}
+.rng input{width:100%;accent-color:var(--ac2);padding:0;border:none;background:none}
+.rng input.unset{opacity:.4}
+label.dl{margin:14px 0 4px;font-weight:700;color:var(--tx);font-size:13px}
+label.dl small{font-weight:400;color:var(--mut);margin-left:6px}
+.reflinks{display:flex;flex-direction:column;gap:2px;margin-top:4px}
+.reflinks a{color:var(--ac2);font-size:13px}
+.mood{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
+.mimg{position:relative}
+.mimg img{width:100%;height:90px;object-fit:cover;border-radius:10px;cursor:zoom-in;display:block}
+.mimg button{position:absolute;top:4px;right:4px;padding:0 6px;background:rgba(0,0,0,.6)}
+.madd{height:90px;border-style:dashed;color:var(--mut)}
+.lrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px}
+.lrow .pill{margin:0}
+.votes{font-family:var(--fd);font-size:24px;min-width:24px;text-align:center}
+.tdone{color:var(--ok)}
+@media(max-width:700px){.matrix{aspect-ratio:auto;min-height:420px}.rngs{grid-template-columns:1fr}.igrid{grid-template-columns:1fr 1fr}.icard img{height:90px}}
 </style>
 </head>
 <body>
@@ -355,6 +446,7 @@ kbd{font:11px ui-monospace,Menlo,monospace;border:1px solid var(--line2);border-
 <nav id="nav">
   <button data-tab="dashboard">Übersicht</button>
   <button data-tab="planung">Planung</button>
+  <button data-tab="ideen">Ideen</button>
   <button data-tab="tests">Playtests</button>
   <button data-tab="builds">Builds</button>
   <button data-tab="texte">Texte</button>
@@ -383,6 +475,7 @@ kbd{font:11px ui-monospace,Menlo,monospace;border:1px solid var(--line2);border-
 </dialog>
 
 <dialog id="searchDlg"><input id="sq" placeholder="Alles durchsuchen …" autocomplete="off" aria-label="Suchbegriff"><div id="sres"></div></dialog>
+<dialog id="ideaDlg"><div id="ideaBody"></div></dialog>
 <dialog id="imgDlg"><img id="imgView" alt="Bild"><div class="row" style="justify-content:flex-end;margin:8px 0 0"><button class="ghost" data-act="closeImg">Schließen</button></div></dialog>
 
 <dialog id="syncDlg">
@@ -452,6 +545,7 @@ function newProject(name) {
     releaseDate: '',
     budget: '',
     chapters: [], notes: [], texts: [], assets: [], checks: {}, devlogs: [], feedback: [], builds: [],
+    topics: ['Gameplay', 'Story', 'Atmosphäre', 'Level', 'UI', 'Marketing'],
     steam: {genre: '', hook: '', features: ''},
     devlog: {platform: 'tiktok', lang: 'en', nr: '1', title: '', points: ''}
   };
@@ -465,6 +559,7 @@ function fixProject(p) {
   q.hashtags = S(q.hashtags);
   q.releaseDate = S(q.releaseDate);
   q.budget = S(q.budget);
+  q.topics = Array.isArray(p.topics) ? [...new Set(p.topics.map(S).map(x => x.trim()).filter(Boolean))] : base.topics;
   q.steam = Object.assign(base.steam, p.steam || {});
   q.devlog = Object.assign(base.devlog, p.devlog || {});
   q.checks = p.checks && typeof p.checks === 'object' ? p.checks : {};
@@ -479,7 +574,13 @@ function fixProject(p) {
   q.notes = (p.notes || []).map(n => ({
     id: n.id || uid(), type: n.type === 'bug' ? 'bug' : 'idee', text: S(n.text), done: !!n.done,
     prio: PRIOS.includes(n.prio) ? n.prio : '', chapter: q.chapters.some(c => c.id === n.chapter) ? n.chapter : '',
-    sev: SEVS.includes(n.sev) ? n.sev : '', steps: S(n.steps), build: S(n.build), shot: S(n.shot), doneAt: S(n.doneAt)
+    sev: SEVS.includes(n.sev) ? n.sev : '', steps: S(n.steps), build: S(n.build), shot: S(n.shot), doneAt: S(n.doneAt),
+    // Ideen: alte Ideen ohne Status landen in der Inbox (erledigte gelten als umgesetzt)
+    topic: S(n.topic), status: n.type === 'bug' ? '' : ['inbox', 'neu', 'ueberlegt', 'angenommen', 'umgesetzt', 'verworfen'].includes(n.status) ? n.status : (n.done ? 'umgesetzt' : 'inbox'),
+    impact: /^[1-5]$/.test(S(n.impact)) ? S(n.impact) : '', effort: /^[1-5]$/.test(S(n.effort)) ? S(n.effort) : '',
+    refs: S(n.refs), imgs: Array.isArray(n.imgs) ? n.imgs.map(S) : [], votes: Math.max(0, parseInt(n.votes, 10) || 0),
+    links: Array.isArray(n.links) ? n.links.filter(l => l && l.id).map(l => ({id: S(l.id), rel: ['passt', 'ersetzt', 'braucht'].includes(l.rel) ? l.rel : 'passt'})) : [],
+    taskIds: Array.isArray(n.taskIds) ? n.taskIds.map(S) : [], at: S(n.at)
   }));
   q.texts = (p.texts || []).map(t => ({
     id: t.id || uid(), key: S(t.key), speaker: S(t.speaker),
@@ -512,7 +613,7 @@ function load() {
   return {version: 1, active: p.id, meta: {}, projects: {[p.id]: p}};
 }
 function loadSettings() {
-  const def = {repo:'', path:'gamedevhub-data.json', branch:'main', token:'', autoSync:false, lastSha:'', lastSync:'', dirty:false, active:'', planView:'list'};
+  const def = {repo:'', path:'gamedevhub-data.json', branch:'main', token:'', autoSync:false, lastSha:'', lastSync:'', dirty:false, active:'', planView:'list', ideaView:'board'};
   try { return Object.assign(def, JSON.parse(localStorage.getItem(LS_SET)) || {}); } catch (e) { return def; }
 }
 
@@ -526,6 +627,7 @@ const filters = {
   texts: {q:'', cat:'', chap:'', miss:false, spk:'', warn:false},
   assets: {q:'', type:'', warn:false},
   notes: 'open', hideDone: false, fb: 'open',
+  ideas: {st:'active', topic:'', q:''},
   patch: {fmt:'steam', lang:'en'}
 };
 // Das aktive Spiel gehört nur zu diesem Gerät und wird nicht synchronisiert
@@ -640,7 +742,7 @@ function render(anim = false) {
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   const view = $('#view');
   view.classList.toggle('anim', anim && !reduce);
-  const views = {dashboard: vDash, planung: vPlan, tests: vTests, builds: vBuilds, texte: vTexts, assets: vAssets, marketing: vMarketing};
+  const views = {dashboard: vDash, planung: vPlan, ideen: vIdeas, tests: vTests, builds: vBuilds, texte: vTexts, assets: vAssets, marketing: vMarketing};
   view.innerHTML = views[tab]();
   [...view.children].forEach((el, i) => el.style.setProperty('--i', Math.min(i, 10)));
   justAdded = null;
@@ -688,7 +790,7 @@ function vDash() {
   const deDone = withEn.filter(t => t.de.trim()).length;
   const stDone = STEAM.filter(i => p.checks[i.id]).length;
   const bugs = p.notes.filter(n => n.type === 'bug' && !n.done).length;
-  const ideas = p.notes.filter(n => n.type === 'idee' && !n.done).length;
+  const ideaN = k => p.notes.filter(n => n.type === 'idee' && n.status === k).length;
   const overdue = tasks.filter(isOverdue).length;
   const crit = p.notes.filter(n => n.type === 'bug' && !n.done && (n.sev === 'kritisch' || n.sev === 'schwer')).length;
   const fbOpen = p.feedback.filter(f => !f.done).length, licW = p.assets.filter(a => assetWarn(a).length).length;
@@ -712,7 +814,7 @@ function vDash() {
     <div class="countdown">${cd}<label>Ziel-Datum <input type="date" data-rel value="${esc(p.releaseDate)}"></label></div>
   </div>
   <div class="rings card">${ring('Aufgaben', tDone, tasks.length)}${ring('Untertitel DE', deDone, withEn.length)}${ring('Steam', stDone, STEAM.length)}</div>
-  <div class="tiles">${tile('In Arbeit', doing)}${tile('Überfällig', overdue, 'bug')}${tile('Offene Bugs', bugs, 'bug')}${crit ? tile('Davon schwer/kritisch', crit, 'bug') : ''}${tile('Offene Ideen', ideas, 'idee')}${tile('Feedback offen', fbOpen)}${licW ? tile('Lizenz-Warnungen', licW, 'warn') : ''}${tile('Builds', p.builds.length)}</div>
+  <div class="tiles">${tile('In Arbeit', doing)}${tile('Überfällig', overdue, 'bug')}${tile('Offene Bugs', bugs, 'bug')}${crit ? tile('Davon schwer/kritisch', crit, 'bug') : ''}${tile('Ideen in der Inbox', ideaN('inbox'), 'idee')}${tile('Ideen angenommen', ideaN('angenommen'), 'idee')}${tile('Ideen umgesetzt', ideaN('umgesetzt'), 'idee')}${tile('Feedback offen', fbOpen)}${licW ? tile('Lizenz-Warnungen', licW, 'warn') : ''}${tile('Builds', p.builds.length)}</div>
   <div class="grid2">
     <section class="card"><h2>Als Nächstes</h2>
       ${next.map(({t, c}) => `<button class="link" data-tab="planung">${esc(t.text || '(leer)')}${t.prio ? `<span class="pill ${t.prio}">${t.prio}</span>` : ''}${t.due ? `<span class="pill ${isOverdue(t) ? 'over' : ''}">${fmtDate(t.due)}</span>` : ''}<small>${esc(c.title)}</small></button>`).join('')
@@ -854,6 +956,196 @@ function updatePlanProgress(cid, justChecked) {
 }
 const buildDatalist = () => `<datalist id="buildList">${P().builds.map(b => `<option value="${esc(b.version)}">`).join('')}</datalist>`;
 
+/* ---------- Ideen ---------- */
+const IST = [['inbox', 'Unsortiert'], ['neu', 'Neu'], ['ueberlegt', 'Wird überlegt'], ['angenommen', 'Angenommen'], ['umgesetzt', 'Umgesetzt'], ['verworfen', 'Verworfen']];
+const IACTIVE = ['neu', 'ueberlegt', 'angenommen'];
+const RELS = {passt: 'passt zu', ersetzt: 'ersetzt', braucht: 'braucht'};
+const QN = {sofort: 'Sofort machen', planen: 'Gut planen', vielleicht: 'Vielleicht später', lassen: 'Lieber lassen'};
+const ideas = () => P().notes.filter(n => n.type === 'idee');
+const istName = k => (IST.find(x => x[0] === k) || ['', 'Neu'])[1];
+const ideaVotes = n => (+n.votes || 0) + P().feedback.filter(f => f.link === n.id).length;
+function quad(n) {
+  const i = +n.impact, e = +n.effort; if (!i || !e) return '';
+  const hi = i >= 3, lo = e < 3;
+  return hi && lo ? 'sofort' : hi ? 'planen' : lo ? 'vielleicht' : 'lassen';
+}
+// Status setzen und „erledigt“ passend halten (umgesetzt/verworfen = nicht mehr offen)
+function setIdeaStatus(n, st) {
+  n.status = st;
+  const d = st === 'umgesetzt' || st === 'verworfen';
+  if (d !== n.done) { n.done = d; n.doneAt = d ? nowIso() : ''; }
+}
+function newNote(type, text, extra = {}) {
+  return Object.assign({id: uid(), type, text, done: false, prio: '', chapter: '', sev: '', steps: '', build: '', shot: '', doneAt: '',
+    topic: '', status: type === 'idee' ? 'inbox' : '', impact: '', effort: '', refs: '', imgs: [], links: [], votes: 0, taskIds: [], at: nowIso()}, extra);
+}
+const ideaTasks = n => n.taskIds.map(id => { for (const c of P().chapters) { const t = c.tasks.find(t => t.id === id); if (t) return {t, c}; } return null; }).filter(Boolean);
+function ideaFilter(n) {
+  const f = filters.ideas, q = f.q.toLowerCase();
+  const st = f.st === 'all' || (f.st === 'active' ? IACTIVE.includes(n.status) : n.status === f.st);
+  return st && (!f.topic || (f.topic === '-' ? !n.topic : n.topic === f.topic)) &&
+    (!q || [n.text, n.steps, n.refs, n.topic].join(' ').toLowerCase().includes(q));
+}
+
+let randomIdea = '';
+function vIdeas() {
+  const p = P(), all = ideas(), f = filters.ideas, v = settings.ideaView || 'board';
+  const cnt = k => all.filter(n => k === 'active' ? IACTIVE.includes(n.status) : k === 'all' || n.status === k).length;
+  const chip = (k, l) => `<button class="${f.st === k ? 'on' : ''}" data-act="ideaSt" data-f="${k}">${l} <small>${cnt(k)}</small></button>`;
+  const inbox = all.filter(n => n.status === 'inbox');
+  const list = all.filter(ideaFilter).filter(n => n.status !== 'inbox' || f.st === 'inbox' || f.st === 'all');
+  const rnd = randomIdea && all.find(n => n.id === randomIdea);
+  const seg = (k, l) => `<button class="${v === k ? 'on' : ''}" data-act="ideaView" data-v="${k}">${l}</button>`;
+  let main;
+  if (v === 'matrix') main = ideaMatrix(list);
+  else if (v === 'map') main = ideaMap(list);
+  else main = ideaBoard(list);
+  return `
+  <div class="toolbar">
+    <div class="seg">${seg('board', 'Pinnwand')}${seg('matrix', 'Matrix')}${seg('map', 'Mindmap')}</div>
+    <input id="iq" placeholder="Ideen durchsuchen…" value="${esc(f.q)}">
+    <select id="itopic"><option value="">Alle Themen</option>${p.topics.map(t => `<option ${f.topic === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}<option value="-" ${f.topic === '-' ? 'selected' : ''}>(ohne Thema)</option></select>
+    <button data-act="randomIdea" title="Zeigt eine ältere, offene oder verworfene Idee">🎲 Zufallsidee</button>
+    <button class="ghost" data-act="editTopics">Themen bearbeiten</button>
+  </div>
+  <div class="chips">${chip('active', 'Aktiv')}${chip('inbox', 'Unsortiert')}${chip('angenommen', 'Angenommen')}${chip('umgesetzt', 'Umgesetzt')}${chip('verworfen', 'Verworfen')}${chip('all', 'Alle')}</div>
+  ${rnd ? `<section class="card rndcard"><div class="row"><span class="eyebrow">Zufallsidee</span><span class="grow"></span><button class="ghost sm" data-act="randomIdea">Nächste</button><button class="ghost sm" data-act="closeRandom">✕</button></div>
+    <div class="rndtext">${esc(rnd.text)}</div><div class="imeta">${ideaMeta(rnd)}</div><button class="pri" style="margin-top:10px" data-act="openIdea" data-id="${rnd.id}">Ansehen &amp; weiterdenken</button></section>` : ''}
+  <section class="card inbox">
+    <h2>Ideen-Inbox ${inbox.length ? `<span class="kcount">${inbox.length}</span>` : ''}</h2>
+    <div class="row"><input id="ideaNew" class="grow" placeholder="Neue Idee festhalten … (Enter)"><button data-act="addIdea">Hinzufügen</button></div>
+    ${inbox.length ? `<p class="hint">Sortier sie ein, wenn du Zeit hast: Thema antippen, dann ist die Idee einsortiert.</p>` + inbox.slice(0, 8).map(n => `
+      <div class="ibrow ${n.id === justAdded ? 'enter' : ''}" data-id="${n.id}">
+        <span class="grow ibtext" data-act="openIdea" data-id="${n.id}">${esc(n.text)}</span>
+        <span class="ibtopics">${p.topics.map(t => `<button class="sm" data-act="sortIdea" data-id="${n.id}" data-t="${esc(t)}">${esc(t)}</button>`).join('')}<button class="sm ghost" data-act="sortIdea" data-id="${n.id}" data-t="">ohne Thema</button></span>
+        <button class="ghost sm" data-act="delNote" data-id="${n.id}">✕</button>
+      </div>`).join('') + (inbox.length > 8 ? `<button class="ghost sm" data-act="ideaSt" data-f="inbox">Alle ${inbox.length} anzeigen</button>` : '')
+      : '<p class="hint" style="margin-bottom:0">Leer. Neue Ideen und Schnell-Notizen landen erst hier.</p>'}
+  </section>
+  ${main}`;
+}
+function ideaMeta(n) {
+  const q = quad(n), v = ideaVotes(n), tk = ideaTasks(n);
+  return `<span class="ist ${n.status}">${istName(n.status)}</span>${n.topic ? `<span class="pill">${esc(n.topic)}</span>` : ''}${q ? `<span class="qb q-${q}">${QN[q]}</span>` : ''}${v ? `<span class="pill">${v} ${v === 1 ? 'Stimme' : 'Stimmen'}</span>` : ''}${n.links.length ? `<span class="pill">${n.links.length} verbunden</span>` : ''}${tk.length ? `<span class="pill">${tk.filter(x => x.t.done).length}/${tk.length} Aufgaben</span>` : ''}`;
+}
+function ideaCard(n) {
+  return `<div class="icard st-${n.status} ${n.id === justAdded ? 'enter' : ''}" data-act="openIdea" data-id="${n.id}">
+    ${n.imgs[0] ? `<img src="${n.imgs[0]}" alt="">` : ''}
+    <div class="itext">${esc(n.text || '(leer)')}</div>
+    ${n.steps ? `<div class="idesc">${esc(n.steps.slice(0, 120))}${n.steps.length > 120 ? '…' : ''}</div>` : ''}
+    <div class="imeta">${ideaMeta(n)}</div>
+  </div>`;
+}
+function ideaBoard(list) {
+  const p = P(), groups = [...p.topics, ''].map(t => [t, list.filter(n => (n.topic || '') === t || (t === '' && n.topic && !p.topics.includes(n.topic)))]).filter(g => g[1].length);
+  if (!groups.length) return `<p class="hint">${ideas().length ? 'Keine Ideen in dieser Ansicht.' : 'Noch keine Ideen. Schreib oben die erste in die Inbox.'}</p>`;
+  return groups.map(([t, l]) => `<section class="igroup"><h3 class="ghead">${esc(t || 'Ohne Thema')} <span class="kcount">${l.length}</span></h3><div class="igrid">${l.map(ideaCard).join('')}</div></section>`).join('');
+}
+function ideaMatrix(list) {
+  const rated = list.filter(n => +n.impact && +n.effort), un = list.filter(n => !(+n.impact && +n.effort));
+  const cell = {};
+  const dots = rated.map(n => {
+    const k = n.effort + '-' + n.impact, i = cell[k] = (cell[k] || 0) + 1;
+    const ang = (i - 1) * 2.2, r = i > 1 ? 14 + i * 3 : 0;
+    const x = [0, 88, 70, 42, 27, 12][+n.effort], y = [0, 18, 34, 58, 71, 83][+n.impact];   // 3 zählt schon als „viel“, daher eigene Positionen
+    return `<button class="mdot st-${n.status}" data-act="openIdea" data-id="${n.id}" style="left:calc(${x}% + ${Math.round(Math.cos(ang) * r)}px);bottom:calc(${y}% + ${Math.round(Math.sin(ang) * r)}px)" title="${esc(n.text)}"><i></i><span>${esc(trunc(n.text))}</span></button>`;
+  }).join('');
+  const sel = (n, f) => `<select data-coll="notes" data-id="${n.id}" data-field="${f}"><option value="">${f === 'impact' ? 'Wirkung' : 'Aufwand'} …</option>${[1, 2, 3, 4, 5].map(x => `<option ${+n[f] === x ? 'selected' : ''}>${x}</option>`).join('')}</select>`;
+  return `<section class="card"><h2>Aufwand &amp; Wirkung</h2>
+    <div class="matrix">
+      <div class="mq q-planen"><b>Gut planen</b><small>viel Wirkung, viel Arbeit</small></div><div class="mq q-sofort"><b>Sofort machen</b><small>viel Wirkung, wenig Arbeit</small></div>
+      <div class="mq q-lassen"><b>Lieber lassen</b><small>wenig Wirkung, viel Arbeit</small></div><div class="mq q-vielleicht"><b>Vielleicht später</b><small>wenig Wirkung, wenig Arbeit</small></div>
+      <div class="mdots">${dots}</div>
+      <span class="ax ax-x">← viel Aufwand · wenig Aufwand →</span><span class="ax ax-y">Wirkung →</span>
+    </div>
+    ${un.length ? `<h3>Noch nicht bewertet (${un.length})</h3>${un.map(n => `<div class="row wrap urow"><span class="grow cl" data-act="openIdea" data-id="${n.id}">${esc(n.text)}</span>${sel(n, 'impact')}${sel(n, 'effort')}</div>`).join('')}` : ''}
+  </section>`;
+}
+function ideaMap(list) {
+  const p = P();
+  if (!list.length) return '<p class="hint">Keine Ideen in dieser Ansicht.</p>';
+  const W = 1000, H = 720, cx = W / 2, cy = H / 2;
+  const topics = [...p.topics, ''].filter(t => list.some(n => (n.topic || '') === t || (t === '' && n.topic && !p.topics.includes(n.topic))));
+  const pos = {}, tpos = {};
+  topics.forEach((t, i) => {
+    const a = topics.length === 1 ? -Math.PI / 2 : (i / topics.length) * Math.PI * 2 - Math.PI / 2, R = topics.length === 1 ? 0 : 215;
+    const tx = cx + Math.cos(a) * R, ty = cy + Math.sin(a) * R * .8; tpos[t] = [tx, ty, a];
+    const mine = list.filter(n => (n.topic || '') === t || (t === '' && n.topic && !p.topics.includes(n.topic)));
+    const span = Math.min(Math.PI * 1.7, mine.length * .42);
+    mine.forEach((n, k) => {
+      const b = (topics.length === 1 ? k / mine.length * Math.PI * 2 : a - span / 2 + (mine.length === 1 ? span / 2 : k / (mine.length - 1) * span));
+      const d = 115 + (k % 2) * 48;
+      pos[n.id] = [Math.max(60, Math.min(W - 60, tx + Math.cos(b) * d)), Math.max(30, Math.min(H - 30, ty + Math.sin(b) * d * .85))];
+    });
+  });
+  const edges = [], seen = {};
+  list.forEach(n => n.links.forEach(l => {
+    if (!pos[l.id]) return; const k = [n.id, l.id].sort().join();
+    if (seen[k]) return; seen[k] = 1;
+    const [x1, y1] = pos[n.id], [x2, y2] = pos[l.id];
+    edges.push(`<path class="mlink" d="M${x1},${y1} Q${(x1 + x2) / 2 + (y2 - y1) * .15},${(y1 + y2) / 2 - (x2 - x1) * .15} ${x2},${y2}"/><text class="mrel" x="${(x1 + x2) / 2}" y="${(y1 + y2) / 2 - 4}">${RELS[l.rel] || ''}</text>`);
+  }));
+  const svgT = s => esc(s.length > 22 ? s.slice(0, 21) + '…' : s);
+  return `<section class="card"><h2>Mindmap</h2>
+  <svg class="mmap" viewBox="0 0 ${W} ${H}">
+    ${topics.map(t => `<line class="mtl" x1="${cx}" y1="${cy}" x2="${tpos[t][0]}" y2="${tpos[t][1]}"/>`).join('')}
+    ${list.map(n => { const [x, y] = pos[n.id], t = tpos[n.topic && p.topics.includes(n.topic) ? n.topic : '']; return t ? `<line class="mil" x1="${t[0]}" y1="${t[1]}" x2="${x}" y2="${y}"/>` : ''; }).join('')}
+    ${edges.join('')}
+    ${topics.length > 1 ? `<g class="mcenter"><circle cx="${cx}" cy="${cy}" r="46"/><text x="${cx}" y="${cy + 6}">${svgT(p.name)}</text></g>` : ''}
+    ${topics.map(t => `<g class="mtopic"><circle cx="${tpos[t][0]}" cy="${tpos[t][1]}" r="40"/><text x="${tpos[t][0]}" y="${tpos[t][1] + 5}">${svgT(t || 'Ohne Thema')}</text></g>`).join('')}
+    ${list.map(n => { const [x, y] = pos[n.id]; return `<g class="midea st-${n.status}" data-act="openIdea" data-id="${n.id}"><circle cx="${x}" cy="${y}" r="9"/><text x="${x}" y="${y - 15}">${svgT(n.text || '(leer)')}</text></g>`; }).join('')}
+  </svg>
+  <p class="hint">Gestrichelte Linien sind Verbindungen zwischen Ideen. Antippen öffnet eine Idee.</p></section>`;
+}
+
+/* ---------- Ideen-Detail-Dialog ---------- */
+let curIdea = '';
+function openIdea(id) {
+  curIdea = id; drawIdea();
+  const d = $('#ideaDlg'); if (!d.open) d.showModal();
+}
+function refLinks(refs) {
+  return refs.split('\n').map(s => s.trim()).filter(s => /^https?:\/\//i.test(s))
+    .map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/i, '').slice(0, 60))}</a>`).join('');
+}
+function drawIdea() {
+  const p = P(), n = p.notes.find(x => x.id === curIdea);
+  if (!n) { $('#ideaDlg').close(); return; }
+  const others = ideas().filter(x => x.id !== n.id && !n.links.some(l => l.id === x.id));
+  const links = n.links.map((l, i) => { const o = p.notes.find(x => x.id === l.id); return o ? `<div class="lrow"><span class="pill">${RELS[l.rel] || 'passt zu'}</span><button class="link-chip sm" data-act="openIdea" data-id="${o.id}">${esc(trunc(o.text))}</button><button class="ghost sm" data-act="delLink" data-i="${i}">✕</button></div>` : ''; }).join('');
+  const back = ideas().filter(x => x.links.some(l => l.id === n.id) && !n.links.some(l => l.id === x.id));
+  const tk = ideaTasks(n), allDone = tk.length && tk.every(x => x.t.done);
+  const fbs = p.feedback.filter(f => f.link === n.id), q = quad(n);
+  const rng = (f, l) => `<label class="rng">${l} <b>${n[f] || '–'}</b><input type="range" min="1" max="5" step="1" data-coll="notes" data-id="${n.id}" data-field="${f}" value="${n[f] || 3}" class="${n[f] ? '' : 'unset'}"></label>`;
+  $('#ideaBody').innerHTML = `
+    <div class="row"><span class="eyebrow">Idee</span><span class="grow"></span><button class="ghost sm" data-act="closeIdea" aria-label="Schließen">✕</button></div>
+    <textarea class="ititle" rows="2" data-coll="notes" data-id="${n.id}" data-field="text">${esc(n.text)}</textarea>
+    <div class="grid2 tight">
+      <label class="fl">Thema<select data-coll="notes" data-id="${n.id}" data-field="topic"><option value="">Ohne Thema</option>${p.topics.map(t => `<option ${n.topic === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
+      <label class="fl">Status<select data-coll="notes" data-id="${n.id}" data-field="status">${IST.map(([k, l]) => `<option value="${k}" ${n.status === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+    </div>
+    <div class="rngs">${rng('impact', 'Wie viel bringt’s?')}${rng('effort', 'Wie viel Arbeit?')}
+      <div>${q ? `<span class="qb big q-${q}">${QN[q]}</span>` : '<span class="hint" style="margin:0">Noch nicht bewertet: Regler bewegen.</span>'}</div></div>
+    <label class="dl">Beschreibung</label>
+    <textarea data-coll="notes" data-id="${n.id}" data-field="steps" placeholder="Wie genau soll das funktionieren? Warum ist es gut?">${esc(n.steps)}</textarea>
+    <label class="dl">Referenzen <small>Links zu Videos, anderen Spielen … eine pro Zeile</small></label>
+    <textarea data-coll="notes" data-id="${n.id}" data-field="refs" placeholder="https://youtube.com/…&#10;Wie in Amnesia: Licht als Ressource">${esc(n.refs)}</textarea>
+    <div class="reflinks">${refLinks(n.refs)}</div>
+    <label class="dl">Moodboard</label>
+    <div class="mood">${n.imgs.map((src, i) => `<div class="mimg"><img src="${src}" data-act="viewIdeaImg" data-i="${i}" alt=""><button class="sm" data-act="delIdeaImg" data-i="${i}" aria-label="Bild entfernen">✕</button></div>`).join('')}<button class="madd" data-act="addIdeaImg">+ Bilder</button></div>
+    <label class="dl">Verbindungen</label>
+    ${links}${back.map(o => `<div class="lrow"><span class="pill">verbunden von</span><button class="link-chip sm" data-act="openIdea" data-id="${o.id}">${esc(trunc(o.text))}</button></div>`).join('')}
+    ${others.length ? `<div class="row wrap"><select id="lRel">${Object.entries(RELS).map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select><select id="lTo" class="grow">${others.map(o => `<option value="${o.id}">${esc(trunc(o.text))}</option>`).join('')}</select><button class="sm" data-act="addLink">Verbinden</button></div>` : '<p class="hint">Keine weiteren Ideen zum Verbinden.</p>'}
+    <label class="dl">Wunsch von Testern</label>
+    <div class="row"><button class="sm" data-act="vote" data-d="-1" ${+n.votes > 0 ? '' : 'disabled'}>−</button><b class="votes">${ideaVotes(n)}</b><button class="sm" data-act="vote" data-d="1">+</button>
+      <span class="hint" style="margin:0">${fbs.length ? `davon ${fbs.length} aus Playtests (${fbs.map(f => esc(f.tester || 'Unbekannt')).join(', ')})` : 'Stimmen aus Playtests zählen automatisch mit.'}</span></div>
+    <label class="dl">Umsetzung</label>
+    ${tk.map(({t, c}) => `<div class="lrow"><span class="${t.done ? 'tdone' : ''}">${t.done ? '✓' : '○'} ${esc(t.text)}</span><small class="hint" style="margin:0">${esc(c.title)}</small></div>`).join('')}
+    ${allDone && n.status !== 'umgesetzt' ? `<button class="pri sm" data-act="ideaDone">Alle Aufgaben erledigt: als umgesetzt markieren</button>` : ''}
+    ${p.chapters.length ? `<div class="row wrap" style="margin-top:6px"><select id="iChap">${p.chapters.map(c => `<option value="${c.id}">${esc(c.title)}</option>`).join('')}</select><input id="iTask" class="grow" value="${esc(n.text)}" placeholder="Aufgabe"><button class="sm ${tk.length ? '' : 'pri'}" data-act="ideaToTask">${tk.length ? '+ Weitere Aufgabe' : 'Annehmen und Aufgabe anlegen'}</button></div>` : '<p class="hint">Lege in der Planung ein Kapitel an, um aus der Idee Aufgaben zu machen.</p>'}
+    <div class="row" style="margin-top:16px"><span class="hint" style="margin:0">${n.at ? 'Festgehalten am ' + fmtDate(n.at.slice(0, 10)) : ''}</span><span class="grow"></span><button class="ghost" data-act="delIdea">Idee löschen</button></div>`;
+}
+
 /* ---------- Playtests ---------- */
 let lastTester = '';
 function vTests() {
@@ -889,7 +1181,7 @@ function fbCard(f) {
     <textarea data-coll="feedback" data-id="${f.id}" data-field="text">${esc(f.text)}</textarea>
     <div class="row wrap" style="margin:8px 0 0">${n
       ? `<button class="sm link-chip" data-act="openNote" data-id="${n.id}">→ ${n.type === 'bug' ? 'Bug' : 'Idee'}: ${esc(trunc(n.text))}${n.done ? ' (erledigt)' : ''}</button>`
-      : `<button class="sm" data-act="fbTo" data-id="${f.id}" data-type="bug">Als Bug übernehmen</button><button class="sm" data-act="fbTo" data-id="${f.id}" data-type="idee">Als Idee übernehmen</button>`}</div>
+      : `<button class="sm" data-act="fbTo" data-id="${f.id}" data-type="bug">Als Bug übernehmen</button><button class="sm" data-act="fbTo" data-id="${f.id}" data-type="idee">Als Idee übernehmen</button>${ideas().some(x => !x.done) ? `<select class="sm" data-fbvote="${f.id}" title="Zählt als Stimme für eine bestehende Idee"><option value="">Stimme für Idee …</option>${ideas().filter(x => !x.done).map(x => `<option value="${x.id}">${esc(trunc(x.text))}</option>`).join('')}</select>` : ''}`}</div>
   </section>`;
 }
 
@@ -1177,7 +1469,7 @@ function searchItems(q) {
   const hit = s => { s = s.toLowerCase(); return words.every(w => s.includes(w)); };
   const out = [];
   p.chapters.forEach(c => c.tasks.forEach(t => { if (hit(t.text + ' ' + c.title)) out.push({k: 'Aufgabe', l: t.text, s: c.title, tab: 'planung', id: t.id, cid: c.id, done: t.done}); }));
-  p.notes.forEach(n => { if (hit([n.text, n.steps, n.build].join(' '))) out.push({k: n.type === 'bug' ? 'Bug' : 'Idee', l: n.text, s: n.sev, tab: 'planung', id: n.id, note: 1}); });
+  p.notes.forEach(n => { if (hit([n.text, n.steps, n.build, n.refs, n.topic].join(' '))) out.push(n.type === 'bug' ? {k: 'Bug', l: n.text, s: n.sev, tab: 'planung', id: n.id, note: 1} : {k: 'Idee', l: n.text, s: istName(n.status), tab: 'ideen', id: n.id, idea: 1}); });
   p.feedback.forEach(f => { if (hit([f.text, f.tester, f.build].join(' '))) out.push({k: 'Feedback', l: f.text, s: f.tester, tab: 'tests', id: f.id}); });
   p.builds.forEach(b => { if (hit(['v' + b.version, b.notes, ...b.added, ...b.fixed].join(' '))) out.push({k: 'Build', l: 'v' + b.version, s: fmtDate(b.date.slice(0, 10)), tab: 'builds', id: b.id}); });
   p.texts.forEach(t => { if (hit([t.key, t.speaker, t.en, t.de].join(' '))) out.push({k: 'Text', l: t.en || t.de || t.key, s: t.key, tab: 'texte', id: t.id}); });
@@ -1200,6 +1492,7 @@ function goResult(r) {
   if (r.tab === 'assets') Object.assign(filters.assets, {q: '', type: '', warn: false});
   if (r.tab === 'tests') filters.fb = 'all';
   if (r.note) { filters.notes = 'all'; openNotes[r.id] = true; }
+  if (r.idea) { filters.ideas = {st: 'all', topic: '', q: ''}; render(true); openIdea(r.id); return; }
   if (r.cid) { collapsed[r.cid] = false; if (r.done) filters.hideDone = false; }
   render(true); flashTo(r.id);
 }
@@ -1410,7 +1703,7 @@ function mergeList(bs, ls, rs, fields, conf, label, nameOf, nested) {
 }
 function mergeProject(b, l, r, conf) {
   const nm = `Spiel „${l.name}“`;
-  const out = Object.assign({}, l, mergeFields(b, l, r, ['name', 'hashtags', 'releaseDate', 'budget'], conf, nm));
+  const out = Object.assign({}, l, mergeFields(b, l, r, ['name', 'hashtags', 'releaseDate', 'budget', 'topics'], conf, nm));
   out.steam = mergeFields(b && b.steam, l.steam, r.steam, ['genre', 'hook', 'features'], conf, nm + '/Steam');
   out.devlog = mergeFields(b && b.devlog, l.devlog, r.devlog, ['platform', 'lang', 'nr', 'title', 'points'], conf, nm + '/Devlog');
   out.checks = {};
@@ -1420,7 +1713,7 @@ function mergeProject(b, l, r, conf) {
   }
   out.chapters = mergeList(b && b.chapters, l.chapters, r.chapters, ['title'], conf, 'Kapitel', c => c.title,
     {key: 'tasks', fields: ['text', 'done', 'prio', 'due', 'status', 'doneAt'], label: 'Aufgabe', nameOf: t => t.text});
-  out.notes = mergeList(b && b.notes, l.notes, r.notes, ['type', 'text', 'done', 'prio', 'chapter', 'sev', 'steps', 'build', 'shot', 'doneAt'], conf, 'Notiz', n => n.text);
+  out.notes = mergeList(b && b.notes, l.notes, r.notes, ['type', 'text', 'done', 'prio', 'chapter', 'sev', 'steps', 'build', 'shot', 'doneAt', 'topic', 'status', 'impact', 'effort', 'refs', 'imgs', 'links', 'votes', 'taskIds', 'at'], conf, 'Notiz', n => n.text);
   out.texts = mergeList(b && b.texts, l.texts, r.texts, ['key', 'speaker', 'cat', 'chapter', 'en', 'de', 'dur'], conf, 'Text', t => t.key || t.en);
   out.assets = mergeList(b && b.assets, l.assets, r.assets, ['name', 'pack', 'type', 'price', 'license', 'url', 'tags', 'usedIn', 'credit', 'thumb'], conf, 'Asset', a => a.name);
   out.devlogs = mergeList(b && b.devlogs, l.devlogs, r.devlogs, ['date', 'platform', 'title', 'text'], conf, 'Devlog', d => d.title);
@@ -1619,13 +1912,13 @@ const actions = {
   },
   addNote() {
     const t = $('#noteText').value.trim(); if (!t) return;
-    const n = {id: uid(), type: $('#noteType').value, text: t, done: false, prio: '', chapter: '', sev: '', steps: '', build: '', shot: '', doneAt: ''};
+    const n = newNote($('#noteType').value, t);
     P().notes.unshift(n); justAdded = n.id; save(); render();
     $('#noteText').focus();
   },
   delNote(b) { undoable('Eintrag gelöscht.', () => { P().notes = P().notes.filter(n => n.id !== b.dataset.id); }); },
   noteFilter(b) { filters.notes = b.dataset.f; render(); },
-  toggleNoteType(b) { const n = P().notes.find(n => n.id === b.dataset.id); n.type = n.type === 'bug' ? 'idee' : 'bug'; save(); render(); },
+  toggleNoteType(b) { const n = P().notes.find(n => n.id === b.dataset.id); n.type = n.type === 'bug' ? 'idee' : 'bug'; n.status = n.type === 'idee' ? (n.done ? 'umgesetzt' : 'inbox') : ''; save(); render(); },
 
   addText() {
     const p = P(); let n = p.texts.length + 1, key;
@@ -1689,7 +1982,7 @@ const actions = {
       if (!c) return toast('Lege in diesem Spiel erst ein Kapitel an.');
       c.tasks.push({id: uid(), text, done: false, prio, due: '', status: '', doneAt: ''});
     } else {
-      p.notes.unshift({id: uid(), type, text, done: false, prio, chapter: '', sev: '', steps: '', build: '', shot: '', doneAt: ''});
+      p.notes.unshift(newNote(type, text, {prio}));
     }
     save(); render(); $('#quickDlg').close(); toast(`Gespeichert in „${p.name}“.`);
   },
@@ -1703,11 +1996,73 @@ const actions = {
     if (b.dataset.to === 'done') { const c = document.querySelector(`[data-kid="${t.id}"]`); if (c) burst(c, 12); }
   },
   toggleNote(b) { openNotes[b.dataset.id] = !openNotes[b.dataset.id]; render(); },
-  openNote(b) { goResult({tab: 'planung', id: b.dataset.id, note: 1}); },
+  openNote(b) { const n = P().notes.find(x => x.id === b.dataset.id); goResult(n && n.type === 'idee' ? {tab: 'ideen', id: b.dataset.id, idea: 1} : {tab: 'planung', id: b.dataset.id, note: 1}); },
   addShot(b) { pickImages(files => setShot(b.dataset.id, files[0])); },
   delShot(b) { const n = P().notes.find(x => x.id === b.dataset.id); if (n) { n.shot = ''; save(); render(); } },
   viewShot(b) { const n = P().notes.find(x => x.id === b.dataset.id); if (n && n.shot) showImage(n.shot); },
   closeImg() { $('#imgDlg').close(); },
+
+  // ---- Ideen ----
+  ideaSt(b) { filters.ideas.st = b.dataset.f; render(); },
+  ideaView(b) { settings.ideaView = b.dataset.v; saveSettings(); render(); },
+  randomIdea() {
+    const c = ideas().filter(n => ['neu', 'ueberlegt', 'verworfen', 'inbox'].includes(n.status) && n.id !== randomIdea);
+    if (!c.length) return toast('Keine passende Idee gefunden.');
+    // ältere Ideen kommen öfter dran
+    const w = c.map(n => 1 + Math.max(0, (Date.now() - (Date.parse(n.at) || 0)) / 864e5) ** .5);
+    let r = Math.random() * w.reduce((a, b) => a + b, 0), i = 0;
+    while (r > w[i] && i < c.length - 1) r -= w[i++];
+    randomIdea = c[i].id; render(); window.scrollTo({top: 0, behavior: reduce ? 'auto' : 'smooth'});
+  },
+  closeRandom() { randomIdea = ''; render(); },
+  editTopics() {
+    const p = P(), v = prompt('Themen, mit Komma getrennt:', p.topics.join(', '));
+    if (v === null) return;
+    const t = [...new Set(v.split(',').map(s => s.trim()).filter(Boolean))];
+    p.topics = t; p.notes.forEach(n => { if (n.topic && !t.includes(n.topic)) n.topic = ''; });
+    if (filters.ideas.topic && filters.ideas.topic !== '-' && !t.includes(filters.ideas.topic)) filters.ideas.topic = '';
+    save(); render();
+  },
+  addIdea() {
+    const el = $('#ideaNew'), t = el.value.trim(); if (!t) return el.focus();
+    const n = newNote('idee', t); P().notes.unshift(n); justAdded = n.id; save(); render();
+    $('#ideaNew').focus();
+  },
+  sortIdea(b) {
+    const n = P().notes.find(x => x.id === b.dataset.id); if (!n) return;
+    n.topic = b.dataset.t; setIdeaStatus(n, 'neu'); save(); render();
+    toast(`Einsortiert${n.topic ? ' unter „' + n.topic + '“' : ''}.`, {label: 'Öffnen', fn: () => openIdea(n.id)});
+  },
+  openIdea(b) { openIdea(b.dataset.id); },
+  closeIdea() { $('#ideaDlg').close(); },
+  addLink() {
+    const n = P().notes.find(x => x.id === curIdea), to = $('#lTo').value; if (!n || !to) return;
+    n.links.push({id: to, rel: $('#lRel').value}); save(); drawIdea(); render();
+  },
+  delLink(b) { const n = P().notes.find(x => x.id === curIdea); if (!n) return; n.links.splice(+b.dataset.i, 1); save(); drawIdea(); render(); },
+  vote(b) { const n = P().notes.find(x => x.id === curIdea); if (!n) return; n.votes = Math.max(0, (+n.votes || 0) + +b.dataset.d); save(); drawIdea(); render(); },
+  ideaDone() { const n = P().notes.find(x => x.id === curIdea); if (!n) return; setIdeaStatus(n, 'umgesetzt'); save(); drawIdea(); render(); burst($('#ideaDlg .eyebrow'), 20); toast('Idee umgesetzt!'); },
+  ideaToTask() {
+    const p = P(), n = p.notes.find(x => x.id === curIdea), c = p.chapters.find(c => c.id === $('#iChap').value);
+    const text = $('#iTask').value.trim() || (n && n.text); if (!n || !c || !text) return;
+    const t = {id: uid(), text, done: false, prio: '', due: '', status: '', doneAt: ''};
+    c.tasks.push(t); n.taskIds.push(t.id);
+    if (!['angenommen', 'umgesetzt'].includes(n.status)) setIdeaStatus(n, 'angenommen');
+    save(); drawIdea(); render(); toast(`Aufgabe in „${c.title}“ angelegt.`);
+  },
+  addIdeaImg() {
+    pickImages(async files => {
+      const n = P().notes.find(x => x.id === curIdea); if (!n) return;
+      for (const f of files) { try { n.imgs.push(await shrinkImage(f, 900, .72)); } catch (e) { toast(e.message); } }
+      save(); drawIdea(); render();
+    }, true);
+  },
+  delIdeaImg(b) { const n = P().notes.find(x => x.id === curIdea); if (!n) return; n.imgs.splice(+b.dataset.i, 1); save(); drawIdea(); render(); },
+  viewIdeaImg(b) { const n = P().notes.find(x => x.id === curIdea); if (n) showImage(n.imgs[+b.dataset.i]); },
+  delIdea() {
+    const id = curIdea; $('#ideaDlg').close();
+    undoable('Idee gelöscht.', () => { const p = P(); p.notes = p.notes.filter(n => n.id !== id); p.notes.forEach(n => { n.links = n.links.filter(l => l.id !== id); }); });
+  },
 
   // ---- Playtests ----
   addFb() {
@@ -1725,9 +2080,9 @@ const actions = {
   fbTo(b) {
     const p = P(), f = p.feedback.find(x => x.id === b.dataset.id); if (!f) return;
     const type = b.dataset.type;
-    const n = {id: uid(), type, text: f.text, done: false, prio: '', chapter: '', sev: '', steps: f.tester ? `Gemeldet von ${f.tester}` : '', build: f.build, shot: '', doneAt: ''};
+    const n = newNote(type, f.text, {steps: f.tester ? `Gemeldet von ${f.tester}` : '', build: f.build});
     p.notes.unshift(n); f.link = n.id; f.done = true; save(); render();
-    toast(type === 'bug' ? 'Als Bug angelegt.' : 'Als Idee angelegt.', {label: 'Öffnen', fn: () => goResult({tab: 'planung', id: n.id, note: 1})});
+    toast(type === 'bug' ? 'Als Bug angelegt.' : 'Als Idee in die Inbox gelegt.', {label: 'Öffnen', fn: () => actions.openNote({dataset: {id: n.id}})});
   },
 
   // ---- Builds ----
@@ -1826,6 +2181,11 @@ document.addEventListener('change', e => {
     return;
   }
   if (el.dataset.rel !== undefined) { P().releaseDate = el.value; save(); render(); return; }
+  if (el.id === 'itopic') { filters.ideas.topic = el.value; render(); return; }
+  if (el.dataset.fbvote) {
+    const f = P().feedback.find(x => x.id === el.dataset.fbvote); if (!f || !el.value) return;
+    f.link = el.value; f.done = true; save(); render(); toast('Als Stimme für die Idee gezählt.'); return;
+  }
   if (el.dataset.chk) { P().checks[el.dataset.chk] = el.checked; save(); if (el.checked) burst(el, 8); return; }
   const coll = el.dataset.coll; if (!coll) return;
   const p = P(); let item;
@@ -1836,8 +2196,22 @@ document.addEventListener('change', e => {
   item[field] = el.type === 'checkbox' ? el.checked : el.value;
   // Wann wurde etwas erledigt? (für den Changelog der Builds)
   if (field === 'done' && (coll === 'tasks' || coll === 'notes')) { item.doneAt = el.checked ? nowIso() : ''; if (coll === 'tasks') item.status = ''; }
+  if (coll === 'notes' && item.type === 'idee') {
+    if (field === 'status') setIdeaStatus(item, el.value);
+    if (field === 'done') item.status = el.checked ? 'umgesetzt' : 'neu';
+  }
+  // Alle Aufgaben einer Idee erledigt? Dann anbieten, sie als umgesetzt zu markieren
+  if (coll === 'tasks' && field === 'done' && el.checked) {
+    const idea = ideas().find(n => n.taskIds.includes(item.id) && n.status !== 'umgesetzt');
+    if (idea && ideaTasks(idea).every(x => x.t.done)) setTimeout(() => toast(`Alle Aufgaben für „${trunc(idea.text)}“ erledigt.`, {label: 'Als umgesetzt markieren', fn: () => { setIdeaStatus(idea, 'umgesetzt'); save(); render(); }}), 300);
+  }
   save();
-  if (field === 'due' || field === 'sev' || coll === 'builds') { render(); return; }       // Anzeige neu berechnen
+  if (el.closest('#ideaDlg')) {                        // Ideen-Dialog: Textfelder nicht neu aufbauen (Fokus bleibt)
+    if (field === 'refs') $('#ideaDlg .reflinks').innerHTML = refLinks(item.refs);
+    else if (!['text', 'steps'].includes(field)) drawIdea();
+    render(); return;
+  }
+  if (field === 'due' || field === 'sev' || coll === 'builds' || (coll === 'notes' && ['impact', 'effort', 'topic', 'status'].includes(field))) { render(); return; }       // Anzeige neu berechnen
   if (coll === 'feedback' && field === 'done') { el.closest('.fb').classList.toggle('done', el.checked); return; }
   if (coll === 'assets') { $('#assetList').innerHTML = assetList(); return; }        // Warnungen & Summe aktualisieren
   if (el.type === 'checkbox') {
@@ -1861,6 +2235,8 @@ document.addEventListener('input', e => {
   const el = e.target, p = P();
   if (el.id === 'tq') { filters.texts.q = el.value; $('#textList').innerHTML = textList(); }
   else if (el.id === 'aq') { filters.assets.q = el.value; $('#assetList').innerHTML = assetList(); }
+  else if (el.id === 'iq') { filters.ideas.q = el.value; const pos = el.selectionStart; render(); const n = $('#iq'); n.focus(); n.setSelectionRange(pos, pos); }
+  else if (el.type === 'range' && el.closest('#ideaDlg')) { const b = el.parentElement.querySelector('b'); if (b) b.textContent = el.value; el.classList.remove('unset'); }
   else if (el.dataset.dl) { p.devlog[el.dataset.dl] = el.value; save(); $('#dlOut').value = genDevlog(); }
   else if (el.dataset.st) { p.steam[el.dataset.st] = el.value; save(); $('#stOut').value = genSteam(); }
   else if (el.dataset.pf) { p[el.dataset.pf] = el.value; save(); $('#dlOut').value = genDevlog(); }
@@ -1879,6 +2255,7 @@ document.addEventListener('keydown', e => {
     c.tasks.push(t); justAdded = t.id; save(); render();
     const again = document.querySelector(`[data-newtask="${c.id}"]`); if (again) again.focus();
   } else if (el.id === 'noteText') actions.addNote();
+  else if (el.id === 'ideaNew') actions.addIdea();
 });
 
 // Suche: Strg+K öffnet, Pfeile wählen, Enter springt hin
@@ -1889,7 +2266,7 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'Enter' && sRes[sSel]) { e.preventDefault(); goResult(sRes[sSel]); }
 });
 // Dialoge schließen sich beim Klick auf den dunklen Rand
-['searchDlg', 'imgDlg'].forEach(id => $('#' + id).addEventListener('click', e => { if (e.target.id === id) e.target.close(); }));
+['searchDlg', 'imgDlg', 'ideaDlg'].forEach(id => $('#' + id).addEventListener('click', e => { if (e.target.id === id) e.target.close(); }));
 
 // Kanban: Karten zwischen den Spalten ziehen
 let dragCard = null;

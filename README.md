@@ -9,6 +9,7 @@ Hier liegen **keine** Daten und keine Token. Die Daten gehören in das private R
 ## Funktionen
 
 - **Planung** als Liste oder Kanban (Offen / In Arbeit / Fertig), Ideen & Bugs mit Schweregrad, Build, Schritten zum Nachstellen und Screenshot
+- **Ideen**: Inbox zum schnellen Festhalten, Themen, Status, Bewertung nach Aufwand und Wirkung (Matrix), Mindmap mit Verbindungen, Moodboard, Stimmen von Testern, Zufallsidee und aus einer Idee direkt Aufgaben
 - **Playtests**: Tester-Feedback sammeln und per Klick als Bug oder Idee übernehmen
 - **Builds**: Versionen festhalten, Patch Notes für Steam, itch.io oder als Text erzeugen
 - **Texte**: Untertitel-Prüfung (Zeichen pro Sekunde, Zeilenlänge), Sprecher-Übersicht, Export als Godot-CSV, `.po` und JSON
