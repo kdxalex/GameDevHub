@@ -11,6 +11,9 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <title>Game Dev Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap">
 <style>
 :root{
   --bg:#100e16;--panel:#1c1927;--panel2:#262234;--line:#332e44;--line2:#4a4360;
@@ -121,7 +124,7 @@ input[type=checkbox]:checked::after{transform:rotate(-45deg) scale(1)}
 .rnum small{font-size:12px;color:var(--mut)}
 .rlabel{font-weight:600;margin-top:4px}
 .rsub{font-size:12px;color:var(--mut)}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px;margin-bottom:14px}
 .tile{background:linear-gradient(180deg,rgba(38,34,52,.55),rgba(28,25,39,.85));border:1px solid var(--line);border-radius:14px;padding:14px;transition:transform .2s,border-color .2s}
 .tile:hover{transform:translateY(-3px);border-color:var(--ac2)}
 .tnum{font-size:30px;font-weight:800}
@@ -199,6 +202,141 @@ dialog select,dialog textarea{width:100%}
 .fab:hover{transform:rotate(90deg) scale(1.08);box-shadow:0 10px 30px rgba(238,90,75,.6)}
 @media(max-width:700px){.ttext,.grid2{grid-template-columns:1fr}.pname{font-size:24px}.task{flex-wrap:wrap}.task>input.grow{flex-basis:55%}.task>.due,.task>.nchap{margin-left:34px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* =====================================================================
+   Neuer Look: Schriften, Karten, Navigation
+   ===================================================================== */
+:root{--fd:'Barlow Condensed','Barlow',system-ui,sans-serif;--fb:'Barlow',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{font-family:var(--fb);font-size:15.5px;-webkit-font-smoothing:antialiased}
+.logo{font-family:var(--fd);font-size:23px;font-weight:800;letter-spacing:3px;text-transform:uppercase;margin-right:14px}
+header{gap:10px;padding:calc(12px + env(safe-area-inset-top)) 18px 12px}
+nav{gap:4px;padding:8px 14px 0}
+nav button{font-weight:600;letter-spacing:.3px;font-size:14.5px;padding:10px 15px}
+nav .ind{height:3px}
+main{padding:20px 16px 110px}
+button{font-weight:600;border-radius:10px}
+button.pri{background:linear-gradient(135deg,#e2473a,#9c2a20);box-shadow:0 6px 20px -6px rgba(238,90,75,.6)}
+input,select,textarea{border-radius:10px}
+.card{border-radius:20px;padding:18px;background:linear-gradient(180deg,rgba(44,38,60,.55),rgba(26,23,36,.9));box-shadow:0 12px 34px -14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.04)}
+.card h2{font-family:var(--fd);font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:1.4px;margin-bottom:12px}
+.card h3{font-family:var(--fd);font-size:14px;font-weight:700;letter-spacing:1.4px}
+.eyebrow{font-weight:700;letter-spacing:2.5px;color:var(--ac2)}
+.pname{font-family:var(--fd);font-size:58px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;line-height:.95;padding-bottom:4px}
+.hero{margin-bottom:18px}
+.cdnum b{font-family:var(--fd);font-size:48px;font-weight:800;line-height:1}
+.rnum{font-family:var(--fd);font-size:32px;font-weight:700}
+.rlabel{font-family:var(--fd);font-size:16px;text-transform:uppercase;letter-spacing:1px}
+.tile{border-radius:18px;padding:14px 16px}
+.tnum{font-family:var(--fd);font-size:42px;font-weight:700;line-height:1.05}
+.tile.warn .tnum{color:var(--warn)}
+.tlabel{font-weight:600;text-transform:uppercase;letter-spacing:1px;font-size:11.5px}
+.trow{border-radius:16px;padding:12px}
+.pill{font-weight:600}
+.fab{width:60px;height:60px;font-size:32px}
+.chips button{font-weight:600}
+@media(max-width:700px){.pname{font-size:42px}.logo{font-size:20px}}
+
+/* ---------- Umschalter, Kanban ---------- */
+.seg{display:inline-flex;background:rgba(10,8,15,.6);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}
+.seg button{background:none;border:none;padding:5px 14px;color:var(--mut);border-radius:9px;box-shadow:none}
+.seg button:hover{transform:none;box-shadow:none;color:var(--tx)}
+.seg button.on{background:var(--ac);color:#fff}
+.kanban{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}
+.kcol{background:rgba(10,8,15,.45);border:1px dashed var(--line2);border-radius:18px;padding:10px;min-height:160px;transition:border-color .2s,background .2s}
+.kcol.over{border-color:var(--ac2);background:rgba(238,90,75,.08)}
+.khead{display:flex;justify-content:space-between;align-items:center;font-family:var(--fd);font-weight:700;text-transform:uppercase;letter-spacing:1.4px;font-size:17px;margin:2px 4px 10px}
+.kcol[data-kcol=doing] .khead{color:var(--warn)}
+.kcol[data-kcol=done] .khead{color:var(--ok)}
+.kcount{font-family:var(--fb);font-size:12px;background:var(--panel2);border-radius:10px;padding:1px 9px;color:var(--mut)}
+.kcard{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:13px;padding:9px 10px 6px;margin-bottom:8px;cursor:grab;transition:transform .15s,border-color .15s,opacity .15s}
+.kcard:hover{border-color:var(--line2);transform:translateY(-1px)}
+.kcard.dragging{opacity:.35}
+.kcard.overdue{border-color:var(--ac2)}
+.kcol[data-kcol=done] .ktext{text-decoration:line-through;color:var(--mut)}
+.kmeta{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:5px;font-size:12px;color:var(--mut)}
+.kmeta .pill{margin:0}
+.kempty{text-align:center;margin:30px 0}
+.st{font-size:11px;padding:2px 8px;white-space:nowrap}
+.st.doing{color:var(--warn);border:1px solid rgba(224,169,63,.5)}
+@media(max-width:700px){.kanban{grid-template-columns:1fr}}
+
+/* ---------- Bugs ---------- */
+.note{border-radius:12px}
+.ndet{margin:0 0 12px 34px;padding:12px;border:1px solid var(--line);border-radius:14px;background:rgba(10,8,15,.45);animation:pop .25s cubic-bezier(.2,1.2,.4,1)}
+.ndet textarea{margin-top:8px}
+.row.wrap{flex-wrap:wrap}
+.fl{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mut)}
+.shot{height:68px;max-width:140px;border-radius:9px;border:1px solid var(--line2);cursor:zoom-in;object-fit:cover}
+.pill.sev{text-transform:uppercase;letter-spacing:.6px;font-size:10px;margin:0}
+.pill.sev.kritisch{background:#6a1010;color:#ffc0c0;box-shadow:0 0 10px rgba(238,90,75,.55)}
+.pill.sev.schwer{background:#4a1f1b;color:#ff9a8f}
+.pill.sev.mittel{background:#4a3a14;color:#f0c870}
+.pill.sev.gering{background:#1c2c4a;color:#8fb3f0}
+.flash{animation:flash 2s ease}
+@keyframes flash{0%,45%{box-shadow:0 0 0 2px var(--ac2),0 0 34px rgba(238,90,75,.55)}100%{box-shadow:0 0 0 0 transparent}}
+@media(max-width:700px){.ndet{margin-left:0}}
+
+/* ---------- Playtests & Builds ---------- */
+.fb.done{opacity:.55}
+.fb textarea{margin-top:8px;min-height:52px}
+.link-chip{background:rgba(238,90,75,.1);border-color:rgba(238,90,75,.35);color:var(--ac2);text-align:left}
+.ver{font-family:var(--fd);font-size:30px;font-weight:800;letter-spacing:.5px;line-height:1}
+.grid2.tight{gap:6px 18px;margin-top:6px}
+.plist{margin:2px 0 0;padding-left:18px;font-size:14px}
+.plist li{margin:2px 0}
+
+/* ---------- Texte ---------- */
+.tinfo{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mut);margin-top:6px}
+.tinfo .warn{color:var(--warn);font-weight:600}
+.trow.haswarn{border-color:rgba(224,169,63,.55)}
+.tmeta .dur{flex:0 0 96px}
+.chips.spk{align-items:center}
+.chips.spk small{color:var(--mut);margin-left:6px;font-weight:500}
+.chips.spk button.on small{color:#ffd9d4}
+
+/* ---------- Assets ---------- */
+.arow{display:flex;gap:14px;align-items:flex-start}
+.arow .agrid{flex:1}
+.thumb{width:92px;height:92px;flex:none;padding:0;border-radius:14px;overflow:hidden;display:grid;place-content:center;color:var(--mut);font-size:12px;border:1px dashed var(--line2);background:rgba(10,8,15,.5)}
+.thumb img{width:92px;height:92px;object-fit:cover;display:block}
+.acard.warn{border-color:rgba(224,169,63,.55)}
+.awarn{margin-top:10px;padding:8px 12px;border-radius:10px;background:rgba(224,169,63,.12);color:var(--warn);font-size:13px}
+.stat.over .row span:last-child{color:var(--ac2);font-weight:700}
+.stat.over .bar i{background:var(--ac2);animation:none}
+@media(max-width:700px){.arow{flex-direction:column}.thumb,.thumb img{width:100%;height:140px}}
+
+/* ---------- Steam-Bildprüfer ---------- */
+.capok{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.capok span{font-size:12px;padding:3px 10px;border-radius:10px;background:var(--panel2);color:var(--mut)}
+.capok span.ok{background:#1f3a2b;color:#8be0b0}
+.capgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:12px}
+.capres{display:flex;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:14px;background:rgba(10,8,15,.45);animation:pop .3s}
+.capres img{width:72px;height:54px;object-fit:contain;border-radius:8px;background:#000;flex:none}
+.capres b{display:block;font-size:14px}
+.capres small{display:block;color:var(--mut);font-size:12px;line-height:1.35}
+.capres.ok{border-color:rgba(76,175,122,.6)}.capres.ok b{color:#8be0b0}
+.capres.mid{border-color:rgba(224,169,63,.6)}.capres.mid b{color:var(--warn)}
+.capres.bad{border-color:rgba(238,90,75,.6)}.capres.bad b{color:#ff9a8f}
+.capsizes div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:5px 2px;font-size:13px}
+.capsizes div span:last-child{color:var(--mut)}
+
+/* ---------- Suche & Bildansicht ---------- */
+.searchbtn{display:flex;align-items:center;gap:8px;color:var(--mut);min-width:170px}
+.searchbtn svg{width:15px;height:15px}
+.searchbtn kbd{margin-left:auto}
+kbd{font:11px ui-monospace,Menlo,monospace;border:1px solid var(--line2);border-radius:5px;padding:1px 5px;color:var(--mut)}
+#searchDlg{max-width:640px;padding:0;margin-top:9vh;overflow:hidden}
+#sq{width:100%;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:18px 20px;font-size:19px;background:transparent}
+#sq:focus{box-shadow:none}
+#sres{max-height:62vh;overflow:auto;padding:6px}
+.sitem{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:9px 10px;font-weight:500}
+.sitem.sel,.sitem:hover{background:var(--panel2);border-color:var(--line2);transform:none;box-shadow:none}
+.sitem .k{font-size:11px;font-weight:700;padding:2px 8px;border-radius:9px;background:rgba(238,90,75,.15);color:var(--ac2);flex:none;min-width:70px;text-align:center}
+.sitem .l{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sitem small{color:var(--mut);max-width:38%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#imgDlg{max-width:96vw;width:auto;padding:10px}
+#imgDlg img{max-width:90vw;max-height:78vh;display:block;border-radius:10px}
+@media(max-width:700px){.searchbtn{min-width:0}.searchbtn kbd,.searchbtn .lbl{display:none}}
 </style>
 </head>
 <body>
@@ -209,6 +347,7 @@ dialog select,dialog textarea{width:100%}
   <button data-act="renameProject" class="ghost" title="Spiel umbenennen">Umbenennen</button>
   <button data-act="delProject" class="ghost" title="Spiel löschen">Löschen</button>
   <span class="grow"></span>
+  <button class="searchbtn" data-act="openSearch" title="Alles durchsuchen (Strg+K)" aria-label="Suchen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="lbl">Suchen</span><kbd>Strg K</kbd></button>
   <button id="syncChip" class="chip off" data-act="openSync" title="GitHub-Sync"><i></i><span>Sync aus</span></button>
   <button data-act="exportAll" class="ghost">Backup</button>
   <button data-act="importAll" class="ghost">Laden</button>
@@ -216,6 +355,8 @@ dialog select,dialog textarea{width:100%}
 <nav id="nav">
   <button data-tab="dashboard">Übersicht</button>
   <button data-tab="planung">Planung</button>
+  <button data-tab="tests">Playtests</button>
+  <button data-tab="builds">Builds</button>
   <button data-tab="texte">Texte</button>
   <button data-tab="assets">Assets</button>
   <button data-tab="marketing">Marketing &amp; Steam</button>
@@ -240,6 +381,9 @@ dialog select,dialog textarea{width:100%}
     <button class="ghost" data-act="closeQuick">Abbrechen</button>
   </div>
 </dialog>
+
+<dialog id="searchDlg"><input id="sq" placeholder="Alles durchsuchen …" autocomplete="off" aria-label="Suchbegriff"><div id="sres"></div></dialog>
+<dialog id="imgDlg"><img id="imgView" alt="Bild"><div class="row" style="justify-content:flex-end;margin:8px 0 0"><button class="ghost" data-act="closeImg">Schließen</button></div></dialog>
 
 <dialog id="syncDlg">
   <h2 style="margin-top:0">GitHub-Sync</h2>
@@ -269,6 +413,7 @@ const LS_SET = 'gamedevhub.settings.v1';
 const TEXT_CATS = ['Dialog', 'Notiz', 'Gegenstand', 'Journal', 'UI', 'Untertitel', 'Sonstiges'];
 const ASSET_TYPES = ['3D-Modell', 'Textur', 'Sound/SFX', 'Musik', 'Font', 'Tool/Plugin', 'Sonstiges'];
 const PRIOS = ['', 'niedrig', 'mittel', 'hoch'];
+const SEVS = ['', 'gering', 'mittel', 'schwer', 'kritisch'];
 const STEAM = [
   {id:'s1', g:'Steamworks', t:'Steamworks-Partnerkonto anlegen und die Steam-Direct-Unterlagen ausfüllen'},
   {id:'s2', g:'Steamworks', t:'Steuer- und Bankdaten sowie Identitätsprüfung abschließen (Gewerbe/Steuernummer vorher klären)'},
@@ -297,13 +442,16 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const S = v => (v == null ? '' : String(v));
 const slug = s => (s || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'game';
 const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const nowIso = () => new Date().toISOString();
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
 function newProject(name) {
   return {
     id: uid(), name,
     hashtags: '#indiedev #gamedev #godot #horrorgame #devlog',
     releaseDate: '',
-    chapters: [], notes: [], texts: [], assets: [], checks: {}, devlogs: [],
+    budget: '',
+    chapters: [], notes: [], texts: [], assets: [], checks: {}, devlogs: [], feedback: [], builds: [],
     steam: {genre: '', hook: '', features: ''},
     devlog: {platform: 'tiktok', lang: 'en', nr: '1', title: '', points: ''}
   };
@@ -316,6 +464,7 @@ function fixProject(p) {
   const q = Object.assign(base, p);
   q.hashtags = S(q.hashtags);
   q.releaseDate = S(q.releaseDate);
+  q.budget = S(q.budget);
   q.steam = Object.assign(base.steam, p.steam || {});
   q.devlog = Object.assign(base.devlog, p.devlog || {});
   q.checks = p.checks && typeof p.checks === 'object' ? p.checks : {};
@@ -323,22 +472,27 @@ function fixProject(p) {
     id: c.id || uid(), title: S(c.title),
     tasks: (c.tasks || []).map(t => ({
       id: t.id || uid(), text: S(t.text), done: !!t.done,
-      prio: PRIOS.includes(t.prio) ? t.prio : '', due: /^\d{4}-\d{2}-\d{2}$/.test(S(t.due)) ? t.due : ''
+      prio: PRIOS.includes(t.prio) ? t.prio : '', due: /^\d{4}-\d{2}-\d{2}$/.test(S(t.due)) ? t.due : '',
+      status: t.status === 'doing' && !t.done ? 'doing' : '', doneAt: S(t.doneAt)
     }))
   }));
   q.notes = (p.notes || []).map(n => ({
     id: n.id || uid(), type: n.type === 'bug' ? 'bug' : 'idee', text: S(n.text), done: !!n.done,
-    prio: PRIOS.includes(n.prio) ? n.prio : '', chapter: q.chapters.some(c => c.id === n.chapter) ? n.chapter : ''
+    prio: PRIOS.includes(n.prio) ? n.prio : '', chapter: q.chapters.some(c => c.id === n.chapter) ? n.chapter : '',
+    sev: SEVS.includes(n.sev) ? n.sev : '', steps: S(n.steps), build: S(n.build), shot: S(n.shot), doneAt: S(n.doneAt)
   }));
   q.texts = (p.texts || []).map(t => ({
     id: t.id || uid(), key: S(t.key), speaker: S(t.speaker),
-    cat: TEXT_CATS.includes(t.cat) ? t.cat : 'Sonstiges', chapter: S(t.chapter), en: S(t.en), de: S(t.de)
+    cat: TEXT_CATS.includes(t.cat) ? t.cat : 'Sonstiges', chapter: S(t.chapter), en: S(t.en), de: S(t.de), dur: S(t.dur)
   }));
   q.assets = (p.assets || []).map(a => ({
     id: a.id || uid(), name: S(a.name), pack: S(a.pack), type: ASSET_TYPES.includes(a.type) ? a.type : 'Sonstiges',
-    price: S(a.price), license: S(a.license), url: S(a.url), tags: S(a.tags), usedIn: S(a.usedIn), credit: !!a.credit
+    price: S(a.price), license: S(a.license), url: S(a.url), tags: S(a.tags), usedIn: S(a.usedIn), credit: !!a.credit, thumb: S(a.thumb)
   }));
   q.devlogs = (p.devlogs || []).map(d => ({id: d.id || uid(), date: S(d.date), platform: S(d.platform), title: S(d.title), text: S(d.text)}));
+  q.feedback = (p.feedback || []).map(f => ({id: f.id || uid(), date: S(f.date), tester: S(f.tester), build: S(f.build), text: S(f.text), done: !!f.done, link: S(f.link)}));
+  const strs = a => Array.isArray(a) ? a.map(S) : [];
+  q.builds = (p.builds || []).map(b => ({id: b.id || uid(), version: S(b.version), date: S(b.date), notes: S(b.notes), added: strs(b.added), fixed: strs(b.fixed)}));
   return q;
 }
 function fixState(s, keepEmpty) {
@@ -358,7 +512,7 @@ function load() {
   return {version: 1, active: p.id, meta: {}, projects: {[p.id]: p}};
 }
 function loadSettings() {
-  const def = {repo:'', path:'gamedevhub-data.json', branch:'main', token:'', autoSync:false, lastSha:'', lastSync:'', dirty:false, active:''};
+  const def = {repo:'', path:'gamedevhub-data.json', branch:'main', token:'', autoSync:false, lastSha:'', lastSync:'', dirty:false, active:'', planView:'list'};
   try { return Object.assign(def, JSON.parse(localStorage.getItem(LS_SET)) || {}); } catch (e) { return def; }
 }
 
@@ -367,10 +521,12 @@ let settings = loadSettings();
 let tab = 'dashboard';
 let justAdded = null;          // ID des zuletzt angelegten Eintrags (für die Pop-Animation)
 const collapsed = {};          // eingeklappte Kapitel (nur lokal)
+const openNotes = {};          // aufgeklappte Bug-/Ideen-Details (nur lokal)
 const filters = {
-  texts: {q:'', cat:'', chap:'', miss:false},
-  assets: {q:'', type:''},
-  notes: 'open', hideDone: false
+  texts: {q:'', cat:'', chap:'', miss:false, spk:'', warn:false},
+  assets: {q:'', type:'', warn:false},
+  notes: 'open', hideDone: false, fb: 'open',
+  patch: {fmt:'steam', lang:'en'}
 };
 // Das aktive Spiel gehört nur zu diesem Gerät und wird nicht synchronisiert
 const activeId = () => state.projects[settings.active] ? settings.active : state.active;
@@ -484,7 +640,7 @@ function render(anim = false) {
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   const view = $('#view');
   view.classList.toggle('anim', anim && !reduce);
-  const views = {dashboard: vDash, planung: vPlan, texte: vTexts, assets: vAssets, marketing: vMarketing};
+  const views = {dashboard: vDash, planung: vPlan, tests: vTests, builds: vBuilds, texte: vTexts, assets: vAssets, marketing: vMarketing};
   view.innerHTML = views[tab]();
   [...view.children].forEach((el, i) => el.style.setProperty('--i', Math.min(i, 10)));
   justAdded = null;
@@ -534,6 +690,9 @@ function vDash() {
   const bugs = p.notes.filter(n => n.type === 'bug' && !n.done).length;
   const ideas = p.notes.filter(n => n.type === 'idee' && !n.done).length;
   const overdue = tasks.filter(isOverdue).length;
+  const crit = p.notes.filter(n => n.type === 'bug' && !n.done && (n.sev === 'kritisch' || n.sev === 'schwer')).length;
+  const fbOpen = p.feedback.filter(f => !f.done).length, licW = p.assets.filter(a => assetWarn(a).length).length;
+  const doing = tasks.filter(t => !t.done && t.status === 'doing').length;
   // Reihenfolge: überfällig zuerst, dann Priorität, dann Fälligkeit, sonst Reihenfolge im Kapitel
   const PR = {hoch: 0, mittel: 1, '': 2, niedrig: 3};
   const next = p.chapters.flatMap(c => c.tasks.filter(t => !t.done).map(t => ({t, c})))
@@ -553,7 +712,7 @@ function vDash() {
     <div class="countdown">${cd}<label>Ziel-Datum <input type="date" data-rel value="${esc(p.releaseDate)}"></label></div>
   </div>
   <div class="rings card">${ring('Aufgaben', tDone, tasks.length)}${ring('Untertitel DE', deDone, withEn.length)}${ring('Steam', stDone, STEAM.length)}</div>
-  <div class="tiles">${tile('Überfällig', overdue, 'bug')}${tile('Offene Bugs', bugs, 'bug')}${tile('Offene Ideen', ideas, 'idee')}${tile('Assets', p.assets.length)}${tile('Texte', p.texts.length)}</div>
+  <div class="tiles">${tile('In Arbeit', doing)}${tile('Überfällig', overdue, 'bug')}${tile('Offene Bugs', bugs, 'bug')}${crit ? tile('Davon schwer/kritisch', crit, 'bug') : ''}${tile('Offene Ideen', ideas, 'idee')}${tile('Feedback offen', fbOpen)}${licW ? tile('Lizenz-Warnungen', licW, 'warn') : ''}${tile('Builds', p.builds.length)}</div>
   <div class="grid2">
     <section class="card"><h2>Als Nächstes</h2>
       ${next.map(({t, c}) => `<button class="link" data-tab="planung">${esc(t.text || '(leer)')}${t.prio ? `<span class="pill ${t.prio}">${t.prio}</span>` : ''}${t.due ? `<span class="pill ${isOverdue(t) ? 'over' : ''}">${fmtDate(t.due)}</span>` : ''}<small>${esc(c.title)}</small></button>`).join('')
@@ -568,7 +727,7 @@ function vDash() {
 
 /* ---------- Planung ---------- */
 function vPlan() {
-  const p = P(), nf = filters.notes;
+  const p = P(), nf = filters.notes, kan = settings.planView === 'kanban';
   const chapters = p.chapters.map((c, ci) => {
     const done = c.tasks.filter(t => t.done).length;
     const rows = c.tasks.map((t, ti) => ({t, ti})).filter(({t}) => !(filters.hideDone && t.done)).map(({t, ti}) => `
@@ -576,6 +735,7 @@ function vPlan() {
         <input type="checkbox" data-coll="tasks" data-cid="${c.id}" data-id="${t.id}" data-field="done" ${t.done ? 'checked' : ''}>
         <button class="prio ${t.prio}" data-act="cyclePrio" data-cid="${c.id}" data-id="${t.id}" title="Priorität: ${t.prio || 'keine'} (Klick wechselt)"></button>
         <input type="text" class="grow" data-coll="tasks" data-cid="${c.id}" data-id="${t.id}" data-field="text" value="${esc(t.text)}">
+        ${t.done ? '' : `<button class="ghost sm st ${t.status}" data-act="toggleDoing" data-cid="${c.id}" data-id="${t.id}" title="In Arbeit (Klick wechselt)">${t.status === 'doing' ? 'in Arbeit' : '○'}</button>`}
         <input type="date" class="due" data-coll="tasks" data-cid="${c.id}" data-id="${t.id}" data-field="due" value="${esc(t.due)}" title="Fällig am">
         <button class="ghost sm" data-act="moveTask" data-cid="${c.id}" data-id="${t.id}" data-dir="-1" ${ti === 0 ? 'disabled' : ''}>▲</button>
         <button class="ghost sm" data-act="moveTask" data-cid="${c.id}" data-id="${t.id}" data-dir="1" ${ti === c.tasks.length - 1 ? 'disabled' : ''}>▼</button>
@@ -599,23 +759,32 @@ function vPlan() {
     </section>`;
   }).join('');
 
+  const SEVR = {kritisch: 0, schwer: 1, mittel: 2, gering: 3, '': 4};
   const shown = p.notes.filter(n => nf === 'all' || (nf === 'done' && n.done) || (!n.done && (nf === 'open' || nf === n.type)));
+  if (nf === 'bug') shown.sort((a, b) => SEVR[a.sev] - SEVR[b.sev]);
   const notes = shown.map(n => `
-    <div class="row task ${n.done ? 'done' : ''} ${n.id === justAdded ? 'enter' : ''}">
-      <input type="checkbox" data-coll="notes" data-id="${n.id}" data-field="done" ${n.done ? 'checked' : ''}>
-      <span class="badge ${n.type}" data-act="toggleNoteType" data-id="${n.id}" title="Klicken zum Wechseln">${n.type}</span>
-      <button class="prio ${n.prio}" data-act="cyclePrio" data-id="${n.id}" title="Priorität: ${n.prio || 'keine'} (Klick wechselt)"></button>
-      <input type="text" class="grow" data-coll="notes" data-id="${n.id}" data-field="text" value="${esc(n.text)}">
-      <select class="nchap" data-coll="notes" data-id="${n.id}" data-field="chapter" title="Zu welchem Kapitel gehört das?"><option value="">Kein Kapitel</option>${p.chapters.map(c => `<option value="${c.id}" ${c.id === n.chapter ? 'selected' : ''}>${esc(c.title)}</option>`).join('')}</select>
-      <button class="ghost sm" data-act="delNote" data-id="${n.id}">✕</button>
+    <div class="note ${n.id === justAdded ? 'enter' : ''}" data-id="${n.id}">
+      <div class="row task ${n.done ? 'done' : ''}">
+        <input type="checkbox" data-coll="notes" data-id="${n.id}" data-field="done" ${n.done ? 'checked' : ''}>
+        <span class="badge ${n.type}" data-act="toggleNoteType" data-id="${n.id}" title="Klicken zum Wechseln">${n.type}</span>
+        <button class="prio ${n.prio}" data-act="cyclePrio" data-id="${n.id}" title="Priorität: ${n.prio || 'keine'} (Klick wechselt)"></button>
+        <input type="text" class="grow" data-coll="notes" data-id="${n.id}" data-field="text" value="${esc(n.text)}">
+        ${n.type === 'bug' && n.sev ? `<span class="pill sev ${n.sev}">${n.sev}</span>` : ''}
+        ${n.shot ? '<span class="pill" title="Hat einen Screenshot">Bild</span>' : ''}
+        <select class="nchap" data-coll="notes" data-id="${n.id}" data-field="chapter" title="Zu welchem Kapitel gehört das?"><option value="">Kein Kapitel</option>${p.chapters.map(c => `<option value="${c.id}" ${c.id === n.chapter ? 'selected' : ''}>${esc(c.title)}</option>`).join('')}</select>
+        <button class="ghost sm" data-act="toggleNote" data-id="${n.id}" title="Details">${openNotes[n.id] ? '▴' : '▾'} Details</button>
+        <button class="ghost sm" data-act="delNote" data-id="${n.id}">✕</button>
+      </div>
+      ${openNotes[n.id] ? noteDetails(n) : ''}
     </div>`).join('');
   const chip = (f, label) => `<button class="${nf === f ? 'on' : ''}" data-act="noteFilter" data-f="${f}">${label}</button>`;
-  return `
+  return `${buildDatalist()}
     <div class="toolbar">
-      <button class="pri" data-act="addChapter">+ Kapitel</button>
+      <div class="seg"><button class="${kan ? '' : 'on'}" data-act="planView" data-v="list">Liste</button><button class="${kan ? 'on' : ''}" data-act="planView" data-v="kanban">Kanban</button></div>
+      ${kan ? '' : '<button class="pri" data-act="addChapter">+ Kapitel</button>'}
       <label><input type="checkbox" id="hideDone" ${filters.hideDone ? 'checked' : ''}> Erledigte ausblenden</label>
     </div>
-    <div>${chapters || '<p class="hint">Noch keine Kapitel. Lege das erste mit „+ Kapitel“ an.</p>'}</div>
+    ${kan ? kanban() : `<div>${chapters || '<p class="hint">Noch keine Kapitel. Lege das erste mit „+ Kapitel“ an.</p>'}</div>`}
     <section class="card"><h2>Ideen &amp; Bugs</h2>
       <div class="chips">${chip('open', 'Offen')}${chip('bug', 'Bugs')}${chip('idee', 'Ideen')}${chip('done', 'Erledigt')}${chip('all', 'Alle')}</div>
       <div class="row">
@@ -626,6 +795,50 @@ function vPlan() {
       ${notes || '<p class="hint">Nichts in dieser Ansicht.</p>'}
     </section>`;
 }
+function noteDetails(n) {
+  const bug = n.type === 'bug';
+  return `<div class="ndet">
+    <div class="row wrap">
+      ${bug ? `<label class="fl">Schweregrad<select data-coll="notes" data-id="${n.id}" data-field="sev">${SEVS.map(s => `<option value="${s}" ${s === n.sev ? 'selected' : ''}>${s || '–'}</option>`).join('')}</select></label>` : ''}
+      <label class="fl">Build<input list="buildList" data-coll="notes" data-id="${n.id}" data-field="build" value="${esc(n.build)}" placeholder="z. B. 0.3.1"></label>
+    </div>
+    <textarea data-coll="notes" data-id="${n.id}" data-field="steps" placeholder="${bug ? 'Schritte zum Nachstellen&#10;1. …&#10;2. …&#10;Erwartet: …&#10;Passiert: …&#10;(Screenshot hier einfügen geht auch: Strg+V)' : 'Mehr Details zur Idee …'}">${esc(n.steps)}</textarea>
+    <div class="row wrap" style="margin:6px 0 0">
+      ${n.shot ? `<img class="shot" src="${n.shot}" data-act="viewShot" data-id="${n.id}" alt="Screenshot">` : ''}
+      <button class="sm" data-act="addShot" data-id="${n.id}">${n.shot ? 'Screenshot ersetzen' : '+ Screenshot'}</button>
+      ${n.shot ? `<button class="ghost sm" data-act="delShot" data-id="${n.id}">Entfernen</button>` : ''}
+      ${n.doneAt ? `<span class="hint" style="margin:0 0 0 auto">erledigt am ${fmtDate(n.doneAt.slice(0, 10))}</span>` : ''}
+    </div>
+  </div>`;
+}
+// Kanban: alle Aufgaben aller Kapitel in drei Spalten
+const KCOLS = [['open', 'Offen'], ['doing', 'In Arbeit'], ['done', 'Fertig']];
+const kState = t => t.done ? 'done' : t.status === 'doing' ? 'doing' : 'open';
+function kanban() {
+  const p = P(), all = p.chapters.flatMap(c => c.tasks.map(t => ({t, c})));
+  if (!p.chapters.length) return '<p class="hint">Noch keine Kapitel. Wechsle zur Liste und lege eins an.</p>';
+  const col = ([k, label], ci) => {
+    let items = all.filter(({t}) => kState(t) === k);
+    const n = items.length;
+    if (k === 'done' && filters.hideDone) items = [];
+    const cards = items.map(({t, c}) => `
+      <div class="kcard ${isOverdue(t) ? 'overdue' : ''}" draggable="true" data-kid="${t.id}" data-cid="${c.id}">
+        <div class="ktext">${esc(t.text || '(leer)')}</div>
+        <div class="kmeta"><span>${esc(c.title || 'Kapitel')}</span>${t.prio ? `<span class="pill ${t.prio}">${t.prio}</span>` : ''}${t.due ? `<span class="pill ${isOverdue(t) ? 'over' : ''}">${fmtDate(t.due)}</span>` : ''}
+          <span class="grow"></span>
+          ${ci > 0 ? `<button class="ghost sm" data-act="kMove" data-cid="${c.id}" data-id="${t.id}" data-to="${KCOLS[ci - 1][0]}" title="Nach links">◀</button>` : ''}
+          ${ci < 2 ? `<button class="ghost sm" data-act="kMove" data-cid="${c.id}" data-id="${t.id}" data-to="${KCOLS[ci + 1][0]}" title="Nach rechts">▶</button>` : ''}
+        </div>
+      </div>`).join('');
+    return `<div class="kcol" data-kcol="${k}"><div class="khead"><span>${label}</span><span class="kcount">${n}</span></div>${cards || `<p class="hint kempty">${k === 'done' && filters.hideDone && n ? 'ausgeblendet' : 'Hierher ziehen'}</p>`}</div>`;
+  };
+  return `<div class="kanban">${KCOLS.map(col).join('')}</div><p class="hint">Karten ziehen oder mit ◀ ▶ verschieben. Neue Aufgaben legst du in der Liste an.</p>`;
+}
+function setTaskState(t, k) {
+  if (k === 'done') { if (!t.done) { t.done = true; t.doneAt = nowIso(); } t.status = ''; }
+  else { t.done = false; t.doneAt = ''; t.status = k === 'doing' ? 'doing' : ''; }
+}
+const findTask = (cid, id) => { const c = P().chapters.find(c => c.id === cid); return c && c.tasks.find(t => t.id === id); };
 function updatePlanProgress(cid, justChecked) {
   const c = P().chapters.find(c => c.id === cid), card = document.querySelector(`[data-chapter="${cid}"]`);
   if (!c || !card) return;
@@ -639,6 +852,104 @@ function updatePlanProgress(cid, justChecked) {
     toast(`„${c.title || 'Kapitel'}“ ist komplett erledigt!`);
   }
 }
+const buildDatalist = () => `<datalist id="buildList">${P().builds.map(b => `<option value="${esc(b.version)}">`).join('')}</datalist>`;
+
+/* ---------- Playtests ---------- */
+let lastTester = '';
+function vTests() {
+  const p = P(), ff = filters.fb;
+  const list = p.feedback.filter(f => ff === 'all' || (ff === 'done') === f.done);
+  const chip = (f, l) => `<button class="${ff === f ? 'on' : ''}" data-act="fbFilter" data-f="${f}">${l}</button>`;
+  const tc = {};
+  p.feedback.forEach(f => { const t = f.tester.trim() || 'Unbekannt'; tc[t] = (tc[t] || 0) + 1; });
+  const open = p.feedback.filter(f => !f.done).length;
+  return `${buildDatalist()}
+  <section class="card"><h2>Feedback eintragen</h2>
+    <div class="row wrap">
+      <input id="fbTester" class="grow" placeholder="Tester (Name, Discord …)" value="${esc(lastTester)}">
+      <input id="fbBuild" list="buildList" placeholder="Build" value="${esc(p.builds[0] ? p.builds[0].version : '')}" style="width:130px">
+    </div>
+    <textarea id="fbText" style="min-height:90px" placeholder="Was hat der Tester gesagt? Jede Zeile wird ein eigener Eintrag."></textarea>
+    <div class="row" style="margin:8px 0 0"><button class="pri" data-act="addFb">Hinzufügen</button><span class="hint" style="margin:0">Strg+Enter speichert</span></div>
+  </section>
+  <div class="toolbar"><div class="chips" style="margin:0">${chip('open', `Offen (${open})`)}${chip('done', 'Erledigt')}${chip('all', 'Alle')}</div>
+    <span class="hint" style="margin:0">${Object.entries(tc).sort((a, b) => b[1] - a[1]).map(([t, n]) => `${esc(t)} ${n}`).join(' · ')}</span></div>
+  ${list.map(fbCard).join('') || `<p class="hint">${p.feedback.length ? 'Nichts in dieser Ansicht.' : 'Noch kein Feedback. Trag oben ein, was deine Tester sagen.'}</p>`}`;
+}
+function fbCard(f) {
+  const n = f.link && P().notes.find(x => x.id === f.link);
+  return `<section class="card fb ${f.done ? 'done' : ''} ${f.id === justAdded ? 'enter' : ''}" data-id="${f.id}">
+    <div class="row">
+      <input type="checkbox" data-coll="feedback" data-id="${f.id}" data-field="done" ${f.done ? 'checked' : ''} title="Erledigt">
+      <b class="grow">${esc(f.tester || 'Unbekannt')}</b>
+      ${f.build ? `<span class="pill">v${esc(f.build)}</span>` : ''}
+      <span class="hint" style="margin:0">${f.date ? fmtDate(f.date) : ''}</span>
+      <button class="ghost sm" data-act="delFb" data-id="${f.id}">✕</button>
+    </div>
+    <textarea data-coll="feedback" data-id="${f.id}" data-field="text">${esc(f.text)}</textarea>
+    <div class="row wrap" style="margin:8px 0 0">${n
+      ? `<button class="sm link-chip" data-act="openNote" data-id="${n.id}">→ ${n.type === 'bug' ? 'Bug' : 'Idee'}: ${esc(trunc(n.text))}${n.done ? ' (erledigt)' : ''}</button>`
+      : `<button class="sm" data-act="fbTo" data-id="${f.id}" data-type="bug">Als Bug übernehmen</button><button class="sm" data-act="fbTo" data-id="${f.id}" data-type="idee">Als Idee übernehmen</button>`}</div>
+  </section>`;
+}
+
+/* ---------- Builds & Changelog ---------- */
+function sinceLast() {
+  const p = P(), from = p.builds[0] ? p.builds[0].date : '';
+  return {
+    added: p.chapters.flatMap(c => c.tasks).filter(t => t.done && t.doneAt && t.doneAt > from).map(t => t.text.trim()).filter(Boolean),
+    fixed: p.notes.filter(n => n.type === 'bug' && n.done && n.doneAt && n.doneAt > from).map(n => n.text.trim()).filter(Boolean)
+  };
+}
+function nextVersion() {
+  const v = P().builds[0] ? P().builds[0].version : '';
+  if (!v) return '0.1.0';
+  const m = v.match(/(\d+)(?!.*\d)/);
+  return m ? v.slice(0, m.index) + (+m[1] + 1) + v.slice(m.index + m[1].length) : v + '.1';
+}
+const ul = a => a.length ? `<ul class="plist">${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p class="hint">nichts</p>';
+function vBuilds() {
+  const p = P(), s = sinceLast(), pf = filters.patch;
+  const opt = (v, cur, l) => `<option value="${v}" ${v === cur ? 'selected' : ''}>${l}</option>`;
+  const builds = p.builds.map(b => {
+    const openBugs = p.notes.filter(n => n.type === 'bug' && !n.done && n.build.trim() === b.version).length;
+    const fbs = p.feedback.filter(f => f.build.trim() === b.version).length;
+    return `<section class="card ${b.id === justAdded ? 'enter' : ''}" data-id="${b.id}">
+      <div class="row"><span class="ver">v${esc(b.version)}</span><span class="hint" style="margin:0">${fmtDate(b.date.slice(0, 10))}</span><span class="grow"></span>
+        ${openBugs ? `<span class="pill hoch">${openBugs} offene Bugs</span>` : ''}${fbs ? `<span class="pill">${fbs} Feedback</span>` : ''}
+        <button class="ghost sm" data-act="delBuild" data-id="${b.id}">✕</button></div>
+      <textarea data-coll="builds" data-id="${b.id}" data-field="notes" placeholder="Einleitung oder bekannte Probleme (optional)">${esc(b.notes)}</textarea>
+      <div class="grid2 tight"><div><h3>Neu (${b.added.length})</h3>${ul(b.added)}</div><div><h3>Behoben (${b.fixed.length})</h3>${ul(b.fixed)}</div></div>
+      <details class="hist"><summary>Patch Notes anzeigen</summary>
+        <textarea id="pn_${b.id}" readonly style="min-height:160px;margin-top:8px">${esc(genPatch(b))}</textarea>
+        <div class="row" style="margin-top:6px"><button data-act="copy" data-target="pn_${b.id}">Kopieren</button><button data-act="patchToDevlog" data-id="${b.id}">Als Devlog-Stichpunkte übernehmen</button></div>
+      </details>
+    </section>`;
+  }).join('');
+  return `
+  <section class="card"><h2>Neuen Build festhalten</h2>
+    <p class="hint">Sammelt alles, was seit dem letzten Build erledigt wurde: abgehakte Aufgaben (Neu) und erledigte Bugs (Behoben). Daraus entstehen fertige Patch Notes.</p>
+    <div class="row wrap"><input id="bVer" value="${esc(nextVersion())}" placeholder="Version" style="width:140px"><input id="bNote" class="grow" placeholder="Ein Satz zum Build (optional)"></div>
+    <div class="grid2 tight"><div><h3>Neu (${s.added.length})</h3>${ul(s.added)}</div><div><h3>Behoben (${s.fixed.length})</h3>${ul(s.fixed)}</div></div>
+    <button class="pri" data-act="addBuild" style="margin-top:10px">Build anlegen</button>
+  </section>
+  ${p.builds.length ? `<div class="toolbar"><span class="hint" style="margin:0">Patch Notes als</span>
+    <select id="pFmt">${opt('steam', pf.fmt, 'Steam-News')}${opt('itch', pf.fmt, 'itch.io (Markdown)')}${opt('text', pf.fmt, 'Einfacher Text')}</select>
+    <select id="pLang">${opt('en', pf.lang, 'Englische Überschriften')}${opt('de', pf.lang, 'Deutsche Überschriften')}</select></div>` : ''}
+  ${builds || '<p class="hint">Noch kein Build. Hake Aufgaben ab und lege dann hier deinen ersten Build an.</p>'}`;
+}
+function genPatch(b) {
+  const p = P(), en = filters.patch.lang === 'en', fmt = filters.patch.fmt;
+  const H = {n: en ? 'New & improved' : 'Neu & verbessert', f: en ? 'Bug fixes' : 'Fehlerbehebungen'};
+  const title = `${p.name} v${b.version}`, A = b.added, F = b.fixed;
+  if (fmt === 'steam') return [`[h2]${title}[/h2]`, b.notes,
+    A.length ? `[h3]${H.n}[/h3]\n[list]\n${A.map(x => '[*] ' + x).join('\n')}\n[/list]` : '',
+    F.length ? `[h3]${H.f}[/h3]\n[list]\n${F.map(x => '[*] ' + x).join('\n')}\n[/list]` : ''].filter(Boolean).join('\n\n');
+  if (fmt === 'itch') return [`## ${title}`, b.notes,
+    A.length ? `### ${H.n}\n${A.map(x => '- ' + x).join('\n')}` : '',
+    F.length ? `### ${H.f}\n${F.map(x => '- ' + x).join('\n')}` : ''].filter(Boolean).join('\n\n');
+  return [title, b.notes, A.length ? `${H.n}:\n${A.map(x => '• ' + x).join('\n')}` : '', F.length ? `${H.f}:\n${F.map(x => '• ' + x).join('\n')}` : ''].filter(Boolean).join('\n\n');
+}
 
 /* ---------- Texte ---------- */
 function vTexts() {
@@ -649,42 +960,79 @@ function vTexts() {
     <select id="tcat"><option value="">Alle Kategorien</option>${TEXT_CATS.map(c => `<option ${f.cat === c ? 'selected' : ''}>${c}</option>`).join('')}</select>
     <select id="tchap"><option value="">Alle Kapitel</option>${p.chapters.map(c => `<option value="${c.id}" ${f.chap === c.id ? 'selected' : ''}>${esc(c.title)}</option>`).join('')}<option value="-" ${f.chap === '-' ? 'selected' : ''}>(ohne Kapitel)</option></select>
     <label><input type="checkbox" id="tmiss" ${f.miss ? 'checked' : ''}> nur ohne DE</label>
+    <label><input type="checkbox" id="twarn" ${f.warn ? 'checked' : ''}> nur Warnungen</label>
     <button class="pri" data-act="addText">+ Text</button>
   </div>
   <div class="toolbar">
     <button data-act="expCsv">Godot-CSV (keys,en,de)</button>
+    <button data-act="expPoEn">Godot .po EN</button>
+    <button data-act="expPoDe">Godot .po DE</button>
     <button data-act="expJsonEn">JSON EN</button>
     <button data-act="expJsonDe">JSON DE</button>
     <button data-act="impCsv">CSV importieren</button>
   </div>
   <div id="textList">${textList()}</div>`;
 }
+// Untertitel-Regeln: höchstens 17 Zeichen pro Sekunde, 42 Zeichen pro Zeile, 2 Zeilen
+const CPS_MAX = 17, LINE_MAX = 42, SUB_CATS = ['Dialog', 'Untertitel'];
+function textIssues(t) {
+  const out = [];
+  if (!SUB_CATS.includes(t.cat)) return out;
+  const d = parseFloat(String(t.dur).replace(',', '.'));
+  for (const L of ['en', 'de']) {
+    const s = t[L].trim(); if (!s) continue;
+    const lines = s.split('\n');
+    if (d > 0 && s.length / d > CPS_MAX) out.push(`${L.toUpperCase()} zu schnell zum Lesen: ${(s.length / d).toFixed(1).replace('.', ',')} Zeichen/s (max. ${CPS_MAX})`);
+    if (lines.some(l => l.length > LINE_MAX)) out.push(`${L.toUpperCase()}: Zeile länger als ${LINE_MAX} Zeichen`);
+    if (lines.length > 2) out.push(`${L.toUpperCase()}: mehr als 2 Zeilen`);
+  }
+  return out;
+}
+function textInfo(t) {
+  const parts = ['en', 'de'].filter(L => t[L].trim()).map(L => {
+    const n = t[L].trim().length;
+    return `${L.toUpperCase()} ${n} Zeichen · braucht mind. ${(n / CPS_MAX).toFixed(1).replace('.', ',')} s`;
+  });
+  return `<span>${parts.join(' &nbsp;|&nbsp; ')}</span>` + textIssues(t).map(i => `<span class="warn">⚠ ${esc(i)}</span>`).join('');
+}
 function textList() {
   const p = P(), f = filters.texts, q = f.q.toLowerCase();
-  const counts = {};
-  p.texts.forEach(t => { const k = t.key.trim(); if (k) counts[k] = (counts[k] || 0) + 1; });
+  const counts = {}, spk = {};
+  p.texts.forEach(t => {
+    const k = t.key.trim(); if (k) counts[k] = (counts[k] || 0) + 1;
+    const s = t.speaker.trim(); if (s) { spk[s] = spk[s] || {n: 0, m: 0}; spk[s].n++; if (t.en.trim() && !t.de.trim()) spk[s].m++; }
+  });
   const list = p.texts.filter(t =>
     (!f.cat || t.cat === f.cat) &&
     (!f.chap || (f.chap === '-' ? !t.chapter : t.chapter === f.chap)) &&
     (!f.miss || (t.en.trim() && !t.de.trim())) &&
+    (!f.spk || t.speaker.trim() === f.spk) &&
+    (!f.warn || textIssues(t).length) &&
     (!q || [t.key, t.speaker, t.en, t.de].join(' ').toLowerCase().includes(q)));
   const chapOpts = sel => `<option value="">Kapitel …</option>` +
     p.chapters.map(c => `<option value="${c.id}" ${c.id === sel ? 'selected' : ''}>${esc(c.title)}</option>`).join('');
+  const speakers = Object.entries(spk).sort((a, b) => b[1].n - a[1].n).map(([s, v]) =>
+    `<button class="${f.spk === s ? 'on' : ''}" data-act="spkFilter" data-s="${esc(s)}">${esc(s)}<small>${v.n}${v.m ? ` · ${v.m} ohne DE` : ''}</small></button>`).join('');
+  const warnN = p.texts.filter(t => textIssues(t).length).length;
   const rows = list.map(t => `
-    <div class="trow ${counts[t.key.trim()] > 1 ? 'dupe' : ''} ${t.id === justAdded ? 'enter' : ''}">
+    <div class="trow ${counts[t.key.trim()] > 1 ? 'dupe' : ''} ${textIssues(t).length ? 'haswarn' : ''} ${t.id === justAdded ? 'enter' : ''}" data-id="${t.id}">
       <div class="tmeta">
         <input class="mono" data-coll="texts" data-id="${t.id}" data-field="key" value="${esc(t.key)}" placeholder="KEY_ID" title="Eindeutiger Key">
-        <input data-coll="texts" data-id="${t.id}" data-field="speaker" value="${esc(t.speaker)}" placeholder="Sprecher">
+        <input data-coll="texts" data-id="${t.id}" data-field="speaker" value="${esc(t.speaker)}" placeholder="Sprecher" list="spkList">
         <select data-coll="texts" data-id="${t.id}" data-field="cat">${TEXT_CATS.map(c => `<option ${t.cat === c ? 'selected' : ''}>${c}</option>`).join('')}</select>
         <select data-coll="texts" data-id="${t.id}" data-field="chapter">${chapOpts(t.chapter)}</select>
+        <input class="dur" type="number" min="0" step="0.1" data-coll="texts" data-id="${t.id}" data-field="dur" value="${esc(t.dur)}" placeholder="Dauer s" title="Wie lange wird der Text eingeblendet? (Sekunden)">
         <button class="ghost sm" data-act="delText" data-id="${t.id}">✕</button>
       </div>
       <div class="ttext">
         <textarea data-coll="texts" data-id="${t.id}" data-field="en" placeholder="English text">${esc(t.en)}</textarea>
         <textarea class="${t.en.trim() && !t.de.trim() ? 'miss' : ''}" data-coll="texts" data-id="${t.id}" data-field="de" placeholder="Deutscher Untertitel">${esc(t.de)}</textarea>
       </div>
+      <div class="tinfo">${textInfo(t)}</div>
     </div>`).join('');
-  return `<p class="hint">${list.length} von ${p.texts.length} Texten · roter Rahmen = doppelter Key · gelb = deutsche Übersetzung fehlt</p>` + rows;
+  return `${speakers ? `<div class="chips spk"><span class="hint" style="margin:0 4px 0 0">Sprecher:</span>${speakers}</div>` : ''}
+    <datalist id="spkList">${Object.keys(spk).map(s => `<option value="${esc(s)}">`).join('')}</datalist>
+    <p class="hint">${list.length} von ${p.texts.length} Texten${warnN ? ` · <span style="color:var(--warn)">⚠ ${warnN} mit Untertitel-Warnung</span>` : ''} · roter Rahmen = doppelter Key · gelb = deutsche Übersetzung fehlt</p>` + rows;
 }
 function markDupes() {
   const counts = {};
@@ -694,6 +1042,24 @@ function markDupes() {
     r.classList.toggle('dupe', !!k && counts[k] > 1);
   });
 }
+// Infozeile eines Textes live aktualisieren (beim Tippen, vor dem Speichern)
+function refreshTextInfo(el) {
+  const row = el.closest('.trow'); if (!row) return;
+  const t = P().texts.find(x => x.id === row.dataset.id); if (!t) return;
+  const tmp = Object.assign({}, t);
+  row.querySelectorAll('[data-field]').forEach(i => { tmp[i.dataset.field] = i.value; });
+  row.querySelector('.tinfo').innerHTML = textInfo(tmp);
+  row.classList.toggle('haswarn', textIssues(tmp).length > 0);
+}
+function poFile(lang) {
+  const q = s => '"' + String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n') + '"';
+  const out = ['msgid ""', 'msgstr ""', q('Content-Type: text/plain; charset=UTF-8\n'), q(`Language: ${lang}\n`), ''];
+  P().texts.filter(t => t.key.trim()).forEach(t => {
+    if (t.speaker.trim()) out.push('#. ' + t.speaker.trim().replace(/\n/g, ' '));
+    out.push('msgid ' + q(t.key.trim()), 'msgstr ' + q(t[lang]), '');
+  });
+  return out.join('\n');
+}
 
 /* ---------- Assets ---------- */
 function vAssets() {
@@ -701,34 +1067,178 @@ function vAssets() {
   <div class="toolbar">
     <input id="aq" placeholder="Suchen…" value="${esc(filters.assets.q)}">
     <select id="atype"><option value="">Alle Typen</option>${ASSET_TYPES.map(t => `<option ${filters.assets.type === t ? 'selected' : ''}>${t}</option>`).join('')}</select>
+    <label><input type="checkbox" id="awarn" ${filters.assets.warn ? 'checked' : ''}> nur Warnungen</label>
+    <label>Budget <input id="abudget" type="number" min="0" step="1" value="${esc(P().budget)}" placeholder="0" style="width:90px"></label>
     <button class="pri" data-act="addAsset">+ Asset</button>
     <button data-act="expCredits">Credits-Liste exportieren</button>
   </div>
   <div id="assetList">${assetList()}</div>`;
 }
+// Warnungen für Assets, die im Spiel benutzt werden
+function assetWarn(a) {
+  const w = [];
+  if (!a.usedIn.trim()) return w;
+  if (!a.license.trim()) w.push('Wird benutzt, aber die Lizenz fehlt.');
+  else if (/\bcc[- ]?by\b|attribution|namensnennung/i.test(a.license) && !a.credit) w.push('Die Lizenz verlangt Namensnennung: „Credit nötig“ anhaken.');
+  if (a.credit && !a.url.trim() && !a.pack.trim()) w.push('Für den Credit fehlen Link oder Pack-Name.');
+  return w;
+}
+const money = n => n.toLocaleString('de-DE', {minimumFractionDigits: 2, maximumFractionDigits: 2});
 function assetList() {
   const p = P(), f = filters.assets, q = f.q.toLowerCase();
-  const list = p.assets.filter(a => (!f.type || a.type === f.type) && (!q || Object.values(a).join(' ').toLowerCase().includes(q)));
-  const sum = p.assets.reduce((s, a) => s + (parseFloat(a.price) || 0), 0);
-  const cards = list.map(a => `
-    <section class="card ${a.id === justAdded ? 'enter' : ''}">
-      <div class="agrid">
-        <input class="title wide" data-coll="assets" data-id="${a.id}" data-field="name" value="${esc(a.name)}" placeholder="Name">
-        <input data-coll="assets" data-id="${a.id}" data-field="pack" value="${esc(a.pack)}" placeholder="Pack / Bundle">
-        <select data-coll="assets" data-id="${a.id}" data-field="type">${ASSET_TYPES.map(t => `<option ${a.type === t ? 'selected' : ''}>${t}</option>`).join('')}</select>
-        <input type="number" step="0.01" min="0" data-coll="assets" data-id="${a.id}" data-field="price" value="${esc(a.price)}" placeholder="Preis">
-        <input data-coll="assets" data-id="${a.id}" data-field="license" value="${esc(a.license)}" placeholder="Lizenz">
-        <input class="wide" data-coll="assets" data-id="${a.id}" data-field="url" value="${esc(a.url)}" placeholder="Link (itch.io, Asset Store …)">
-        <input class="wide" data-coll="assets" data-id="${a.id}" data-field="tags" value="${esc(a.tags)}" placeholder="Tags (Komma getrennt)">
-        <input class="wide" data-coll="assets" data-id="${a.id}" data-field="usedIn" value="${esc(a.usedIn)}" placeholder="Wo benutzt? (Szene, Kapitel …)">
+  const list = p.assets.filter(a => (!f.type || a.type === f.type) && (!f.warn || assetWarn(a).length) &&
+    (!q || Object.entries(a).filter(([k]) => k !== 'thumb').map(([, v]) => v).join(' ').toLowerCase().includes(q)));
+  const sum = p.assets.reduce((s, a) => s + (parseFloat(a.price) || 0), 0), bud = parseFloat(p.budget) || 0;
+  const warnN = p.assets.filter(a => assetWarn(a).length).length;
+  const budget = bud > 0 ? `<div class="stat ${sum > bud ? 'over' : ''}"><div class="row"><span>Budget</span><span>${money(sum)} von ${money(bud)} · ${sum > bud ? money(sum - bud) + ' drüber' : money(bud - sum) + ' übrig'}</span></div><div class="bar"><i style="width:${Math.min(100, pct(sum, bud))}%"></i></div></div>` : '';
+  const cards = list.map(a => {
+    const w = assetWarn(a);
+    return `
+    <section class="card acard ${w.length ? 'warn' : ''} ${a.id === justAdded ? 'enter' : ''}" data-id="${a.id}">
+      <div class="arow">
+        <button class="thumb" data-act="${a.thumb ? 'viewThumb' : 'addThumb'}" data-id="${a.id}" title="${a.thumb ? 'Vorschau vergrößern' : 'Vorschaubild hinzufügen'}">${a.thumb ? `<img src="${a.thumb}" alt="">` : '<span>+ Bild</span>'}</button>
+        <div class="agrid">
+          <input class="title wide" data-coll="assets" data-id="${a.id}" data-field="name" value="${esc(a.name)}" placeholder="Name">
+          <input data-coll="assets" data-id="${a.id}" data-field="pack" value="${esc(a.pack)}" placeholder="Pack / Bundle">
+          <select data-coll="assets" data-id="${a.id}" data-field="type">${ASSET_TYPES.map(t => `<option ${a.type === t ? 'selected' : ''}>${t}</option>`).join('')}</select>
+          <input type="number" step="0.01" min="0" data-coll="assets" data-id="${a.id}" data-field="price" value="${esc(a.price)}" placeholder="Preis">
+          <input data-coll="assets" data-id="${a.id}" data-field="license" value="${esc(a.license)}" placeholder="Lizenz (z. B. CC0, CC-BY 4.0)">
+          <input class="wide" data-coll="assets" data-id="${a.id}" data-field="url" value="${esc(a.url)}" placeholder="Link (itch.io, Asset Store …)">
+          <input class="wide" data-coll="assets" data-id="${a.id}" data-field="tags" value="${esc(a.tags)}" placeholder="Tags (Komma getrennt)">
+          <input class="wide" data-coll="assets" data-id="${a.id}" data-field="usedIn" value="${esc(a.usedIn)}" placeholder="Wo benutzt? (Szene, Kapitel …)">
+        </div>
       </div>
+      ${w.length ? `<div class="awarn">${w.map(x => '⚠ ' + esc(x)).join('<br>')}</div>` : ''}
       <div class="row" style="margin:10px 0 0">
         <label class="row" style="margin:0;cursor:pointer"><input type="checkbox" data-coll="assets" data-id="${a.id}" data-field="credit" ${a.credit ? 'checked' : ''}> Credit nötig</label>
         <span class="grow"></span>
+        ${a.thumb ? `<button class="ghost" data-act="addThumb" data-id="${a.id}">Bild ändern</button><button class="ghost" data-act="delThumb" data-id="${a.id}">Bild entfernen</button>` : ''}
         <button class="ghost" data-act="delAsset" data-id="${a.id}">Löschen</button>
       </div>
-    </section>`).join('');
-  return `<p class="hint">${list.length} von ${p.assets.length} Assets · Gesamtpreis: ${sum.toFixed(2)}</p>` + cards;
+    </section>`;
+  }).join('');
+  return `${budget}<p class="hint">${list.length} von ${p.assets.length} Assets · Gesamtpreis: ${money(sum)}${warnN ? ` · <span style="color:var(--warn)">⚠ ${warnN} mit Lizenz-Warnung</span>` : ''}</p>` + cards;
+}
+
+/* ---------- Steam-Bildprüfer ---------- */
+const CAPS = [
+  {k: 'header', n: 'Header Capsule', w: 920, h: 430, req: 1},
+  {k: 'small', n: 'Small Capsule', w: 462, h: 174, req: 1},
+  {k: 'main', n: 'Main Capsule', w: 1232, h: 706, req: 1},
+  {k: 'vertical', n: 'Vertical Capsule', w: 748, h: 896, req: 1},
+  {k: 'libcap', n: 'Library Capsule', w: 600, h: 900, req: 1},
+  {k: 'hero', n: 'Library Hero', w: 3840, h: 1240, req: 1},
+  {k: 'logo', n: 'Library Logo', w: 1280, h: 720, req: 1, logo: 1},
+  {k: 'shot', n: 'Screenshots (mind. 5)', w: 1920, h: 1080, req: 1, shot: 1},
+  {k: 'bg', n: 'Page Background', w: 1438, h: 810},
+  {k: 'evcover', n: 'Event Cover', w: 800, h: 450},
+  {k: 'evheader', n: 'Event Header', w: 1920, h: 622}
+];
+let capRes = [];
+function capCheck(w, h, png) {
+  const exact = CAPS.filter(c => !c.shot && !c.logo && c.w === w && c.h === h);
+  if (exact.length) return {cls: 'ok', t: exact.map(c => c.n).join(' / '), d: 'Größe passt genau.', keys: exact.map(c => c.k)};
+  if (Math.abs(w / h - 16 / 9) < .01 && w >= 1920) return {cls: 'ok', t: 'Screenshot', d: '16:9 und mindestens 1920×1080.', keys: ['shot']};
+  if ((w === 1280 && h <= 720) || (h === 720 && w <= 1280)) return png
+    ? {cls: 'ok', t: 'Library Logo', d: 'Passt, wenn der Hintergrund transparent ist.', keys: ['logo']}
+    : {cls: 'mid', t: 'Library Logo?', d: 'Größe passt, aber das Logo muss ein PNG mit transparentem Hintergrund sein.', keys: []};
+  const ar = w / h, same = CAPS.filter(c => !c.logo && Math.abs(c.w / c.h - ar) < .012);
+  if (same.length) {
+    const c = same.sort((a, b) => Math.abs(a.w - w) - Math.abs(b.w - w))[0];
+    return w >= c.w ? {cls: 'mid', t: c.n, d: `Seitenverhältnis passt. Auf genau ${c.w}×${c.h} verkleinern.`, keys: []}
+      : {cls: 'bad', t: c.n, d: `Seitenverhältnis passt, aber zu klein. Gebraucht: ${c.w}×${c.h}.`, keys: []};
+  }
+  const near = CAPS.filter(c => !c.logo).map(c => ({c, d: Math.abs(Math.log(c.w / c.h / ar))})).sort((a, b) => a.d - b.d)[0].c;
+  return {cls: 'bad', t: 'Passt zu keiner Steam-Größe', d: `Am nächsten: ${near.n} (${near.w}×${near.h}). Zuschneiden nötig.`, keys: []};
+}
+function capView() {
+  const got = {}; capRes.forEach(r => r.keys.forEach(k => got[k] = (got[k] || 0) + 1));
+  const req = CAPS.filter(c => c.req).map(c => {
+    const ok = c.shot ? (got.shot || 0) >= 5 : !!got[c.k];
+    return `<span class="${ok ? 'ok' : ''}">${ok ? '✓' : '○'} ${c.n}${c.shot ? ` ${got.shot || 0}/5` : ''}</span>`;
+  }).join('');
+  const res = capRes.map(r => `<div class="capres ${r.cls}"><img src="${r.url}" alt=""><div style="min-width:0"><b>${esc(r.t)}</b><small>${esc(r.name)} · ${r.w}×${r.h}</small><small>${esc(r.d)}</small></div></div>`).join('');
+  return `<div class="capok">${req}</div>${res ? `<div class="capgrid">${res}</div>` : ''}`;
+}
+function capSection() {
+  return `<section class="card"><h2>Bild-Prüfer für Steam</h2>
+    <p class="hint">Wähle deine Store- und Bibliotheksbilder aus (mehrere auf einmal). Die App prüft, für welches Steam-Format sie passen. Die Bilder bleiben auf deinem Gerät. Größen nach der Steamworks-Doku, Stand Dezember 2026.</p>
+    <div class="row"><button class="pri" data-act="checkImgs">Bilder prüfen</button>${capRes.length ? '<button class="ghost" data-act="clearCaps">Liste leeren</button>' : ''}</div>
+    <div id="capOut">${capView()}</div>
+    <details class="hist"><summary>Alle Größen anzeigen</summary><div class="capsizes">${CAPS.map(c => `<div><span>${c.n}</span><span>${c.shot ? 'mind. ' : c.logo ? 'bis ' : ''}${c.w}×${c.h}${c.req ? '' : ' · optional'}</span></div>`).join('')}</div></details>
+  </section>`;
+}
+
+/* ---------- Suche (Strg+K) ---------- */
+let sRes = [], sSel = 0;
+function searchItems(q) {
+  const p = P(), words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  const hit = s => { s = s.toLowerCase(); return words.every(w => s.includes(w)); };
+  const out = [];
+  p.chapters.forEach(c => c.tasks.forEach(t => { if (hit(t.text + ' ' + c.title)) out.push({k: 'Aufgabe', l: t.text, s: c.title, tab: 'planung', id: t.id, cid: c.id, done: t.done}); }));
+  p.notes.forEach(n => { if (hit([n.text, n.steps, n.build].join(' '))) out.push({k: n.type === 'bug' ? 'Bug' : 'Idee', l: n.text, s: n.sev, tab: 'planung', id: n.id, note: 1}); });
+  p.feedback.forEach(f => { if (hit([f.text, f.tester, f.build].join(' '))) out.push({k: 'Feedback', l: f.text, s: f.tester, tab: 'tests', id: f.id}); });
+  p.builds.forEach(b => { if (hit(['v' + b.version, b.notes, ...b.added, ...b.fixed].join(' '))) out.push({k: 'Build', l: 'v' + b.version, s: fmtDate(b.date.slice(0, 10)), tab: 'builds', id: b.id}); });
+  p.texts.forEach(t => { if (hit([t.key, t.speaker, t.en, t.de].join(' '))) out.push({k: 'Text', l: t.en || t.de || t.key, s: t.key, tab: 'texte', id: t.id}); });
+  p.assets.forEach(a => { if (hit([a.name, a.pack, a.type, a.license, a.tags, a.usedIn].join(' '))) out.push({k: 'Asset', l: a.name || '(ohne Name)', s: a.pack, tab: 'assets', id: a.id}); });
+  p.devlogs.forEach(d => { if (hit(d.title + ' ' + d.text)) out.push({k: 'Devlog', l: d.title, s: d.date, tab: 'marketing', id: d.id}); });
+  return out.slice(0, 50);
+}
+function drawSearch() {
+  const q = $('#sq').value;
+  sRes = searchItems(q); sSel = Math.min(sSel, Math.max(0, sRes.length - 1));
+  $('#sres').innerHTML = sRes.length
+    ? sRes.map((r, i) => `<button class="sitem ${i === sSel ? 'sel' : ''}" data-act="goSearch" data-i="${i}"><span class="k">${r.k}</span><span class="l">${esc(r.l || '(leer)')}</span><small>${esc(r.s || '')}</small></button>`).join('')
+    : `<p class="hint" style="padding:8px 12px">${q.trim() ? 'Nichts gefunden.' : 'Durchsucht Aufgaben, Bugs, Ideen, Feedback, Builds, Texte, Assets und Devlogs. ↑ ↓ wählen, Enter öffnet.'}</p>`;
+  const sel = $('#sres .sel'); if (sel) sel.scrollIntoView({block: 'nearest'});
+}
+function goResult(r) {
+  $('#searchDlg').close();
+  tab = r.tab;
+  if (r.tab === 'texte') Object.assign(filters.texts, {q: '', cat: '', chap: '', miss: false, spk: '', warn: false});
+  if (r.tab === 'assets') Object.assign(filters.assets, {q: '', type: '', warn: false});
+  if (r.tab === 'tests') filters.fb = 'all';
+  if (r.note) { filters.notes = 'all'; openNotes[r.id] = true; }
+  if (r.cid) { collapsed[r.cid] = false; if (r.done) filters.hideDone = false; }
+  render(true); flashTo(r.id);
+}
+// Zu einem Eintrag scrollen und ihn kurz aufleuchten lassen
+function flashTo(id) {
+  setTimeout(() => {
+    const el = document.querySelector(`#view [data-id="${id}"], #view [data-kid="${id}"]`); if (!el) return;
+    const box = el.closest('.kcard,.note,.task,.trow,.hentry,.card') || el;
+    const d = box.closest('details'); if (d) d.open = true;
+    box.scrollIntoView({block: 'center', behavior: reduce ? 'auto' : 'smooth'});
+    box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash');
+  }, 80);
+}
+
+/* ---------- Bilder ---------- */
+function shrinkImage(file, max, q = .74) {
+  return new Promise((res, rej) => {
+    const img = new Image();
+    img.onload = () => {
+      const s = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(img.src); res(c.toDataURL('image/jpeg', q));
+    };
+    img.onerror = () => { URL.revokeObjectURL(img.src); rej(new Error('Bild konnte nicht gelesen werden.')); };
+    img.src = URL.createObjectURL(file);
+  });
+}
+function pickImages(cb, multiple) {
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = 'image/*'; inp.multiple = !!multiple;
+  inp.onchange = () => { if (inp.files.length) cb([...inp.files]); };
+  inp.click();
+}
+function showImage(src) { $('#imgView').src = src; $('#imgDlg').showModal(); }
+async function setShot(id, file) {
+  const n = P().notes.find(x => x.id === id); if (!n) return;
+  try { n.shot = await shrinkImage(file, 1000, .7); save(); render(); toast('Screenshot gespeichert.'); }
+  catch (e) { toast(e.message); }
 }
 
 /* ---------- Marketing ---------- */
@@ -777,7 +1287,8 @@ function vMarketing() {
     <textarea data-st="features" placeholder="Features, eine pro Zeile" style="min-height:90px;margin-top:6px">${esc(s.features)}</textarea>
     <textarea id="stOut" readonly style="min-height:200px;margin-top:6px">${esc(genSteam())}</textarea>
     <button data-act="copy" data-target="stOut">Kopieren</button>
-  </section>`;
+  </section>
+  ${capSection()}`;
 }
 
 /* =====================================================================
@@ -899,7 +1410,7 @@ function mergeList(bs, ls, rs, fields, conf, label, nameOf, nested) {
 }
 function mergeProject(b, l, r, conf) {
   const nm = `Spiel „${l.name}“`;
-  const out = Object.assign({}, l, mergeFields(b, l, r, ['name', 'hashtags', 'releaseDate'], conf, nm));
+  const out = Object.assign({}, l, mergeFields(b, l, r, ['name', 'hashtags', 'releaseDate', 'budget'], conf, nm));
   out.steam = mergeFields(b && b.steam, l.steam, r.steam, ['genre', 'hook', 'features'], conf, nm + '/Steam');
   out.devlog = mergeFields(b && b.devlog, l.devlog, r.devlog, ['platform', 'lang', 'nr', 'title', 'points'], conf, nm + '/Devlog');
   out.checks = {};
@@ -908,11 +1419,13 @@ function mergeProject(b, l, r, conf) {
     if (v !== undefined) out.checks[k] = v;
   }
   out.chapters = mergeList(b && b.chapters, l.chapters, r.chapters, ['title'], conf, 'Kapitel', c => c.title,
-    {key: 'tasks', fields: ['text', 'done', 'prio', 'due'], label: 'Aufgabe', nameOf: t => t.text});
-  out.notes = mergeList(b && b.notes, l.notes, r.notes, ['type', 'text', 'done', 'prio', 'chapter'], conf, 'Notiz', n => n.text);
-  out.texts = mergeList(b && b.texts, l.texts, r.texts, ['key', 'speaker', 'cat', 'chapter', 'en', 'de'], conf, 'Text', t => t.key || t.en);
-  out.assets = mergeList(b && b.assets, l.assets, r.assets, ['name', 'pack', 'type', 'price', 'license', 'url', 'tags', 'usedIn', 'credit'], conf, 'Asset', a => a.name);
+    {key: 'tasks', fields: ['text', 'done', 'prio', 'due', 'status', 'doneAt'], label: 'Aufgabe', nameOf: t => t.text});
+  out.notes = mergeList(b && b.notes, l.notes, r.notes, ['type', 'text', 'done', 'prio', 'chapter', 'sev', 'steps', 'build', 'shot', 'doneAt'], conf, 'Notiz', n => n.text);
+  out.texts = mergeList(b && b.texts, l.texts, r.texts, ['key', 'speaker', 'cat', 'chapter', 'en', 'de', 'dur'], conf, 'Text', t => t.key || t.en);
+  out.assets = mergeList(b && b.assets, l.assets, r.assets, ['name', 'pack', 'type', 'price', 'license', 'url', 'tags', 'usedIn', 'credit', 'thumb'], conf, 'Asset', a => a.name);
   out.devlogs = mergeList(b && b.devlogs, l.devlogs, r.devlogs, ['date', 'platform', 'title', 'text'], conf, 'Devlog', d => d.title);
+  out.feedback = mergeList(b && b.feedback, l.feedback, r.feedback, ['date', 'tester', 'build', 'text', 'done', 'link'], conf, 'Feedback', f => f.text);
+  out.builds = mergeList(b && b.builds, l.builds, r.builds, ['version', 'date', 'notes', 'added', 'fixed'], conf, 'Build', x => 'v' + x.version);
   return out;
 }
 function mergeStates(base, local, remote) {
@@ -997,7 +1510,7 @@ function mergeRemote(rem) {
   lastConflicts = conflicts; showConflicts(); syncFlag = ''; render();
   return conflicts.length;
 }
-const localIsEmpty = () => Object.values(state.projects).every(p => !p.chapters.length && !p.texts.length && !p.assets.length && !p.notes.length);
+const localIsEmpty = () => Object.values(state.projects).every(p => !p.chapters.length && !p.texts.length && !p.assets.length && !p.notes.length && !p.feedback.length && !p.builds.length);
 const mergeToast = n => toast(n ? `Zusammengeführt, ${n} Konflikt(e): lokale Werte behalten. Details im Sync-Dialog.` : 'Änderungen von GitHub eingemischt.', {ms: 5500});
 
 async function ghPull() {
@@ -1106,7 +1619,7 @@ const actions = {
   },
   addNote() {
     const t = $('#noteText').value.trim(); if (!t) return;
-    const n = {id: uid(), type: $('#noteType').value, text: t, done: false, prio: '', chapter: ''};
+    const n = {id: uid(), type: $('#noteType').value, text: t, done: false, prio: '', chapter: '', sev: '', steps: '', build: '', shot: '', doneAt: ''};
     P().notes.unshift(n); justAdded = n.id; save(); render();
     $('#noteText').focus();
   },
@@ -1117,9 +1630,9 @@ const actions = {
   addText() {
     const p = P(); let n = p.texts.length + 1, key;
     do { key = 'TXT_' + String(n++).padStart(3, '0'); } while (p.texts.some(t => t.key === key));
-    const t = {id: uid(), key, speaker: '', cat: 'Dialog', chapter: '', en: '', de: ''};
+    const t = {id: uid(), key, speaker: '', cat: 'Dialog', chapter: '', en: '', de: '', dur: ''};
     p.texts.push(t); justAdded = t.id;
-    Object.assign(filters.texts, {q: '', cat: '', chap: '', miss: false}); save(); render();
+    Object.assign(filters.texts, {q: '', cat: '', chap: '', miss: false, spk: '', warn: false}); save(); render();
     const el = document.querySelector(`[data-id="${t.id}"][data-field="en"]`); if (el) { el.focus(); el.scrollIntoView({block: 'center'}); }
   },
   delText(b) { undoable('Text gelöscht.', () => { P().texts = P().texts.filter(t => t.id !== b.dataset.id); }); },
@@ -1141,15 +1654,15 @@ const actions = {
         const en = ie >= 0 ? r[ie] || '' : '', de = id >= 0 ? r[id] || '' : '';
         const ex = p.texts.find(t => t.key === key);
         if (ex) { if (ie >= 0) ex.en = en; if (id >= 0) ex.de = de; updated++; }
-        else { p.texts.push({id: uid(), key, speaker: '', cat: 'Dialog', chapter: '', en, de}); added++; }
+        else { p.texts.push({id: uid(), key, speaker: '', cat: 'Dialog', chapter: '', en, de, dur: ''}); added++; }
       });
       save(); render(); toast(`${added} neu, ${updated} aktualisiert.`);
     });
   },
 
   addAsset() {
-    const a = {id: uid(), name: '', pack: '', type: '3D-Modell', price: '', license: '', url: '', tags: '', usedIn: '', credit: false};
-    P().assets.unshift(a); justAdded = a.id; Object.assign(filters.assets, {q: '', type: ''}); save(); render();
+    const a = {id: uid(), name: '', pack: '', type: '3D-Modell', price: '', license: '', url: '', tags: '', usedIn: '', credit: false, thumb: ''};
+    P().assets.unshift(a); justAdded = a.id; Object.assign(filters.assets, {q: '', type: '', warn: false}); save(); render();
     const el = document.querySelector(`[data-id="${a.id}"][data-field="name"]`); if (el) el.focus();
   },
   delAsset(b) { undoable('Asset gelöscht.', () => { P().assets = P().assets.filter(a => a.id !== b.dataset.id); }); },
@@ -1174,12 +1687,100 @@ const actions = {
     if (type === 'task') {
       const c = p.chapters.find(c => c.id === $('#qChap').value);
       if (!c) return toast('Lege in diesem Spiel erst ein Kapitel an.');
-      c.tasks.push({id: uid(), text, done: false, prio, due: ''});
+      c.tasks.push({id: uid(), text, done: false, prio, due: '', status: '', doneAt: ''});
     } else {
-      p.notes.unshift({id: uid(), type, text, done: false, prio, chapter: ''});
+      p.notes.unshift({id: uid(), type, text, done: false, prio, chapter: '', sev: '', steps: '', build: '', shot: '', doneAt: ''});
     }
     save(); render(); $('#quickDlg').close(); toast(`Gespeichert in „${p.name}“.`);
   },
+
+  // ---- Planung: Kanban, Status, Bug-Details ----
+  planView(b) { settings.planView = b.dataset.v; saveSettings(); render(); },
+  toggleDoing(b) { const t = findTask(b.dataset.cid, b.dataset.id); if (!t || t.done) return; t.status = t.status === 'doing' ? '' : 'doing'; save(); render(); },
+  kMove(b) {
+    const t = findTask(b.dataset.cid, b.dataset.id); if (!t) return;
+    setTaskState(t, b.dataset.to); save(); render();
+    if (b.dataset.to === 'done') { const c = document.querySelector(`[data-kid="${t.id}"]`); if (c) burst(c, 12); }
+  },
+  toggleNote(b) { openNotes[b.dataset.id] = !openNotes[b.dataset.id]; render(); },
+  openNote(b) { goResult({tab: 'planung', id: b.dataset.id, note: 1}); },
+  addShot(b) { pickImages(files => setShot(b.dataset.id, files[0])); },
+  delShot(b) { const n = P().notes.find(x => x.id === b.dataset.id); if (n) { n.shot = ''; save(); render(); } },
+  viewShot(b) { const n = P().notes.find(x => x.id === b.dataset.id); if (n && n.shot) showImage(n.shot); },
+  closeImg() { $('#imgDlg').close(); },
+
+  // ---- Playtests ----
+  addFb() {
+    const lines = $('#fbText').value.split('\n').map(s => s.trim()).filter(Boolean);
+    if (!lines.length) return $('#fbText').focus();
+    const p = P(), tester = $('#fbTester').value.trim(), build = $('#fbBuild').value.trim(), date = today();
+    lastTester = tester;
+    const items = lines.map(text => ({id: uid(), date, tester, build, text, done: false, link: ''}));
+    p.feedback.unshift(...items); justAdded = items[0].id; filters.fb = 'open'; save(); render();
+    toast(items.length > 1 ? `${items.length} Einträge gespeichert.` : 'Feedback gespeichert.');
+    $('#fbText').focus();
+  },
+  delFb(b) { undoable('Feedback gelöscht.', () => { P().feedback = P().feedback.filter(f => f.id !== b.dataset.id); }); },
+  fbFilter(b) { filters.fb = b.dataset.f; render(); },
+  fbTo(b) {
+    const p = P(), f = p.feedback.find(x => x.id === b.dataset.id); if (!f) return;
+    const type = b.dataset.type;
+    const n = {id: uid(), type, text: f.text, done: false, prio: '', chapter: '', sev: '', steps: f.tester ? `Gemeldet von ${f.tester}` : '', build: f.build, shot: '', doneAt: ''};
+    p.notes.unshift(n); f.link = n.id; f.done = true; save(); render();
+    toast(type === 'bug' ? 'Als Bug angelegt.' : 'Als Idee angelegt.', {label: 'Öffnen', fn: () => goResult({tab: 'planung', id: n.id, note: 1})});
+  },
+
+  // ---- Builds ----
+  addBuild() {
+    const p = P(), version = $('#bVer').value.trim().replace(/^v/i, '');
+    if (!version) return $('#bVer').focus();
+    if (p.builds.some(b => b.version === version)) return toast(`Version ${version} gibt es schon.`);
+    const s = sinceLast();
+    const b = {id: uid(), version, date: nowIso(), notes: $('#bNote').value.trim(), added: s.added, fixed: s.fixed};
+    p.builds.unshift(b); justAdded = b.id; save(); render();
+    burst(document.querySelector(`[data-id="${b.id}"] .ver`) || document.body, 24);
+    toast(`Build v${version} angelegt.`);
+  },
+  delBuild(b) { undoable('Build gelöscht.', () => { P().builds = P().builds.filter(x => x.id !== b.dataset.id); }); },
+  patchToDevlog(b) {
+    const p = P(), x = p.builds.find(y => y.id === b.dataset.id); if (!x) return;
+    p.devlog.title = `Update v${x.version}`;
+    p.devlog.points = [...x.added, ...x.fixed.map(f => (p.devlog.lang === 'de' ? 'Behoben: ' : 'Fixed: ') + f)].join('\n');
+    save(); tab = 'marketing'; render(true); toast('Stichpunkte in den Devlog-Generator übernommen.');
+  },
+
+  // ---- Texte ----
+  spkFilter(b) { filters.texts.spk = filters.texts.spk === b.dataset.s ? '' : b.dataset.s; $('#textList').innerHTML = textList(); },
+  expPoEn() { download(`${slug(P().name)}_en.po`, poFile('en')); },
+  expPoDe() { download(`${slug(P().name)}_de.po`, poFile('de')); },
+
+  // ---- Assets ----
+  addThumb(b) {
+    pickImages(async files => {
+      const a = P().assets.find(x => x.id === b.dataset.id); if (!a) return;
+      try { a.thumb = await shrinkImage(files[0], 320, .78); save(); render(); } catch (e) { toast(e.message); }
+    });
+  },
+  viewThumb(b) { const a = P().assets.find(x => x.id === b.dataset.id); if (a && a.thumb) showImage(a.thumb); },
+  delThumb(b) { const a = P().assets.find(x => x.id === b.dataset.id); if (a) { a.thumb = ''; save(); render(); } },
+
+  // ---- Steam-Bildprüfer ----
+  checkImgs() {
+    pickImages(files => files.forEach(file => {
+      const url = URL.createObjectURL(file), img = new Image();
+      img.onload = () => {
+        capRes.unshift(Object.assign({name: file.name, w: img.naturalWidth, h: img.naturalHeight, url}, capCheck(img.naturalWidth, img.naturalHeight, file.type === 'image/png')));
+        const out = $('#capOut'); if (out) out.innerHTML = capView();
+      };
+      img.onerror = () => toast(`${file.name} konnte nicht gelesen werden.`);
+      img.src = url;
+    }), true);
+  },
+  clearCaps() { capRes.forEach(r => URL.revokeObjectURL(r.url)); capRes = []; render(); },
+
+  // ---- Suche ----
+  openSearch() { const d = $('#searchDlg'); if (!d.open) d.showModal(); $('#sq').value = ''; sSel = 0; drawSearch(); $('#sq').focus(); },
+  goSearch(b) { const r = sRes[+b.dataset.i]; if (r) goResult(r); },
 
   copy(b) { copyText(document.getElementById(b.dataset.target).value); toast('Kopiert.'); },
   saveDevlog() {
@@ -1211,6 +1812,10 @@ document.addEventListener('change', e => {
   if (el.id === 'tcat') { filters.texts.cat = el.value; $('#textList').innerHTML = textList(); return; }
   if (el.id === 'tchap') { filters.texts.chap = el.value; $('#textList').innerHTML = textList(); return; }
   if (el.id === 'tmiss') { filters.texts.miss = el.checked; $('#textList').innerHTML = textList(); return; }
+  if (el.id === 'twarn') { filters.texts.warn = el.checked; $('#textList').innerHTML = textList(); return; }
+  if (el.id === 'awarn') { filters.assets.warn = el.checked; $('#assetList').innerHTML = assetList(); return; }
+  if (el.id === 'abudget') { P().budget = el.value; save(); $('#assetList').innerHTML = assetList(); return; }
+  if (el.id === 'pFmt' || el.id === 'pLang') { filters.patch[el.id === 'pFmt' ? 'fmt' : 'lang'] = el.value; render(); return; }
   if (el.id === 'atype') { filters.assets.type = el.value; $('#assetList').innerHTML = assetList(); return; }
   if (el.id === 'hideDone') { filters.hideDone = el.checked; render(); return; }
   if (['gRepo', 'gPath', 'gBranch', 'gToken', 'gAuto'].includes(el.id)) {
@@ -1229,8 +1834,12 @@ document.addEventListener('change', e => {
   if (!item) return;
   const field = el.dataset.field;
   item[field] = el.type === 'checkbox' ? el.checked : el.value;
+  // Wann wurde etwas erledigt? (für den Changelog der Builds)
+  if (field === 'done' && (coll === 'tasks' || coll === 'notes')) { item.doneAt = el.checked ? nowIso() : ''; if (coll === 'tasks') item.status = ''; }
   save();
-  if (field === 'due') { render(); return; }       // Überfällig-Markierung neu berechnen
+  if (field === 'due' || field === 'sev' || coll === 'builds') { render(); return; }       // Anzeige neu berechnen
+  if (coll === 'feedback' && field === 'done') { el.closest('.fb').classList.toggle('done', el.checked); return; }
+  if (coll === 'assets') { $('#assetList').innerHTML = assetList(); return; }        // Warnungen & Summe aktualisieren
   if (el.type === 'checkbox') {
     const row = el.closest('.task'); if (row) row.classList.toggle('done', el.checked);
     if (coll === 'tasks') { if (el.checked) burst(el, 10); updatePlanProgress(el.dataset.cid, el.checked); }
@@ -1239,6 +1848,7 @@ document.addEventListener('change', e => {
   // Textfelder: nur markieren, nicht neu aufbauen (sonst geht der Fokus beim Tabben verloren)
   if (coll === 'texts') {
     if (field === 'key') markDupes();
+    refreshTextInfo(el);
     if (field === 'en' || field === 'de') {
       const row = el.closest('.trow'), en = row.querySelector('[data-field=en]'), de = row.querySelector('[data-field=de]');
       de.classList.toggle('miss', !!en.value.trim() && !de.value.trim());
@@ -1254,18 +1864,62 @@ document.addEventListener('input', e => {
   else if (el.dataset.dl) { p.devlog[el.dataset.dl] = el.value; save(); $('#dlOut').value = genDevlog(); }
   else if (el.dataset.st) { p.steam[el.dataset.st] = el.value; save(); $('#stOut').value = genSteam(); }
   else if (el.dataset.pf) { p[el.dataset.pf] = el.value; save(); $('#dlOut').value = genDevlog(); }
+  else if (el.id === 'sq') { sSel = 0; drawSearch(); }
+  else if (el.dataset.coll === 'texts' && ['en', 'de', 'dur'].includes(el.dataset.field)) refreshTextInfo(el);
 });
 
 document.addEventListener('keydown', e => {
   if (e.key !== 'Enter') return;
   const el = e.target;
   if (el.id === 'qText' && (e.ctrlKey || e.metaKey)) { actions.saveQuick(); return; }
+  if (el.id === 'fbText' && (e.ctrlKey || e.metaKey)) { actions.addFb(); return; }
   if (el.dataset.newtask && el.value.trim()) {
     const c = P().chapters.find(c => c.id === el.dataset.newtask);
-    const t = {id: uid(), text: el.value.trim(), done: false, prio: '', due: ''};
+    const t = {id: uid(), text: el.value.trim(), done: false, prio: '', due: '', status: '', doneAt: ''};
     c.tasks.push(t); justAdded = t.id; save(); render();
     const again = document.querySelector(`[data-newtask="${c.id}"]`); if (again) again.focus();
   } else if (el.id === 'noteText') actions.addNote();
+});
+
+// Suche: Strg+K öffnet, Pfeile wählen, Enter springt hin
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); actions.openSearch(); return; }
+  if (e.target.id !== 'sq') return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sSel = Math.max(0, Math.min(sRes.length - 1, sSel + (e.key === 'ArrowDown' ? 1 : -1))); drawSearch(); }
+  else if (e.key === 'Enter' && sRes[sSel]) { e.preventDefault(); goResult(sRes[sSel]); }
+});
+// Dialoge schließen sich beim Klick auf den dunklen Rand
+['searchDlg', 'imgDlg'].forEach(id => $('#' + id).addEventListener('click', e => { if (e.target.id === id) e.target.close(); }));
+
+// Kanban: Karten zwischen den Spalten ziehen
+let dragCard = null;
+document.addEventListener('dragstart', e => {
+  const c = e.target.closest && e.target.closest('.kcard'); if (!c) return;
+  dragCard = c; c.classList.add('dragging');
+  e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', c.dataset.kid);
+});
+document.addEventListener('dragend', () => { if (dragCard) dragCard.classList.remove('dragging'); dragCard = null; document.querySelectorAll('.kcol.over').forEach(k => k.classList.remove('over')); });
+document.addEventListener('dragover', e => {
+  const col = dragCard && e.target.closest('.kcol'); if (!col) return;
+  e.preventDefault();
+  document.querySelectorAll('.kcol.over').forEach(k => k !== col && k.classList.remove('over')); col.classList.add('over');
+});
+document.addEventListener('drop', e => {
+  const col = dragCard && e.target.closest('.kcol'); if (!col) return;
+  e.preventDefault();
+  const t = findTask(dragCard.dataset.cid, dragCard.dataset.kid), to = col.dataset.kcol;
+  if (t && kState(t) !== to) {
+    setTaskState(t, to); save(); render();
+    if (to === 'done') { const c = document.querySelector(`[data-kid="${t.id}"]`); if (c) burst(c, 14); }
+  }
+});
+
+// Screenshot direkt in die Bug-Beschreibung einfügen (Strg+V)
+document.addEventListener('paste', e => {
+  const el = e.target;
+  if (el.dataset.coll !== 'notes' || el.dataset.field !== 'steps') return;
+  const f = [...(e.clipboardData ? e.clipboardData.files : [])].find(x => x.type.startsWith('image/'));
+  if (f) { e.preventDefault(); P().notes.find(n => n.id === el.dataset.id).steps = el.value; setShot(el.dataset.id, f); }
 });
 
 window.addEventListener('resize', moveInd);
